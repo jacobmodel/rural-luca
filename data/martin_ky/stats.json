@@ -1,0 +1,33 @@
+{
+ "addr": {
+  "n": 6098,
+  "cat": [
+   5413,
+   359,
+   18,
+   308
+  ]
+ },
+ "cand": {
+  "a": 685,
+  "b": 805,
+  "l": 235,
+  "e": 909
+ },
+ "model_only": 53,
+ "model_bldg": 2072,
+ "review": 180,
+ "lidar": {
+  "n": 6463,
+  "matched": 5545,
+  "lonly": 918,
+  "lonly_near_addr": 597
+ },
+ "bld": {
+  "n": 6335,
+  "noaddr": 805,
+  "noaddr_li": 408,
+  "noaddr_fe": 671,
+  "li5": 4824
+ }
+}

@@ -1,0 +1,14 @@
+# Environment for the lidar step (pipeline/s08_lidar.py, run by pipeline/lidar_run.sh).
+#   micromamba create -f envs/pdal.yml      (or conda / mamba)
+#   PDAL_PYTHON=$(micromamba run -n rural-luca-pdal which python) ./run.sh configs/martin_ky.json lidar
+# Versions are the ones the Martin County run used.
+name: rural-luca-pdal
+channels: [conda-forge]
+dependencies:
+  - python=3.12
+  - pdal=2.10.2
+  - python-pdal=3.5.5
+  - numpy=2.5.5
+  - scipy=1.18.1
+  - rasterio=1.5.2
+  - shapely=2.2.0

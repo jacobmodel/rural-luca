@@ -1,0 +1,23 @@
+# pipeline outputs (downloads, chips, panels, basemap tiles, sprite sheets, built site)
+out/
+*.webp
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.laz
+*.las
+# model weights
+models/
+*.pth
+*.pt
+# environments and caches
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+node_modules/
+.DS_Store

@@ -1,0 +1,84 @@
+key,call,model_outline,best_view,note
+e685,likely home,,ortho,"single-wide mobile home in mowed yard, picnic table, no clear drive"
+e275,likely home,,oblique,"small red-roof cabin in clearing, debris nearby, no clear drive"
+e641,likely home,,oblique,"small square dark-roof house with lean-to, power line, outbuilding"
+e901,unclear,,oblique,"small weathered wood structure, rusted roof; barn or old cabin"
+e727,likely home,,oblique,ring beside small house in row along shared drive; outline offset
+e350,no building,,ortho,open grass field with track; no structure
+e815,no building,,ortho,open grass field; footprints on empty ground
+e388,home,,oblique,"small house with gravel drive, several vehicles, yard clutter"
+e833,unclear,,naip,grass in 2023; NAIP 2024 shows new grey roof on paved lot
+e872,unclear,,oblique,"small white camper or shed with cover, beside a house"
+e310,home,,oblique,"single-wide mobile home, cars parked, dirt drive, yard"
+e885,home,,oblique,"gable-roof house, sheds and vehicles alongside, drive"
+e491,likely home,,ortho,long rusty-roof single-wide trailer among junk and vehicles
+e676,unclear,,oblique,small red metal-roof building near junk; small house or shed
+e454,likely home,,oblique,"small red-roof house in woods, camper beside, track and truck"
+e211,unclear,,oblique,small square building on large paved pad; garage or small house
+e808,likely home,,ortho,"long rusty-roof mobile home in wooded clearing, deck, track"
+e664,unclear,,oblique,building partly under trees beside field; type unclear
+e326,likely home,,oblique,"grey metal-roof house with sheds, track, pool or tarp"
+e730,home,,oblique,"dark-roof house, looped drive, gardens, yard items"
+e93,unclear,,ortho,long narrow dark roof on wooded slope; mobile home or shed
+e61,unclear,,oblique,small gable building in dense shade under trees
+e476,unclear,,oblique,metal-roof rectangular building in clearing; barn or small house
+e290,likely home,,oblique,red-roof white house in mowed yard with outbuilding near road
+e88,unclear,,oblique,"large patchwork-roof building in woods, blurred obliques, mowed lawn"
+e32,non-home,,oblique,"small garage-like outbuilding beside house, vehicle in open bay"
+e473,home,,oblique,"mobile home with additions, several vehicles, driveway"
+e47,non-home,,oblique,"very long white metal-roof building, barn or industrial"
+e296,likely home,,oblique,"single-wide mobile home in field by dirt track, no vehicles"
+e563,no building,,ortho,wooded slope under ring; house with car 12 m SW
+a127,home,building,oblique,"mobile homes with red-roof addition, car, pool, trampoline"
+a140,likely home,building,oblique,"brown-roof small house under trees, porch, track nearby"
+a414,no building,not a building,ortho,bare overgrown pad in clearing by road; no structure
+a481,unclear,not a building,oblique,ring on gravel lot; outline is muddy pond; sheds ~30 m NE
+a482,no building,not a building,ortho,wooded slope by road; outline on muddy pond
+a534,no building,not a building,ortho,wooded slope below road; outline on trees/shadow
+a562,no building,not a building,oblique,concrete pad and small equipment beside runway
+a563,no building,not a building,oblique,concrete pad and small equipment cabinet beside runway
+a628,likely home,building,oblique,"small white trailer with addition, yard clutter, 10 m S"
+a734,non-home,building,ortho,"grave markers or junk cluster on hillside pad, small shelter"
+a735,unclear,building,ortho,wooded slope; small grey-roof shed or cabin ~25 m W
+a781,likely home,building,oblique,"red-roof white-wall small house with drive pad, ~20 m NE"
+a829,non-home,not a building,ortho,"boat and junk storage lot, small sheds; outline on boat"
+a836,likely home,building,oblique,vehicle-filled gravel lot; shed nearest; mobile home by pool ~25 m S
+a983,unclear,building,ortho,"small dark-roof cabin or shed in woods, vehicle nearby"
+a1148,no building,not a building,ortho,wooded roadside; outlines on road pavement
+a1167,non-home,not a building,oblique,small sheds and junk beside gravel lot; outline on lot
+a1288,unclear,building,oblique,"small grey-roof building under trees, mowed yard; house or shed"
+a1291,unclear,not a building,oblique,open field; outline on bare patch; small red-roof building ~30 m SW
+a1357,no building,not a building,ortho,brushy woods; outline on bare dirt strip
+a1363,likely home,building,oblique,wooded roadside; single-wide trailer with deck and pool ~25 m SE
+a1599,likely home,building,oblique,"house under dense trees, vehicles nearby, partly hidden"
+a1868,likely home,building,oblique,"small buildings on gravel pad off road, vehicles, junk"
+a2028,unclear,building,oblique,small metal-roof cabin or shed on wooded slope
+a2184,likely home,building,oblique,"long single-wide trailer in woods beside ring, sheds nearby"
+a2335,unclear,building,oblique,deep shade in woods; faint long roof at outline in one view
+a2337,home,building,oblique,"single-wide mobile home by dirt drive, vehicle parked beside"
+a2482,non-home,not a building,oblique,mowed yard; small shed 15 m NE; outline on roadside gravel
+a2913,non-home,building,oblique,"cell tower compound with equipment shelter, gravel pad"
+a3455,unclear,not a building,ortho,roofless ruin or foundation beside evergreen; outline on tree shadow
+a3467,likely home,building,ortho,"grey-roof trailer with green-roof addition ~15 m SW, clutter"
+a3547,no building,not a building,oblique,trees at drive end; outlines on bare concrete pads 30 m W
+a3565,likely home,building,oblique,"dark-roof single-wide trailer with yard clutter, near road"
+a3583,no building,not a building,ortho,flatbed trailer or lumber stack in roadside brush
+a3584,no building,not a building,ortho,roadside brush; outline on flatbed trailer or lumber stack
+a3607,no building,not a building,ortho,open reclaimed field; outline on bare concrete slab
+a3967,non-home,building,oblique,open field; two small sheds with junk ~25 m W
+a4065,home,building,oblique,"single-wide mobile home in mowed clearing, garden plot, vehicle"
+a4163,no building,not a building,ortho,dense woods; outline on road pavement
+a4165,likely home,building,oblique,"dark metal-roof building with concrete drive pad, porch items"
+a4198,unclear,building,oblique,long roofless walled structure or foundation; small shed at end
+a4226,unclear,building,ortho,wooded strip by railroad wall; small sheds or campers ~25 m
+a4286,likely home,building,ortho,"single-wide mobile home under trees, vehicle beside"
+a4914,non-home,building,oblique,"ballfield concession or dugout shed, bleachers, gravel lot"
+a4916,likely home,building,oblique,"small house under trees, fenced yard, sheds, vehicles"
+a4993,no building,not a building,ortho,empty fenced lot or old foundation; outline on bare pad
+a5027,likely home,building,oblique,"weathered single-wide trailer in overgrown clearing, debris, track"
+a5028,unclear,building,oblique,wooded strip by road; small camper trailer with clutter ~25 m S
+a5200,unclear,building,oblique,wooded slope; small camper or RV in clearing ~25 m S
+a5379,home,building,oblique,"white mobile home with addition, dirt track, vehicle, yard items"
+a5790,unclear,building,oblique,red-roof small single-wide or shed on wooded slope ~15 m NE
+a5983,likely home,building,oblique,wooded slope; small green-roof cabin with trailer ~25 m NW
+a6045,home,building,oblique,"small house, trucks in drive 25 m NE; trailer 15 m W"

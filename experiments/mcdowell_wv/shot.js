@@ -1,0 +1,20 @@
+const {chromium}=require('playwright');
+(async()=>{
+ const site=process.argv[2], npm=process.argv[3], out=process.argv[4];
+ const http=require('http'),fs=require('fs'),path=require('path');
+ const types={'.html':'text/html','.json':'application/json','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png'};
+ const srv=http.createServer((q,r)=>{const f=path.join(site,decodeURIComponent(q.url.split('?')[0])==='/'?'index.html':decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(8765);
+ const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1280,height:900}});
+ const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+ await p.route('https://cdnjs.cloudflare.com/**',r=>{const u=r.request().url();const f=u.endsWith('.css')?'leaflet.css':'leaflet.js';r.fulfill({path:path.join(npm,'package/dist',f)})});
+ await p.route('https://fonts.googleapis.com/**',r=>r.fulfill({status:200,contentType:'text/css',body:''}));
+ await p.goto('http://localhost:8765/',{waitUntil:'networkidle'});
+ await p.waitForTimeout(4000);
+ await p.screenshot({path:out+'_top.png'});
+ await p.click('#next'); await p.waitForTimeout(1500);
+ await p.screenshot({path:out+'_cand.png'});
+ await p.evaluate(()=>window.scrollTo(0,1400)); await p.waitForTimeout(500);
+ await p.screenshot({path:out+'_stats.png',fullPage:false});
+ console.log('errors:',JSON.stringify(errs)); console.log(await p.textContent('#qinfo'));
+ await b.close(); srv.close();
+})();

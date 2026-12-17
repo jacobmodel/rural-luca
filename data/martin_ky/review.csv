@@ -1,0 +1,71 @@
+sid,call,naip,ortho,oblique,fema_or_fp,note
+A01,dwelling,partial,clear,clear,FEMA,house; no Overture footprint
+A02,none,,,,,road only
+A03,none,,,,,trail junction in field
+A04,dwelling,no,clear,clear,FEMA,house under leaf-on canopy in NAIP
+A05,dwelling,clear,clear,clear,FEMA,mobile homes within 30 m
+A06,dwelling,clear,clear,clear,FEMA,house
+A07,none,,,,,cleared slope
+A08,none,,,,,debris in woods
+A09,dwelling,partial,clear,clear,neither,unmapped house ~25 m from point
+A10,dwelling,partial,clear,clear,FEMA,mobile home
+A11,dwelling,no-coverage,clear,clear,FEMA,mobile home ~25 m
+A12,none,,,,,two empty pads (removed homes?)
+A13,unclear,,,,,sheds and a round pad
+A14,dwelling,no,partial,clear,FEMA,mobile home under trees; obliques see it
+A15,dwelling,partial,clear,clear,neither,unmapped mobile home ~15 m
+A16,dwelling,partial,partial,partial,FEMA,house in shade under evergreens
+A17,none,,,,,woods
+A18,unclear,no-coverage,clear,clear,neither,small red-roof cabin or shed
+A19,dwelling,clear,clear,clear,FEMA,house
+A20,dwelling,clear,clear,clear,FEMA,house
+A21,dwelling,partial,clear,clear,FEMA,mobile home ~25 m
+A22,none,,,,,woods by road
+A23,none,,,,,creek ford
+A24,none,,,,,road
+A25,unclear,,,,,small structure or debris
+A26,none,,,,,field
+A27,unclear,clear,no,no,neither,structure in 2024 NAIP absent in 2023 imagery (new placement)
+A28,unclear,,,,FEMA,FEMA outline; structure not clear
+A29,dwelling,clear,clear,clear,FEMA,house
+A30,none,,,,,woods
+A31,dwelling,partial,clear,clear,FEMA,mobile home
+A32,none,,,,,woods/track
+A33,none,,,,FEMA,FEMA outline over empty pad
+A34,none,,,,,clearing
+A35,none,,,,,roadside
+A36,dwelling,no,clear,clear,neither,unmapped small trailer ~12 m
+A37,unclear,,,,FEMA,cleared lot with debris; FEMA outline
+A38,unclear,,,,FEMA,FEMA outline under trees
+A39,dwelling,clear,clear,clear,FEMA,house
+A40,none,,,,,open lot
+B01,no building,,,,,footprint in empty field
+B02,unclear,,,,,flat-roof building on highway (home or business)
+B03,non-home,,,,,small structure on gas-well pad
+B04,likely home,,,,,house beside garage and pool
+B05,likely home,,,,,house among coops/hives
+B06,unclear,,,,,small building; cabin or shed
+B07,likely home,,,,,mobile home under trees
+B08,likely home,,,,,mobile home by long barns
+B09,no building,,,,,nothing visible under canopy
+B10,non-home,,,,,shed behind large institutional building
+B11,likely home,,,,,house with vehicles
+B12,likely home,,,,,house in yard cluster
+B13,unclear,,,,,small square building in field
+B14,unclear,,,,,small green-roof building
+B15,unclear,,,,,red-roof building by parking lot
+B16,unclear,,,,,small building in yard
+B17,no building,,,,,footprint in field
+B18,likely home,,,,,mobile home with additions
+B19,no building,,,,,dirt by gravel road
+B20,non-home,,,,,barn
+B21,likely home,,,,,mobile home with cars
+B22,non-home,,,,,derelict structure
+B23,likely home,,,,,mobile home under trees
+B24,unclear,,,,,small structure among trailers
+B25,unclear,,,,,small house or garage
+B26,unclear,,,,,small building among sheds
+B27,no building,,,,,footprints on dirt roads
+B28,likely home,,,,,house with outbuildings
+B29,likely home,,,,,house set back from road
+B30,non-home,,,,,farm building by high tunnels

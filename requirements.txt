@@ -1,0 +1,22 @@
+# Main environment (Python 3.13 in the pilot). Pinned to the versions the Martin County run used.
+# torch and torchvision are CPU builds:
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+# The lidar step needs PDAL's Python bindings, which pip cannot install on its own; see envs/pdal.yml.
+numpy==2.5.5
+pandas==3.1.2
+geopandas==1.2.1
+shapely==2.2.0
+pyproj==3.8.0
+pyogrio==0.13.0
+rasterio==1.5.2
+pyarrow==26.0.1
+requests==2.34.2
+pillow==13.0.0
+planetary-computer==1.0.0
+pystac-client==0.9.1
+pystac==1.16.1
+scipy==1.18.1
+torch==2.16.0+cpu
+torchvision==0.29.2+cpu
+# experiments/mcdowell_wv and the McDowell half of the original LUCA comparison also used:
+# scikit-learn==1.10.0

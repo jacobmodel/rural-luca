@@ -1,0 +1,103 @@
+{
+  "name": "martin_ky",
+  "title": "Martin County, Kentucky",
+  "state_fips": "21",
+  "county_fips": "159",
+  "state_abbr": "ky",
+  "county_name": "Martin County",
+  "overture_region": "US-KY",
+  "out_dir": "out/martin_ky",
+
+  "_comment_bbox": "lon/lat. bbox: download box for Overture buildings, addresses and road segments. county_search_bbox: box used to find the county polygon in Overture divisions.",
+  "bbox": [-82.80, 37.60, -82.30, 38.00],
+  "county_search_bbox": [-83.2, 37.4, -82.0, 38.2],
+
+  "_comment_crs": "metric_crs is used for all distances in metres (UTM zone). proj_crs is the state plane CRS that the lidar, ortho and oblique EO data are in; proj_unit is its linear unit.",
+  "metric_crs": "EPSG:32617",
+  "proj_crs": "EPSG:3089",
+  "proj_unit": "us_survey_ft",
+
+  "overture": {
+    "bucket": "overturemaps-us-west-2",
+    "s3_region": "us-west-2",
+    "release": "2026-11-18.0"
+  },
+
+  "fema": {
+    "query_url": "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0/query",
+    "out_fields": "BUILD_ID,OCC_CLS,PRIM_OCC,SEC_OCC,OUTBLDG,HEIGHT,SQMETERS,PROD_DATE,SOURCE,IMAGE_NAME,IMAGE_DATE,VAL_METHOD,POP_MEDIAN,CENSUSCODE"
+  },
+
+  "census": {
+    "_comment": "LUCA block count files are listed at https://www2.census.gov/geo/pvs/luca/<state FIPS>/. The county file is Census_Address_Block_Counts_2<state><county>00000.txt.",
+    "luca_url": "https://www2.census.gov/geo/pvs/luca/21/Census_Address_Block_Counts_22115900000.txt",
+    "tiger_blocks_url": "https://www2.census.gov/geo/tiger/TIGER2020/TABBLOCK20/tl_2020_21_tabblock20.zip"
+  },
+
+  "naip": {
+    "stac_api": "https://planetarycomputer.microsoft.com/api/stac/v1",
+    "collection": "naip",
+    "year": "2024",
+    "state": "ky",
+    "search_bbox": [-82.75, 37.60, -82.20, 38.02],
+    "panel_search_bbox": [-82.70, 37.65, -82.28, 37.98]
+  },
+
+  "zone": {
+    "_comment": "Search zone = within 100 m of a drivable road or an address point, clipped to the county. Lidar is only processed inside it.",
+    "road_buffer_m": 100,
+    "addr_buffer_m": 100,
+    "exclude_road_classes": ["footway", "path", "steps", "cycleway", "pedestrian", "bridleway"]
+  },
+
+  "lidar": {
+    "_comment": "KENTUCKY-SPECIFIC. KyFromAbove Phase 3 COPC, 5,000 ft tiles named N{row}E{col} where row = name_row0 - floor(y/5000) and col = floor(x/5000) - name_col0 in EPSG:3089 feet. Work tiles and padding are in proj_crs units.",
+    "source": "kyfromabove_phase3",
+    "copc_url": "https://kyfromabove.s3.us-west-2.amazonaws.com/elevation/PointCloud/Phase3/N{:03d}E{:03d}_LAS_Phase3.copc.laz",
+    "tile_index_url": "https://s3.us-west-2.amazonaws.com/kyfromabove/elevation/PointCloud/TileGrids/kyfromabove_phase3_pointcloud_5k_grid.gpkg",
+    "tile_index_layer": "phase3_pointcloud_tile_index",
+    "grid": 5000,
+    "name_row0": 872,
+    "name_col0": 755,
+    "work_tile": 1250,
+    "pad": 100,
+    "workers": 10,
+    "fill_workers": 6
+  },
+
+  "ortho": {
+    "_comment": "KENTUCKY-SPECIFIC. KyFromAbove Phase 3 3-inch ortho COG tile index. The index's geometries are web mercator; its declared CRS is overridden.",
+    "source": "kyfromabove_phase3",
+    "tile_index_url": "https://s3.us-west-2.amazonaws.com/kyfromabove/imagery/orthos/Phase3/TileGrid/kyfromabove_phase3_aerial_5k_grid.gpkg",
+    "index_crs_override": "EPSG:3857",
+    "basemap_overview_levels": {"12": 5, "14": 5, "15": 4, "16": 3, "17": 2},
+    "basemap_threads": 3,
+    "tile_plan_lat": 37.8
+  },
+
+  "obliques": {
+    "_comment": "KENTUCKY-SPECIFIC. KyFromAbove Phase 3 oblique frames (<base_url><ID>.tif), per-frame DEM sidecar (<base_url><ID>.json) and the exterior-orientation GeoPackage. Distances in proj_crs units. Set enabled=false where no public obliques exist.",
+    "enabled": true,
+    "base_url": "https://kyfromabove.s3.us-west-2.amazonaws.com/imagery/obliques/Phase3/",
+    "eo_gpkgs": ["https://kyfromabove.s3.us-west-2.amazonaws.com/imagery/obliques/Phase3/FlightInformationData_GPKG/KY_KYAPED_2023_Season1_3IN_ImageFrameEO.gpkg"],
+    "eo_bbox_pad": 10000,
+    "frame_search": 12000,
+    "z_guess": 800.0,
+    "dem_sidecar_flipped": true
+  },
+
+  "model": {
+    "weights": "models/building_footprints_usa.pth",
+    "weights_url": "https://huggingface.co/giswqs/geoai/resolve/main/building_footprints_usa.pth",
+    "source": "ortho",
+    "res_m": 0.3,
+    "threads": 4,
+    "torch_threads": 1
+  },
+
+  "site": {
+    "map_bounds": [[37.65, -82.72], [37.98, -82.30]],
+    "max_bounds": [[37.5, -82.95], [38.1, -82.1]],
+    "summary_json": "site/martin_ky_summary.json"
+  }
+}
