@@ -346,3 +346,9 @@ heat and radar could not tell occupied homes from vacant ones there:
 
 Footprints, FEMA structures and lidar did work, and that is what this pipeline uses. The scripts are in
 `experiments/mcdowell_wv/`.
+
+## Licence
+
+The code and documentation in this repository are under the MIT licence (see [`LICENSE`](LICENSE)). The data in
+`data/` comes from the public sources listed in [`SOURCES.md`](SOURCES.md) and stays under their own terms and
+credit requirements.
