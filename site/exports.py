@@ -154,11 +154,24 @@ pi = ptsno[ptsno.block_geoid20.notna()]
 br['points_no_home_nofp'] = int((pi.key.str[0] == 'A').sum()); br['points_no_home_atbldg'] = int((pi.key.str[0] == 'P').sum())
 P_ = C[C.key.str[0] == 'P']; br['p_checked'] = int(len(P_)); br['p_home'] = int(P_.ai_call.isin(['home', 'likely home']).sum())
 br['unchecked_points'] = int(((AD.d_fp <= 30) & (AD.fe_kind == 'Residential')).sum())   # taken as homes without an AI check
+# ---- review order for possible adds (occupancy check of the sharper views), if it has been run
+RK = w(C0, 'aicheck', 'ranked_adds.csv')   # pipeline/s18_adds.py rank
+OCC = ['add_rank', 'occupancy_score', 'occupancy_type', 'occupancy_cues', 'occupancy_concern']
+if os.path.exists(RK):
+    rk = pd.read_csv(RK, dtype={'occupancy_cues': str, 'occupancy_concern': str}); rk['key'] = rk.key.str.upper()
+    C = C.drop(columns=[c for c in OCC if c in C.columns]).merge(rk[['key'] + OCC], on='key', how='left')
+    ad_ = C.suggested_action.str.startswith('Possible add')
+    assert C.loc[ad_, 'add_rank'].notna().all(), 'a possible add has no rank'
+    C.loc[~ad_, OCC] = np.nan
+    C['add_rank'] = C.add_rank.astype('Int64'); C['occupancy_score'] = C.occupancy_score.astype('Int64')
+    br['add_scores'] = {str(k): int(v) for k, v in C.loc[ad_, 'occupancy_score'].astype(int).value_counts().sort_index(ascending=False).items()}
+else:
+    for c in OCC: C[c] = np.nan
 print(json.dumps(br))
 
 # ---- write CSVs (GEOIDs as text: the .csvt sidecars tell GDAL/QGIS the column types)
 cols = ['key', 'spot_id', 'primary', 'suggested_action', 'queue', 'block_geoid20', 'lat_wgs84', 'lon_wgs84', 'ai_call', 'ai_check', 'first_call', 'ai_note',
-        'size_m2', 'nearest_address_m', 'source_id', 'fema_build_id', 'fema_occ_cls', 'fema_prim_occ', 'fema_sec_occ', 'fema_outbldg', 'fema_height_m',
+        'add_rank', 'occupancy_score', 'occupancy_type', 'occupancy_cues', 'occupancy_concern', 'size_m2', 'nearest_address_m', 'source_id', 'fema_build_id', 'fema_occ_cls', 'fema_prim_occ', 'fema_sec_occ', 'fema_outbldg', 'fema_height_m',
         'fema_image_date', 'fema_val_method', 'overture_building_id', 'footprint_source', 'overture_address_id', 'nad_uuid', 'nearest_fema_class_30m', 'lidar_roof_id', 'same_spot_as']
 O = C.sort_values(['block_geoid20', 'spot_id', 'primary'], ascending=[True, True, False])[cols]
 O.to_csv(f'{S}/data/candidates.csv', index=False)
@@ -184,7 +197,8 @@ with zipfile.ZipFile(f'{S}/data/{NAME}_luca_review.zip', 'w', zipfile.ZIP_DEFLAT
                'joins to TIGER tabblock20 GEOID20), county_totals (the bottom-line numbers on the page).\n'
                'AI calls are leads, not evidence; nothing has been checked on the ground. No street addresses are included.\n')
 # ---- viewer extras and per-block lists
-xinfo = {r.key.lower(): [r.spot_id, r.block_geoid20 if isinstance(r.block_geoid20, str) else '', r.suggested_action, r.source_id, r.same_spot_as, int(r.primary), r.fema_prim_occ or ''] for r in C.itertuples()}
+xinfo = {r.key.lower(): [r.spot_id, r.block_geoid20 if isinstance(r.block_geoid20, str) else '', r.suggested_action, r.source_id, r.same_spot_as, int(r.primary), r.fema_prim_occ or '']
+         + ([int(r.add_rank), int(r.occupancy_score), r.occupancy_type, r.occupancy_cues if isinstance(r.occupancy_cues, str) else '', r.occupancy_concern if isinstance(r.occupancy_concern, str) else ''] if pd.notna(r.add_rank) else []) for r in C.itertuples()}
 json.dump(xinfo, open(f'{S}/data/xinfo.json', 'w'), separators=(',', ':'))
 bdet = {}
 for r in bo.itertuples():

@@ -48,9 +48,12 @@ step() {
     review_bl) $PY $P/s16_review_sets.py aicheck_bl     # b and l AI-check batches (needs the site's cand.json)
               $PY $P/review_panels.py $W/aicheck/keys_bl.csv $W/aicheck/panels ;;
     exports)  $PY $ROOT/site/exports.py ;;              # candidates.csv, blocks.csv, GeoPackage zip, worklist numbers
+    adds)     $PY $P/s18_adds.py keys; $PY $P/s11_chips.py hires  # KY: possible adds at full detail (needs exports)
+              $PY $P/s18_adds.py panels; $PY $P/s18_adds.py strips; $PY $P/s18_adds.py batches ;;
+    rank)     $PY $P/s18_adds.py rank; $PY $ROOT/site/exports.py ;;  # review order from W/aicheck/adds_calls_*.csv
     *) echo "unknown step $1"; exit 1 ;;
   esac
 }
-STEPS=${*:-overture fema census county indexes score luca lidar merge cand detect model blocks chips basemap review aicheck site review_bl exports}
+STEPS=${*:-overture fema census county indexes score luca lidar merge cand detect model blocks chips basemap review aicheck site review_bl exports adds rank}
 for s in $STEPS; do step $s; done
 echo "done: $STEPS"

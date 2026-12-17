@@ -111,6 +111,61 @@ instructions above, changed as follows. The panel label does not say the FEMA cl
 - `model_outline`: leave empty. Notes: no street addresses, business names or personal details.
 - **Output**: `[out_dir]/work/aicheck/calls_p_[N].csv`, same header and checks as the b/l batches.
 
+## Review order for the possible adds (occupancy score)
+
+`s18_adds.py` makes this set after the exports step: the possible adds (homes or likely homes with no address
+point within 30 m) re-cut at full detail (`s11_chips.py hires`, 768 px for 60 m), one 4x2 panel each in
+`work/aicheck/adds_panels/<key>.jpg`, split into `adds_batch_[N].csv` (8 batches). The question changes: not "is
+this a home?" but **how likely is it that this building is a home someone is living in?** Some possible adds are
+barns, garages, workshops or sheds that the first check, working from 256-px views, got wrong. In Martin the
+batches were scored by a second AI model with these instructions.
+
+Each panel has seven views of the same spot: top row, the leaf-off ortho at 60 m and zoomed to 30 m, the NAIP
+(newer but blurry) at 60 m, the forward oblique at 40 m; bottom row, the backward, left and right obliques at 40 m.
+The magenta ring marks the building (for a big building it may sit on part of it). Red dots are existing address
+points. The obliques are the most useful: look for doors, windows, porches, chimneys and how the building is used.
+
+### Score (1 to 5)
+
+- **5 Lived in, clearly.** A dwelling (house, mobile home, cabin) with clear signs of use: vehicles parked at it,
+  a worn driveway or path to its door, a mowed yard, porch furniture, laundry, toys, trampoline or pool,
+  satellite dish, trash bins, garden, propane tank or AC unit at the house, smoke.
+- **4 Lived in, probably.** A dwelling with some signs of use, or a dwelling in good repair with a used driveway.
+- **3 A dwelling, use unclear.** It looks like a home (windows, door, porch, house shape) but there are no clear
+  signs either way, or trees or shadow hide them.
+- **2 Doubtful.** A dwelling that looks vacant or derelict (holed or collapsed roof, broken windows, overgrown, no
+  driveway or path), a camper or RV (not a permanent home), OR a building that could as easily be a garage,
+  workshop or barn as a home.
+- **1 Not a home.** Barn, pole building, garage, carport, workshop, shed, storage building, greenhouse,
+  commercial or farm building, or no building at all.
+
+Use these cues for type:
+- **Home**: windows on the walls, a front door with steps or a porch, house proportions, a chimney or vent
+  stacks, a mobile home's long box with skirting.
+- **Not a home**: large vehicle doors and few or no windows, metal pole-barn sides, open sides, hay, livestock
+  pens or gates against it, no path to a person-sized door.
+- **Outbuilding of an addressed home**: if a separate house with its own red address dot is close by (often within
+  20 to 60 m) and this building looks like its garage, shop or barn, score 1 or 2. But a second mobile home or
+  house on the same lot, with its own door, windows and driveway use, is a home: score it as one.
+- If the ring sits on part of a large structure that is plainly a house with a garage or barn attached, score
+  the house.
+
+- **New since the flights**: if the ortho and obliques show no building at the ring but the newer NAIP shows one,
+  it was placed after those flights. Score it 3 with type `new since 2023` (Martin's flight year; use yours):
+  NAIP is too coarse to judge use.
+
+Be decisive. Use 3 only when you really cannot tell. Do not let the earlier "home" call push the score up.
+
+### Output
+
+`[out_dir]/work/aicheck/adds_calls_[N].csv` with header `key,score,type,cues,concern`: `key` as in the batch file
+(lower case); `score` 1 to 5; `type` one of `house`, `mobile home`, `cabin`, `apartment`, `camper`, `barn`,
+`garage`, `workshop`, `shed`, `commercial`, `farm building`, `new since 2023`, `other`, `no building`; `cues` the
+evidence for the score in 15 words or fewer; `concern` what could make the score wrong, 10 words or fewer, or empty.
+No street addresses, names, licence plates or other personal details. Quote fields that contain commas.
+Hand corrections go in `adds_overrides.csv` (same columns, only the rows you change). Then `s18_adds.py rank` writes
+`ranked_adds.csv` and the exports step adds the review order to the site and the worklists.
+
 ---
 
 ## Notes

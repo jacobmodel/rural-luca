@@ -1,0 +1,385 @@
+key,score,type,cues,concern
+e3,1,garage,"Gable outbuilding with white end wall, no windows, concrete apron, no porch",Could be small house
+e17,1,commercial,"Large metal-clad building with big open bay, gravel industrial yard, pipes",
+e29,1,workshop,"Metal roof, open lean-to side, trucks, logs and clutter, no windows seen",Could be crude dwelling
+e46,4,house,"Large stone and shingle house, multiple gables, windows, paved drive, kept yard",Leaf-off view; no vehicles seen
+e60,1,garage,"Open-sided carport style building with truck beside it, no windows",
+e80,1,barn,"Rusty tin-roof barn with open front, sheds beside it, field setting",
+e102,4,house,"Two-story house with dormers, garage door, paved looped drive, mowed lawn",No vehicles visible
+e124,4,house,"House with deck stairs, garage doors, gravel loop drive, cars parked, hoop",Garage may be only use
+e149,1,workshop,"Gray metal gable building with large end door, no windows, farm track",Could be small dwelling
+e175,1,barn,"Tin-roof plank barn in pasture, boats and junk around, no windows",
+e186,4,mobile home,"Mobile home with additions, dirt drive, vehicles parked, clutter and yard use",Possibly derelict condition
+e208,3,mobile home,"Long mobile home with porch roof additions and dirt drive, trash by carport",Unclear if occupied
+e220,4,house,"White farmhouse with porch, paved drive, mowed yard, outbuilding, good repair",No vehicles visible
+e240,4,cabin,"Small brown house with outbuildings, looped dirt drive, yard, windows and porch",Could be seasonal
+e253,1,barn,"Long tin-roof barn with open gable end, stacked materials, woods",
+e276,1,barn,"Arched rusty metal-roof barn, white walls, vehicle door, tilled plot beside",
+e295,2,workshop,"Long green metal-roof building in woods, no clear windows, worn path",Could be mobile home or cabin
+e310,5,mobile home,"Mobile home with steps, trucks parked at it, greenhouse, dirt drive, yard items",
+e327,4,house,"House with metal roof and porch, vehicles and yard items behind, gravel drive",Cluttered; some outbuilding look
+e358,1,shed,"Small tin-roof outbuilding beside larger house, boat and clutter, no windows",Could be tiny cabin
+e384,4,cabin,"Small house with porch, mowed yard, trucks parked, picnic table, fire ring",Could be camp or guest cabin
+e397,1,barn,"Red metal roof, windowless brown walls, no door path, mowed field around",Could be a house without clear windows
+e414,1,other,"Pool pavilion between tennis court and pool at estate, no dwelling features",Possible guest quarters
+e429,2,farm building,"Green metal roof, one small window, open bay, steps at end, field setting",Could be small dwelling
+e448,2,cabin,"Rusty tin-roof structure in woods, dirt track, trees hide details",Could be shed or derelict
+e465,1,barn,"Rusty metal barn with collapsed lean-to, open side, gravel road",
+e482,1,other,"Covered swimming pool with small shed, no dwelling",Pool house possible
+e501,2,cabin,"Derelict shack with holed roof and debris, overgrown surroundings",Could be shed
+e523,5,house,"Dark-roof house with paved drive, RVs and vehicles parked, tarps, yard clutter",
+e545,5,house,"Red metal-roof house, above-ground pool, vehicles parked, deck, worn drive",
+e575,5,mobile home,"Mobile home with deck, cars and truck parked, mowed lawn, shed, driveway",
+e602,1,no building,"Open mowed field with faint garden rows, only barn-style sheds nearby",
+e632,1,shed,"Small red tin-roof outbuilding in shady yard near drive, no windows",Could be small cabin
+e660,2,cabin,"Rusty tin-roof wood structure with porch, pens, trailers around, weathered",Could be farm building
+e685,4,mobile home,"Mobile home in mowed field, deck steps, picnic table, windows, no vehicles",Possibly vacant
+e699,1,garage,"Dark-roof carport and shop sheds, cars parked in front, no windows",Could be part of a home
+e723,1,barn,"Red barn with big sliding bays facing yard, no porch, fenced pasture",
+e745,3,house,"Long gabled building with porch roof and dormers, deep shadow, gravel drive",Dark; occupancy unclear
+e763,1,shed,"Small maroon-roof building on gravel pad, close to neighbouring house, no windows",
+e788,1,workshop,"Long shed-like building with open sides, vehicles and junk crowded around",Could be dwelling
+e818,2,workshop,"Gray metal building with junk, trailers and vehicles, no porch seen",Could be mobile home
+e846,3,cabin,"Small house-sized building with door and window, shaded, no vehicles",Could be shop or shed
+e870,4,house,"White-sided house with garage end, vans parked, paved drive, mowed lawn",Could be only a garage
+e884,1,workshop,"Large metal pole building with garage doors, neighbouring shop, no windows or porch",Adjacent white building could be a home
+e906,2,other,"Collapsed tin-roof structure, debris, woods closing in, no path or vehicles",Could be old barn
+b1490,5,house,"Large luxury house, pool, patio furniture, paved drives, car parked, landscaping",
+b6196,3,house,"Small dark-sided building with door, trampoline and trash nearby, paved drive",Could be garage or shop
+l4634,4,mobile home,"Newer manufactured home with porch steps, two cars at drive, bare graded yard",Possibly new and unoccupied
+e4,2,cabin,"Dark two-storey wood building, track nearby, no clear windows or yard use",Could be cabin or barn
+e18,5,house,"Windows, porch steps, paved driveway with car, mowed yard",Could be addressed to a neighbour record
+e33,1,workshop,"Metal building with large door, surrounded by vehicles and junk, house nearby",Could be a converted home
+e49,1,shed,"Small metal-roof box, no windows or door path, sits beside driveway",
+e62,2,other,"Large metal-roof building on wooded slope, clutter around, porch-like side, no yard use",Could be rough cabin
+e81,1,garage,"Dark gable building by paved driveway, next to addressed house, no windows seen",Hidden in shadow
+e103,2,shed,"Small white metal-roof building beside road, van and junk piles, no windows visible",Could be small dwelling
+e131,3,mobile home,"Long red-roof box with attached lean-to, dirt track, water tank, clutter",Could be storage or derelict
+e153,2,other,"Small pale structure hidden under trees, mobile homes along nearby drive",Could be a trailer home
+e176,5,house,"Two-storey house, wrap porch, walkways, mowed yard, satellite dish",Could be addressed on another point
+e191,4,mobile home,"Long white mobile home, trucks and vehicles at it, worn dirt track",Cluttered; could be storage trailer
+e210,1,garage,"Open-sided carport shed on gravel court beside barns, horse trailer parked",Could be an addressed property outbuilding
+e221,3,mobile home,"Newer mobile home with windows and end porch, bare yard, dirt track, no vehicles",May be unoccupied or new
+e241,2,other,"Derelict patched-roof shack among outbuildings, no door path, worn track nearby",Could be occupied rural home
+e257,1,garage,"Open-sided carport roof beside paved lot and addressed house, railway side",
+e280,1,barn,"Weathered tin-roof shed on roadside, hay bales, propane tank, no windows",
+e296,1,farm building,"Very long white-roof poultry-type house, no windows, field setting",
+e314,5,house,"Red-roof house, trucks and camper parked, gravel drive, mowed yard",None significant
+e329,1,shed,"Small green-roof and tin sheds in vehicle and junk yard, no home features",Could include a trailer dwelling
+e360,1,barn,"Old tin-roof barn with lean-to by road, no windows or path",Could be derelict house
+e386,2,house,"Rusted roof with broken windows and holes, no vehicles or path, grass overgrown",Could still be used as storage or home
+e399,1,workshop,"Rust tin-roof gable box by road, plain white front wall, gravel pull-off, no windows",Could be small dwelling
+e415,2,house,"Patched tin roofs, trash piles, overgrown, wooded lot, no clear driveway use",Might be occupied shack
+e430,2,house,"Holed roof, collapsing wing, overgrown surroundings, no vehicles",Dense trees hide signs of use
+e449,1,barn,"Rusty tin gable barn with lean-to, camper-like sheds nearby, no windows",
+e466,5,house,"Large brick mansion, columned portico, paved court, pool, landscaped grounds",Maybe addressed under a different point
+e485,5,house,"Brick house with chimney, truck on gravel drive, above-ground pool, yard clutter",
+e502,5,house,"House with porch steps, cars parked on gravel drive, cleared yard",
+e527,2,house,"Roof partly stripped to rafters, broken openings, wooded lot, no vehicles or path",Could be outbuilding rather than house
+e552,3,other,"Patchwork tin-roof building with porch-like front, clutter and laundry line nearby, field track",Could be farm shed
+e579,5,house,"House with trampoline, vehicles, satellite dish, worn dirt yard",
+e607,2,workshop,"Metal-roof gable building on gravel lot with cars, few windows, sheds around",Could be a dwelling
+e635,2,barn,"Red tin roof with lean-to in fenced pasture, dark open sides, faint tracks",Could be small cabin
+e667,5,house,"House with tarp patch, yard chairs, gazebo, play items, worn dirt drive",
+e686,1,garage,"Open-sided metal-roof building with lean-to, boat and trailer on lawn, no windows",Could be mobile home
+e706,1,workshop,"Large white metal shop with bay doors, vehicles and junk, nearby sheds",Could contain living space
+e726,2,house,"Dark old building under trees, white gable end, tin barn beside, no clear yard use",Trees hide use; dish may serve it
+e750,1,garage,"Dark metal-roof outbuilding with garage-like end, beside covered hot tub, paved drive",Could be a pool house or cabin
+e764,1,garage,"Long metal-sided building with end door beside fenced pool, no windows seen",Could be pool house with living space
+e793,1,farm building,"Open-sided pole shelter in pasture, post-supported roof, animal pen nearby",
+e819,1,garage,"Red-walled metal building with roll-up door, car beside, grass track, no windows",
+e847,5,mobile home,"Blue-roof mobile home with deck, stepping-stone path, vehicles, worn dirt lane",
+e872,2,other,"Small worn white trailer-like unit, patched roof, beside addressed house with carport",Could be small occupied trailer
+e886,1,shed,"Small wood-sided green-roof shed among gazebos and yard clutter, no windows",Could be cabin
+e908,1,barn,"Gray tin-roof barn with open board front on pasture, tracks and pond, no windows",
+b1781,2,barn,"Red-roof gabled building with dark open wall, horses and pool nearby, wooded",Could be a cabin or house
+l221,2,other,"Green metal-roof long units in woods linked by walkways, camp-like, no vehicles",Could be cabins used as dwellings
+l4635,4,house,"Newly built house with porch, dormers, gravel drive, truck, pool; bare yard",New build may be unfinished or vacant
+e5,1,shed,"Open-sided metal-roof shed beside junk yard and equipment, no windows or door",
+e20,1,farm building,"Long metal-roof livestock pens and outbuildings, no windows, rubble around",Could be rough dwelling
+e35,5,house,"Gray-roof house with deck, trampoline, white car in gravel drive, yard mowed",
+e50,2,other,"Long white narrow building with windows on upper level, truck nearby, worn track",Could be storage or old house
+e64,2,cabin,"Small cabin under trees with chimney, rusty roof, outbuildings, little yard use",Shadowed; could be occupied
+e82,1,barn,"Red metal barn with open shed side, gravel lot, fences",
+e105,1,shed,"Rusty metal-roof sheds and barn beside gravel track, no windows or doors",
+e133,1,workshop,"Metal-roof utility building in orchard, log piles, no windows or path",
+e155,5,house,"Large shingle house with porches, paved drive, patio furniture, mowed yard",
+e178,1,garage,"Large metal-roof building with big vehicle doors, trucks and trailers parked, yard clutter",Could be shop-house
+e194,2,other,"Ring on wooded empty ground; trailers, RV and vehicles clustered to southwest",Ring offset from actual building
+e211,1,garage,"Small gabled garage with car on paved pad, houses nearby with own porches",
+e222,1,shed,"Long narrow windowless metal building beside dirt road, other outbuildings nearby",
+e242,3,mobile home,"Mobile home with gravel drive and car, but scattered debris and lumber piles",Possibly derelict or under repair
+e258,1,workshop,"Big metal shop with garage doors, many trucks and junk, house up the drive",Could be shop-house
+e284,2,mobile home,"Old mobile home with windows, debris around, no worn driveway or vehicles, overgrown",Might be occupied
+e298,2,other,"Small white box with brown roof by paved drive, no clear windows or door",Could be small house
+e318,1,garage,"Metal building with large garage door, trailer and truck parked at front",
+e330,2,house,"House wrapped in house-wrap with new roof, dirt track, no vehicles or yard use",Construction may finish soon
+e362,4,house,"Brown-roof house with windows, worn gravel yard, sheds, trees; no vehicles seen",
+e388,2,garage,"Building with garage door, old trucks and junk around, looped gravel drive",Could be house with heavy use
+e401,3,house,"Small gabled house with side porch by road, mowed yard, next to addressed house",Could be outbuilding or vacant
+e417,2,other,"Small metal-roof building, RV parked beside, gravel loop drive, no windows seen",Could be cabin or shop
+e439,4,mobile home,"Long mobile home with cars parked, gravel drive, some clutter, windows and door",
+e454,2,other,"Patched red and metal roof shack, trailers nearby, cattle, bare dirt, trees",Could be rough dwelling
+e468,4,house,"Brown-roof house with garage doors, truck on paved drive, mowed yard",Ring near roof edge; garage-like
+e489,1,garage,Row of garage or storage buildings with vehicle doors along gravel road,
+e503,1,barn,"Rust-roof barn with pens, vans parked, gardens and greenhouse nearby",
+e529,5,mobile home,"Mobile home with additions, several vehicles, pools, gravel drive, propane tank",
+e554,1,barn,"Rust-roof barn with farm equipment piled beside it, no windows",
+e582,1,shed,"Small open-sided metal-roof shed in woods, no windows, no path",
+e612,3,cabin,"Long blue-roof cabin with steps, deck and windows, outbuildings, bare dirt; no vehicles",Could be hunting camp
+e640,2,farm building,"Patchy rusty tin-roof old building, animal pens and sheds around, no clear windows",Could be old dwelling
+e669,2,workshop,"White gable building with rusty roof, several vehicles parked, no windows seen",Could be small house
+e688,5,mobile home,"Mobile home with windows, deck, steps, gravel drive, trucks and cars parked",
+e710,3,mobile home,"Long white mobile home in mowed clearing by road, add-on shed, no vehicles",Could be vacant or greenhouse
+e727,4,house,"Small dark-roof house with yard items, pickup and car on gravel pad, mowed lawn",Cluttered; could be storage
+e752,2,workshop,"Metal-roof building with lumber piles and scrap, gravel drive, few windows seen",Could be cabin
+e768,1,commercial,Large mixed metal salvage or repair buildings with fire trucks and equipment yard,
+e794,4,mobile home,"Long mobile home with windows, porch, several vehicles, dirt drive, some clutter",
+e820,1,barn,"Rust-roof barn with open front, junk beside it, track by it",
+e850,2,other,"Green-roof long building by gravel road, tarps, car nearby, few windows",Could be house or shop
+e873,4,mobile home,"Small white home with vehicles parked at it, mowed yard, sheds, neighbors close",
+e893,4,house,"Neat house with deck and French doors, paved drive, mowed grass, no vehicles seen",
+b131,5,house,"House with solar panels, propane tanks, vehicles, pool, lots of yard items",
+b2077,3,cabin,"Long brown-roof building with side porch, fire pit, near paved drive; no windows clear",Could be open shed or pavilion
+l1884,4,house,"Small house with paved drive, trampoline, vehicles, carport and outbuildings nearby",
+l5189,3,mobile home,"Mobile home beside dirt road, row of junk vehicles, small porch; use unclear",Possibly vacant or storage
+e8,5,mobile home,"Long mobile home, trucks parked at it, gravel loop drive, mowed yard",
+e21,1,workshop,"Green metal-roof shop, big doors, trailers and vehicles around, no windows",Could be shop beside a dwelling
+e38,1,barn,"Large pole building, garage door at end, no windows, no path",
+e52,1,farm building,"Old rusty-roof shed, open side, overgrown, no door path",
+e66,2,workshop,"Cluster of rusty and dark metal-roof buildings, junk piles, worn gravel yard, no windows seen",Could be a house in the cluster
+e84,1,shed,"Small metal-roof building with red wall, no windows, no path, wooded",
+e106,1,other,"Old school buses parked in a field, no building",Buses might be lived in
+e134,2,mobile home,"Metal-roof trailer in leafless woods, no drive or vehicles, looks idle",Heavy trees hide use
+e156,4,mobile home,"Long mobile home with propane tank, cars, boat and trailer in yard, gravel loop drive",Roof dark and plain
+e180,3,house,"Red-roof white house with porch and gravel drive, no vehicles, leaf-off woods",Could be vacant or seasonal
+e197,1,shed,"Weathered tin shed with junk piles, no windows or path, near road",
+e212,2,workshop,"Metal-roof building with vehicles and clutter, no windows seen, shadowed",Could be a home with yard use
+e224,2,house,"Old house with holed roof and exposed rafters, but vehicles and drive nearby",Cars nearby may mean occupied neighbour
+e244,1,other,"Semi box trailer used as storage, yard clutter, vehicles, no windows",Could be lived-in yard clutter
+e265,2,shed,"Row of joined rusty-roof sheds in field, pool nearby, no clear door or path",Could be cabin row in use
+e286,1,farm building,"Brown and tin-roof barn-like sheds with pens, dirt tracks, no windows",
+e299,2,barn,"Gambrel barn-style building with paved drive, few windows, shed beside",Could be a converted dwelling
+e319,1,workshop,"Open-front metal shop with junk piles, tarps, old vehicles, no windows",
+e333,2,garage,Garage with dormers and garage doors on paved lot beside red-roof house,Dormers could mean living space above
+e377,1,barn,"Open-sided red-roof pole building with gravel apron, small shed beside",
+e390,2,mobile home,"Weathered mobile home with rusty roof, wrecked vehicles around, tall dead grass, no path",Might still be occupied
+e404,3,cabin,"Brown-roof cabin-like building in woods, campers nearby, trees hide yard",Could be a shed or camp
+e419,1,no building,"Open lawn with trampoline and worn paths, no structure at ring",Building may be removed since 2023
+e440,1,barn,"Old red tin barn with collapsing roof, junk vehicles, dirt track",
+e456,1,garage,"White gable garage beside roadside house with cars, open front, junk stacked at it",
+e469,2,farm building,"Joined tin-roof sheds with log piles, open sides, weathered boards, no door path",Could be an old cabin in use
+e491,2,mobile home,"Long dark-roof trailer in overgrown junk-filled hollow, no path, looks derelict",Neighbouring trailers may be occupied
+e505,1,barn,"Rusty tin barn-like building with scrap vehicles and equipment, dirt track",
+e530,1,shed,"Tin-roof outbuilding with stacked wood, behind addressed house, camper and mower in yard",
+e559,1,barn,"Arched tin barn with open end, in pasture, no windows or path",
+e586,1,other,"Open-sided pavilion or carport with boat beside pool and sheds, no walls",
+e619,2,mobile home,"Long rusty-roof building with holed roof section, truck nearby, no clear door or steps",Vehicle and track suggest possible use
+e641,1,garage,"Square gable garage with wide door, concrete apron, trailer beside, no windows",
+e671,2,cabin,"Dark-roof multi-gable building, wood-sided porch-like front, dirt track, wooded hillside",Could be a hunting cabin in use
+e690,1,barn,"Old rusty-roof barn with open sides, log piles, no windows",
+e713,1,barn,"Patched tin-roof barn in pasture, no windows or door path, no yard use",
+e734,3,mobile home,"Long metal-roof trailer with added tin lean-tos, vehicle under cover, worn dirt yard, wood piles",Could be a shop or storage
+e756,1,barn,"Old dark barn and tin sheds with tractors, dirt farm tracks, no windows",
+e769,2,mobile home,"Collapsing trailer in leafless woods, broken roof edges, no drive or vehicles",Derelict; likely vacant
+e797,1,shed,"Red-roof open-front shed on dirt pad, near green-roof house, stored items",
+e821,2,barn,"White gambrel barn with end barn doors, roof vents, mown field, no drive or path",Could be a converted dwelling
+e854,4,mobile home,"Mobile home with blue-tarp addition, car parked, trash piles, worn dirt yard",Clutter may mean neglect
+e874,2,garage,"Gable-roof garage or shed with truck parked beside, near pool and other buildings",Could be part of a dwelling
+e898,3,mobile home,"Long metal-roof trailer, gravel drive alongside, no vehicles or yard items, shaded",No clear signs of use
+b411,3,house,"Rusty tin-clad small house, vehicle on dirt drive, sheds and debris around",Could be workshop or storage
+b4114,3,cabin,"Brown-roof cabin-like building with steps and gravel drive, trees, no vehicles",Could be hunting cabin or shop
+l1996,3,house,"New-looking siding house with porch steps, bare construction dirt, no vehicles",May be unfinished or newly built
+l5405,5,mobile home,"Newer mobile home with porch steps, AC unit, trucks parked, paved loop drive",
+e10,1,garage,"Windowless gable building beside junk-strewn yard, no door path",Could be small dwelling
+e22,5,house,"Two-story house, deck, vehicle at driveway, mowed lawn",
+e39,2,workshop,"Metal-sided building with red roof, in woods, no windows or vehicles",Could be a cabin
+e53,2,shed,"Small white building, metal roof, few windows, near other outbuildings",Could be small dwelling
+e69,1,garage,"Long building with garage door, pool and small shed nearby, house up the lane",Could be a dwelling
+e90,2,cabin,"Green-roof small building, paved drive in woods, no vehicles or yard",Could be occupied cabin
+e110,1,barn,"Open-sided pole shed with rusty roof, debris, no walls or windows",
+e136,3,cabin,"Rough multi-roof building inside gravel loop, trucks nearby, woodpile, construction look",Possibly unfinished or work building
+e157,2,workshop,"Plain building with vehicles, scrap and materials piled along it, dirt lane",Could be lived in
+e182,2,cabin,"Small shack with glassed porch, wooded slope, no vehicles or worn path",Could be occupied cabin
+e200,3,mobile home,"Long white box with rust roof, mowed fenced yard, brush piled at end",May be vacant or storage
+e213,3,house,"Green metal roof house shape with side door, wooded, no drive or vehicles",Could be vacant cabin
+e228,2,cabin,"Green-roof building under trees, no driveway, vehicles or yard visible",Hidden by trees
+e246,1,no building,"Open grass at ring in 2023 ortho, no structure visible",NAIP shows a long roof there
+e266,2,garage,"Large dark-roof building with garage door at paved drive, close to addressed house with pool",Could be a dwelling
+e289,1,barn,"Old rusty-roof barn, collapsed lumber piles, farm tracks and pond",
+e300,2,cabin,"Green-roof building in woods, open timber side, dirt track, lumber nearby",Could be lived in cabin
+e320,2,mobile home,"Weathered trailer, overgrown, junk cars alongside, no visible path to door",Might be occupied
+e337,2,garage,"Gambrel-roof building with parked vehicles at gravel drive, no windows seen",Could be a dwelling
+e378,5,house,"Hip-roof house with porch, windows, paved drive, carport and outbuildings, mowed yard",
+e391,2,mobile home,"Weathered trailer in trees beside road, several trailers nearby, no path or vehicles",Might be occupied
+e407,1,barn,"Rust-roof open-sided shed with lumber, sawdust and farm trailers",
+e420,2,workshop,"Metal-roof building with vehicles at large door, gravel yard, near addressed lot",Could be dwelling
+e442,1,commercial,"Large rust-roof building with garage door, barrels, scrap and equipment yard",
+e457,4,house,"Two-story building with windows and deck, campers, vehicles, barrels and clutter around it",Ring sits beside building; could be shop
+e470,3,cabin,"Small cabin with porch and metal roof in clearing, no vehicles or drive seen",Could be vacant or seasonal
+e493,1,barn,"Rusty tin-roof shack in woods, open lean-to side, truck parked beside",Could be old cabin
+e506,1,no building,"Bare ground and parked truck with trailer at ring, no structure visible",NAIP shows long roof there
+e535,1,barn,"Weathered barn with arched rusty roof, no windows, roadside, small sheds beside",
+e567,1,garage,"Red metal-sided buildings with open fronts, small sheds nearby, gravel pad",Could be small dwelling
+e588,4,house,"Small white house with porch, gravel drive and carport roof, trash nearby, wooded lot",Could be vacant
+e623,4,house,"Weathered house with additions, trucks parked, worn dirt tracks, junk around",Could be derelict or shop
+e644,1,shed,"Two small roofed structures, open carport-like sides, no windows or door path",Could be small dwellings
+e676,2,workshop,"Red metal-roof box, junk cars and scrap around, no windows visible",Could be lived-in trailer
+e692,4,mobile home,"Long white mobile home with windows and skirting, dirt lane, vehicle and items beside",Could be vacant
+e714,2,house,"Collapsed roof, debris, rusted sheet panels, derelict house",
+e737,2,farm building,"Large plain shingled gable building, stone base, debris, near poultry-type long roofs",Could be a house under repair
+e758,2,house,"House shape with patched roof, overgrown wooded lot, paved drive, no vehicles",Could be occupied
+e770,4,house,"Small house on posts with deck and steps, car, trash and worn dirt track",Could be seasonal
+e808,1,barn,"Long rusty tin-roof multi-bay barn, no windows, in woods",
+e830,3,house,"Old white-sided house with dark roof, dirt track passes, mowed field, no vehicles",Looks possibly vacant or neglected
+e858,1,barn,"Rusty tin gambrel barn with red board siding, open lean-to, no windows",
+e876,5,house,"Large modern house, pool, paved drive with car, garage doors, landscaped lawn",
+e899,5,mobile home,"Mobile home with entry awning, cars parked at it, gravel drive, trash around",
+b438,2,mobile home,"Weathered trailer in overgrown lot, collapsed shed next to it, no vehicles or path",Might be occupied
+b4164,2,cabin,"Small red-roof gabled building in mowed field, no windows or vehicles visible",Could be shed or garage
+l2017,5,mobile home,"Newer gray manufactured home with door, steps, car parked, fenced yard, worn dirt",
+l5845,5,mobile home,"Mobile home with entry porch, windows, three vehicles on gravel drive, mowed yard",
+e12,1,shed,"Collapsed open-framed tin building, no door or windows, overgrown, rough track",
+e24,5,mobile home,"Long mobile home with vehicles, wide gravel driveway, propane tanks, AC unit",
+e40,1,shed,"Small red-roofed outbuildings among tarps and junk, no windows or path",Could be a cabin in the cluster
+e55,2,garage,"Large-door gable building with concrete drive, attached shed, no windows seen",Could be a house with wide garage
+e70,1,commercial,Large rusty metal-roof shop with big paved lot and many vehicles,Could include a residence
+e91,2,farm building,"Patchwork tin-roofed small structure, dirt loop track, garden plot nearby",Might be a rustic cabin
+e114,1,shed,"Plain brown-roof gable outbuilding with large door end, near a house",
+e137,1,barn,"Metal-roof barn and sheds with livestock pens, gates, concrete pad",
+e158,4,mobile home,"Mobile home with white roof, attached carport, boat, pool, clutter, path",Cluttered yard may mean vacant
+e183,2,shed,"Brown-roof small building hidden by brush, row of similar cabins or sheds",Row of cabins possible
+e202,3,house,"Small gable house or cabin, vehicles parked, dirt yard, clutter around",Could be derelict or workshop
+e214,2,mobile home,"Long low roof in deep shadow, path nearby, no clear use signs",Hard to see in shade
+e235,1,garage,"Dark-roof gabled building with garage door end, paved drive and truck, attached green shed",Could be a house with garage
+e247,1,barn,"Collapsing rusty tin barn, sagging roofs, no windows or path",
+e271,1,barn,"Cluster of tin barns and sheds, red truck, farm yard, no windows",
+e291,5,house,"Large manufactured home with deck, steps, pool, long gravel path",
+e302,2,shed,"Small rusty-roof building with vehicles at it, near addressed house, few windows",Could be a small dwelling
+e321,2,workshop,"Dark-roof shop-like building with camper, debris and vehicles around",Cluttered homestead may be lived in
+e344,5,house,"Green-roof house with vents, porch steps, car in gravel pad, mowed yard",
+e379,1,shed,"Small brown-roof shed beside covered pool, vehicles around",Could be a pool house
+e394,1,barn,"Open-sided rusty barn in woods, partly collapsed, no path",
+e408,3,house,"Red-roof small house with door, dirt drive, mowed yard, outhouse nearby",Could be a vacant camp cabin
+e423,1,farm building,"Long tin-roof livestock shed with pens, dirt yard, no windows",
+e443,2,shed,"Gable tin building by road with clutter and old vehicles, no windows",Could be a worn dwelling
+e461,2,garage,"Green gable building with open door end, vehicles and gravel track, no windows seen",Could be a small house
+e473,1,barn,"Large tin barn with lean-to, vehicles and tractors, farm lane",
+e495,4,mobile home,"Mobile home with steps, picnic tables, mowed yard, parked car, fence",
+e513,3,house,"Dark-roof house with windows, road drive, yellow equipment and debris",Cluttered and possibly derelict
+e537,2,workshop,"Black-roof building with trash and junk piles, dirt drive, no windows",Could be a worn dwelling
+e570,1,barn,Red-roof gambrel barn with stall doors and lean-to wings,
+e591,5,house,"Manufactured home with porch steps, vehicles, mowed yard, outbuildings and gazebo",
+e628,2,other,"Dark-roof camp-style building with bleachers and stairs in woods, no vehicles",Could be a cabin
+e645,5,house,"Log-style house with orange roof, AC unit, dish, vehicles, mowed yard",
+e677,3,mobile home,"Mobile home with windows and door steps on bare dirt, no vehicles",Could be vacant
+e693,2,farm building,"Rusty-roof outbuilding with white lean-tos, garden plots, farm equipment around",Could be a worn dwelling
+e715,2,garage,"Brown-roof gable with garage door, concrete drive, truck and trailer",Could be a house on slope
+e738,2,garage,"Dark-roof gable building with red truck on concrete pad, near addressed house",Could be a small house
+e760,2,workshop,"Tan gable building with side windows, sheds and clutter, worn ground",Could be a small dwelling
+e774,2,shed,"Green metal building with path from road, mowed yard, debris piles",Could be a small dwelling
+e809,1,shed,Small open-sided tin-roof shelter in field beside road,
+e832,2,cabin,"Dark roof cabin-like building in woods, collapsing, no path or vehicles",Could be occupied cabin
+e862,5,house,"Large house with playset, trampoline, pool, garage doors, driveway",
+e880,2,farm building,"Long white metal building with farm sheds, gravel, one door and windows",Could be a house-like dwelling
+e900,1,shed,"Two small weathered tin sheds beside dirt road, no windows",
+b444,4,house,"Brown-roof house with garage doors, paved drive, vehicles, camper, trampoline",Could be only a garage
+b4368,1,commercial,Large white metal shop with junk vehicles and farm clutter,
+l2615,4,mobile home,"Mobile home with porch steps, mowed yard, gravel drive",
+l6114,2,mobile home,"Mobile home with dish but overgrown grass, rusty roof, no vehicles",May be occupied despite weeds
+e13,2,shed,"Small metal-roof building with open covered porch side, no driveway, mowed field",Could be a small cabin
+e25,2,workshop,"Gable building with white siding, gravel apron, boat and debris nearby, few windows",May be a house
+e43,2,barn,"Barn-style red roof with cupola, carriage doors, set among addressed houses",Could be converted dwelling
+e56,3,cabin,"Small red-roof building with porch, garden plots beside it, no vehicles",Could be a storage building
+e73,1,garage,"Garage doors, wide concrete apron, cars parked, addressed mobile home next door",
+e92,1,commercial,"Metal-roof building beside concrete pads, near road, no windows visible",Dark shadow hides detail
+e121,3,mobile home,"Mobile home with worn patched roof, vehicles and heavy clutter yard, dirt track",Clutter may mean abandoned
+e141,1,barn,"Small red barn with gravel pad, door on end, pasture",
+e163,1,farm building,"Large rusty metal-roof barn with attached lean-tos, livestock lots, dirt tracks",
+e184,5,house,"House with porch steps, two vehicles at gravel drive, dish on roof",
+e203,1,garage,Hip-roof detached garage with two doors facing large concrete court beside big house,Could be guest house
+e216,5,mobile home,"Mobile home with deck, truck at door, worn gravel drive, outbuilding beside",
+e237,1,other,Semi-trailer box parked beside gravel road with farm clutter,
+e248,1,farm building,"Long low barn or poultry house with roof vents, equipment in end door",
+e274,2,workshop,"Patchwork metal-roof sheds amid scrap and debris, no windows or door path",Could be improvised dwelling
+e292,1,no building,"Bare ground and logs at track edge in 2023, no structure visible",NAIP shows a small structure
+e307,1,garage,"Large shop with garage doors on end, paved apron, addressed house and playset beside",
+e322,2,shed,"Small rusty-roof shack in bare dirt yard with scrap and equipment, no clear door path",Could be a rough cabin
+e349,2,cabin,"Small shack with patched tarp and metal roof in woods, no driveway",Could be occupied hunting cabin
+e381,5,house,"Large dormered house, paved loop drive, mowed lawn, garden plot, outbuilding",
+e395,2,garage,"Gable building with truck on paved apron, no windows seen, addressed house uphill",Could be small house
+e409,1,farm building,"Large barn with kennel rows and animal pens, small sheds beside",
+e426,1,farm building,"Rusty patchwork metal roof, open sides, sheep pasture, no windows",
+e445,1,other,"Open-sided green metal carport or pole shelter on concrete pad, pickup nearby",
+e463,2,workshop,"Long dark shop-like building with open end bays, dirt yard with equipment",Dark shadow hides windows; might be a house
+e474,1,garage,"Two gable garages with overhead doors facing paved court, carport beside",
+e496,3,mobile home,"Long mobile home with deck at end, mowed clearing and worn track, no vehicles",Could be vacant
+e519,1,shed,"Small rusty-roof shed with wide open front, concrete path, woods, second shed near",
+e540,5,cabin,"Cabin with large deck and furniture, vehicles on gravel drive, yard clutter, smoke in NAIP",
+e573,5,house,"Large dormered house, vehicles parked at it, paved court, addressed estate buildings",
+e592,3,house,"Small farmhouse with lean-to, faint paths, garden pens nearby, no vehicles",Could be vacant or storage
+e630,1,farm building,"Long white metal building with dark open bays, solar panel nearby, bare pasture",Could be hunting cabin
+e657,2,house,"Rusty-roof house with holed roof section and broken upper wall, no drive use",Could be occupied despite damage
+e679,2,workshop,"Flat metal-roofed box in woods, no windows or porch seen, cars parked 20 m away",Could be a mobile home
+e695,4,house,"Two-story house with windows and balcony rail, mowed lawn beside paved road",No vehicles seen; leaf-off shadow
+e719,1,garage,"Gable building with large end door, portable shed, junk and gravel pad beside",
+e739,3,cabin,"Shack with patched roof among coops, small sheds and tents, mowed yard",Could be a farm or camp outbuilding
+e761,1,garage,"Concrete utility or garage building with metal roof, trash bins, paved lot, addressed houses near",
+e784,3,mobile home,"Small dark-roof building with white front wall, mowed yard, worn track, tarp on roof",Could be a shed near addressed house
+e811,4,mobile home,"Mobile home with green roof, paved drive, mowed lawn, garden and sheds",Ring sits on grass in the 2023 ortho
+e835,4,mobile home,"Long mobile home with deck end, cars at gravel drive, lumber piles, yard worn",Could be storage or abandoned
+e863,2,shed,"Small red-roof building with solar panel, ATV and trampoline near, dirt track, no porch",Could be small cabin
+e881,2,workshop,"Metal-roof shop in yard full of vehicles, parts and scrap, trampoline nearby",Cluttered yard may mean occupied home
+e902,2,other,"Pool house beside pool with lounge chairs, part of large addressed estate",Could be guest house
+b707,3,house,"Red metal-roof house with covered porch and attached wing, mowed lawn, no vehicles",Next to large paved lot; could be office
+b4875,1,workshop,"Open-sided metal shop with tractors and trucks, bare dirt work yard",
+l2661,4,mobile home,"Newer mobile home with windows, entry steps, fresh gravel drive, red truck near",Bare yard may mean newly placed or vacant
+l6358,1,commercial,"Barn-style building with large doors and equipment, beside aggregate stockpiles",
+e14,4,cabin,"Two joined green-roof cabin buildings, truck on paved drive, RV beside, mowed yard",Could be garage plus shop
+e26,1,farm building,Rusty collapsing metal-roof structure in brush; no door path or windows,
+e44,1,barn,Large metal pole barn; vehicle-size doors; log piles; no windows,
+e58,1,farm building,Rusty roofed shed with livestock fence gate and trailers beside,Could be derelict dwelling
+e76,2,other,Large brown-roof building in woods; no visible windows; dirt track; outbuildings near,Might be a cabin or lodge
+e96,4,house,Green roof house with covered porch; trucks parked; dirt drive worn,Cluttered; might be semi-derelict
+e123,4,house,Small house with white wall; red truck on drive; shed; mown yard,Could be outbuilding or small garage
+e144,5,mobile home,Mobile home with porch steps and ramp; vehicles parked; worn drive,
+e174,3,mobile home,Mobile home amid clutter and junk; vehicles near; yard unkempt,Door and use unclear; may be storage
+e185,5,house,New large house with pool; paved drive; vehicle at garage,
+e205,1,shed,Open-sided shed with equipment and old truck beside; no windows,
+e217,1,barn,Open-sided rusty barn in woods; no door path or windows,
+e239,4,cabin,"Gray-roof cabin with porch; paved drive, mowed lawn, picnic table",Could be rental lodge or event building
+e251,3,house,"Small gray-roof house in woods; dirt drive to it, porch roof section",Use unclear; shaded
+e275,2,cabin,"Small red-roof shack; windows on one side, no vehicles, no path",Hunting cabin or storage
+e294,2,house,"Old farmhouse with porch, rusty roof with hole, no vehicles or drive",Could be occupied; mowed field
+e309,1,barn,Red metal-roof stone-base barn; open dark front; trailer beside; no windows,
+e324,1,other,Open-sided picnic shelter in woods; no walls,
+e352,2,shed,Cluttered woods compound; red-roof outbuildings; debris; no clear door or windows,Could be a lived-in cabin
+e382,1,garage,Garage with large overhead door; car parked beside; no windows,Could be small dwelling
+e396,2,farm building,"L-shaped gray metal building, RV beside, dirt drive; few windows",Could be long mobile home
+e411,3,cabin,"Small wood-sided cabin with deck beside road; leaf cover, no vehicles",Use unclear; may be vacant
+e428,4,house,"Empty field in 2023 ortho; NAIP 2024 shows house, pool and drive",Built after 2023 imagery; ring may be misplaced
+e446,5,house,"Brick house with porch, cars on paved drive, boat, fenced yard",
+e464,3,cabin,"Green-roof cabin cluster in woods; gravel drive, steps to door",Could be camp or storage buildings
+e477,2,garage,Small gabled building on gravel loop; clutter and vehicles; neighbor house close,Could be a small home
+e499,3,house,"Small dark-roof gabled house in woods clearing; mowed, no vehicle or drive seen",Shaded; use unclear
+e521,5,house,"House with deck and furniture, trampoline, carport, gravel drive, vehicles",
+e544,3,cabin,Small dark building in woods beside gravel road; truck parked at it,Shaded; may be shed or storage
+e574,1,barn,"Open-sided pole building with gravel apron, trucks, trailer, trampoline; no windows",Could be garage of adjacent home
+e600,3,mobile home,"Long mobile home, rusty roof, steps, mowed lawn; no vehicles; near addressed house",May be vacant or storage
+e631,1,no building,Ring on bare ground with debris between two small white sheds,Shed nearby could be cabin
+e659,2,workshop,Green-roof building in junk-strewn yard; vehicles and scrap beside; garage-like front,Could be a lived-in home
+e682,4,house,"Small dark-roof house, mowed yard, power line to it, yard items",No vehicle or clear drive
+e698,1,barn,"Large dark-roof barn with side lean-tos; fenced lot, log piles; no windows",
+e722,2,house,"Roof framing and bare rafters, debris around; under construction or collapsed",Could be ongoing build
+e740,2,shed,Small shack in junk and equipment yard; pool nearby; no clear door,Could be a lived-in shack
+e762,1,barn,Collapsing old barn with rusty roof; boards missing; no windows,
+e787,1,garage,Open-front green-roof shop beside addressed buildings; equipment nearby,
+e813,4,house,New two-storey house with dormers; camper on site; 2024 NAIP shows finished with vehicle,Under construction in 2023 imagery
+e843,2,garage,Brown-roof building with end garage door on paved loop drive; few windows,Could be small house
+e864,2,mobile home,"Mobile home with patched roof, junk cars, tall dead grass, no drive",Windows intact; might be occupied
+e882,2,shed,"Cluster of small tin-roof shacks, garden plots, fire pit; no clear dwelling",Could be a rustic homestead
+e903,1,other,Debris-strewn yard with trailer shell and small shed; scrap everywhere,
+b1034,3,house,"Flat-roof building with roof deck, tarps, furniture; garden plots, paved drive, vehicles",Odd structure; may be commercial or storage
+b5529,1,barn,Large red metal-roof open-sided barn; no windows or door path; mowed pasture,
+l4007,5,house,"Newer house with porches, fresh paved drive, car, mowed lawn",
+b597,3,house,"Large dark-roof building with many roof vents; overgrown, no vehicles or drive",May be vacant or institutional

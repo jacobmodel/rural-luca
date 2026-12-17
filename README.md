@@ -79,6 +79,18 @@ get a call on whether the nearest model outline is a real building. The rules ar
 clear residential cues. In Martin every candidate was checked: queues a and e by one model, b, l and p by a second
 AI model with the same views and rules.
 
+### Review order for the possible adds
+
+The first check worked from 256-px views. To sort the possible adds by how likely someone lives there, step `adds`
+cuts them again at 768 px for 60 m, close to the photos' native detail (about 790 px for the ortho and 880 for the
+obliques), with area-average resampling instead of nearest-neighbour. That alone makes doors, windows, porches and
+vehicles much easier to see. Sharpening filters and AI upscaling were not used: they add contrast or invent detail
+that is not in the photo. A second AI check scores each add from 5 (lived in, clearly) to 1 (not a home: barn,
+garage, shed, workshop), using `prompts/ai_check.md` (occupancy section). Step `rank` sorts by that score, then the
+first call (home before likely home), then how many sources see a building there, then FEMA's occupancy class. The
+site lists the adds in that order, shows the score and the cues in the viewer, and opens the sharper views in the
+zoom box.
+
 ### From calls to a worklist
 
 `site/exports.py` (step `exports`) turns the calls into one suggested action per candidate:
@@ -160,9 +172,17 @@ a point on the wrong side of a block line.
   classes as residential, which were not checked. 368 of the 384 adds are in blocks where address points already equal or exceed the Census count. This is
   a gap between two lists, not a count of missing housing units; only the Title 13 address list LUCA participants
   receive can confirm it.
+- **Review order for the possible adds.** The second look at sharper views scored the 384 adds: 43 clearly lived
+  in, 43 probably, 50 a home whose use is unclear, 111 doubtful and 137 probably not a home (mostly garages, sheds,
+  barns and workshops near an addressed house). Without the 137 the gap would be about +601. Five structures appear
+  only in the 2024 NAIP, so they were placed after the 2023 flights; they are scored 3 (`adds_overrides.csv`).
+  Spot checks of the top and bottom of the list held up. A vacant but habitable home still counts as a housing
+  unit for LUCA, so a low score means "check first whether it is a home", not "leave it out". The calls are in
+  `data/martin_ky/adds_calls.csv` and the order in `ranked_adds.csv`.
 - **Downloads.** The `exports` step writes `candidates.csv` (3,223 queue rows, 2,646 spots: suggested action,
   `spot_id` and `primary`, block GEOID as text, coordinates, AI call and note, and source IDs: FEMA `BUILD_ID` with
-  occupancy and image date, Overture building and address IDs, NAD UUID, a lidar roof ID), `blocks.csv` (348
+  occupancy and image date, Overture building and address IDs, NAD UUID, a lidar roof ID; for possible adds, the
+review rank, occupancy score, type, cues and concern), `blocks.csv` (348
   blocks with any count; its columns sum to the table above) and `<name>_luca_review.zip`, a GeoPackage in
   EPSG:4326 with candidates, their outlines, blocks and county totals. No street addresses are written. The page
   turns the same numbers into a worklist (possible adds, look closer, E911 points to check, point moves), a
@@ -229,12 +249,17 @@ so a stopped run can be restarted.
 | `site` | `site/build_site.py` | Sprite sheets and map data; writes `out/<name>/site/` |
 | `review_bl` | `s16_review_sets.py aicheck_bl`, `review_panels.py` | AI-check batches and panels for queues b and l (after `site`) |
 | `exports` | `site/exports.py` | Suggested actions, spots, block counts; `candidates.csv`, `blocks.csv`, GeoPackage zip |
+| `adds` | `s18_adds.py`, `s11_chips.py hires` | **KY views.** Possible adds at 768 px; review panels, site strips (`site/hires/`), 8 batches |
+| `rank` | `s18_adds.py rank`, `site/exports.py` | Review order for the possible adds from the occupancy calls |
 
 The checks themselves are not automated. Give each batch of panels to a vision-capable model with
 `prompts/ai_check.md` and save its CSV to `work/aicheck/calls_<N>.csv` (b and l batches: `calls_bl_<N>.csv`; p batches: `calls_p_<N>.csv`).
 Then run the `aicheck`, `site` and `exports` steps again. To rebuild the Martin site without redoing the check,
 copy `data/martin_ky/aicheck_calls.csv` to `work/aicheck/calls_all.csv` `data/martin_ky/aicheck_bl_calls.csv`
 to `work/aicheck/calls_bl.csv` and `data/martin_ky/aicheck_p_calls.csv` to `work/aicheck/calls_p.csv`.
+The occupancy check of the possible adds works the same way after the `adds` step: save each batch's CSV to
+`work/aicheck/adds_calls_<N>.csv`, then run `rank`. For Martin, copy `data/martin_ky/adds_calls.csv` and
+`adds_overrides.csv` into `work/aicheck/`.
 
 Other tools:
 
@@ -339,6 +364,8 @@ SOURCES.md                  every data source, with URLs, vintages and licences
 - **Most address points at a building were not checked.** The 4,824 whose nearest FEMA structure within 30 m is
   residential count as homes. Some will be at a garage, an empty footprint or a home torn down since, so the count
   may be a little high. Of the 589 that were checked (non-residential or no FEMA structure), 322 had no home.
+- **"Lived in" is read from photos.** The occupancy score uses cues such as vehicles, a worn drive and a mowed
+  yard, in leaf-off photos from 2023. It cannot see who lives there, and a vacant home is still a housing unit.
 - **Second units on one lot are missed.** A home within 30 m of an existing address point counts as found, so a
   second mobile home or unit sharing an address is not flagged.
 - **The imagery has dates.** NAIP is from 2024, the ortho and obliques from early 2023, the lidar from 2024. A home

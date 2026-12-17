@@ -107,6 +107,9 @@ if os.path.exists(w(C, 'basemap_index.json')):
     shutil.copytree(w(C, 'basemap'), f'{S}/base')
 else:
     json.dump({}, open(f'{S}/data/base.json', 'w'))
+# sharper views of the possible adds (s18_adds.py strips) are served from site/hires/<key>.webp; a host that keeps them
+# elsewhere (as uploaded assets) can map key -> asset id in data/hires.json. Empty map: the page uses hires/.
+if not os.path.exists(f'{S}/data/hires.json'): json.dump({}, open(f'{S}/data/hires.json', 'w'))
 sm = C.site.get('summary_json')
 if sm: shutil.copy(sm if os.path.isabs(sm) else os.path.join(ROOT, sm), f'{S}/data/summary.json')
 html = open(os.path.join(ROOT, 'site', 'index.html')).read()

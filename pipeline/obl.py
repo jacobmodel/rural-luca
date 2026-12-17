@@ -33,9 +33,10 @@ def deliver(e, col, row, Wd, Hd, mode):
         s = Wd / W; return [(col * s, row * s), ((W - col) * s, (H - row) * s)][mode % 2]
     s = Hd / W
     return [((H - row) * s, col * s), (row * s, (W - col) * s)][mode % 2]
-def read_win(s, cd, rd, h, out=300):
+def read_win(s, cd, rd, h, out=300, resampling=None):
     c0 = int(max(0, cd - h)); r0 = int(max(0, rd - h)); c1 = int(min(s.width, cd + h)); r1 = int(min(s.height, rd + h))
     if c1 - c0 < 50 or r1 - r0 < 50: return None
-    a = s.read([1, 2, 3], window=Window(c0, r0, c1 - c0, r1 - r0), out_shape=(3, int(out * (r1 - r0) / (2 * h)), int(out * (c1 - c0) / (2 * h))))
+    a = s.read([1, 2, 3], window=Window(c0, r0, c1 - c0, r1 - r0), out_shape=(3, int(out * (r1 - r0) / (2 * h)), int(out * (c1 - c0) / (2 * h))),
+               **({'resampling': resampling} if resampling is not None else {}))
     full = np.zeros((3, out, out), np.uint8); oc = int(out * (c0 - (cd - h)) / (2 * h)); orr = int(out * (r0 - (rd - h)) / (2 * h))
     full[:, orr:orr + a.shape[1], oc:oc + a.shape[2]] = a[:, :out - orr, :out - oc]; return full

@@ -38,6 +38,8 @@ rerun later steps without the earlier ones.
 | `aicheck_keys.csv`, `aicheck_calls.csv` | `work/aicheck/keys_all.csv`, `work/aicheck/calls_all.csv` | Full AI check: all 909 e + 685 a spots |
 | `aicheck_bl_keys.csv`, `aicheck_bl_calls.csv` | `work/aicheck/keys_bl.csv`, `work/aicheck/calls_bl.csv` | Full AI check: all 805 b + 235 l spots |
 | `aicheck_p_keys.csv`, `aicheck_p_calls.csv` | `work/aicheck/keys_p.csv`, `work/aicheck/calls_p.csv` | Full AI check: all 589 p spots |
+| `adds_keys.csv`, `adds_calls.csv`, `adds_overrides.csv` | `work/aicheck/adds_keys.csv`, `adds_calls_<N>.csv`, `adds_overrides.csv` | Occupancy check of the 384 possible adds |
+| `ranked_adds.csv` | `work/aicheck/ranked_adds.csv` | Their review order (step `rank`) |
 | `county.gpkg` | `data/county.gpkg` | County polygon (Overture divisions) |
 | `zone.gpkg` | `data/zone.gpkg` | Search zone |
 | `meta/lidar_tiles.json` | `data/lidar_tiles.json` | Lidar work tiles |
@@ -252,3 +254,40 @@ label does not show FEMA's class. Same columns as `aicheck_calls.csv`; `model_ou
 The 90 "no building" calls with no FEMA structure are footprints over woods, fields and graded pads (old or false
 footprints). An apartment building is called a home; it counts as one home per point. The 4,824 address points
 whose nearest FEMA structure within 30 m is residential were not checked.
+
+### `adds_keys.csv`, `adds_calls.csv`, `adds_overrides.csv` and `ranked_adds.csv` (review order for the possible adds)
+
+The 384 possible adds (homes or likely homes with no address point within 30 m: 354 FEMA structures, 16 other
+footprints, 14 lidar roofs; `adds_keys.csv` has `key`, `x`, `y` in the config's projected CRS) were cut again at
+768 px for 60 m (`s11_chips.py hires`) and scored by a second AI model with the occupancy section of
+`prompts/ai_check.md`, in 8 batches. `adds_calls.csv` is the 8 batches merged: `key`, `score` (5 lived in, clearly;
+4 lived in, probably; 3 a home, use unclear; 2 doubtful; 1 not a home), `type`, `cues`, `concern`.
+`adds_overrides.csv` corrects 5 calls made before the prompt had its "new since 2023" rule: e246, e292, e419, e506
+and e602 show no building in the 2023 views but one in the 2024 NAIP, so they were placed after the flights and are
+scored 3. Copy all three to `work/aicheck/` (calls as `adds_calls.csv`) and run step `rank`.
+
+`ranked_adds.csv` has `key`, `add_rank` (1 = review first), `occupancy_score`, `occupancy_type`, `occupancy_cues`
+and `occupancy_concern`; the exports step adds these columns to `candidates.csv` for the possible adds. Ties are
+broken by the first call (home before likely home), the number of sources that see a building there, and FEMA's
+occupancy class.
+
+| Type | 1 | 2 | 3 | 4 | 5 | All |
+|---|--:|--:|--:|--:|--:|--:|
+| house | 0 | 12 | 17 | 23 | 29 | 81 |
+| mobile home | 0 | 12 | 15 | 16 | 13 | 56 |
+| cabin | 0 | 14 | 12 | 4 | 1 | 31 |
+| new since 2023 | 0 | 0 | 5 | 0 | 0 | 5 |
+| barn | 44 | 5 | 0 | 0 | 0 | 49 |
+| garage | 28 | 12 | 0 | 0 | 0 | 40 |
+| shed | 23 | 13 | 0 | 0 | 0 | 36 |
+| workshop | 12 | 20 | 0 | 0 | 0 | 32 |
+| farm building | 13 | 8 | 0 | 0 | 0 | 21 |
+| commercial | 7 | 0 | 0 | 0 | 0 | 7 |
+| other | 9 | 15 | 1 | 0 | 0 | 25 |
+| no building | 1 | 0 | 0 | 0 | 0 | 1 |
+| **All** | **137** | **111** | **50** | **43** | **43** | **384** |
+
+Score 2 mixes two kinds: homes that look vacant or derelict (still housing units for LUCA if habitable) and
+buildings that could as easily be a garage or shop as a home. Lidar roofs score highest on average (3.6), FEMA
+structures lowest (2.3): many FEMA "residential" structures near an addressed house are its outbuildings.
+

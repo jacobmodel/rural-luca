@@ -160,7 +160,7 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
  <div class="key vkey" id="vtog" role="group" aria-label="Show in the views"><label><input type="checkbox" id="v_spot" checked><i class="ring"></i>The spot</label><label><input type="checkbox" id="v_fp" checked><i style="background:#ffe600"></i>Footprint</label><label><input type="checkbox" id="v_fe" checked><i style="background:#41d3e6"></i>FEMA structure</label><label><input type="checkbox" id="v_ad" checked><i style="background:#ff3030;border-radius:50%"></i>Address point</label><label><input type="checkbox" id="v_li" checked><i style="background:#ff8a00"></i>Lidar roof</label><label><input type="checkbox" id="v_mo" checked><i style="background:#3dff6e"></i>Model building</label><button type="button" id="v_all" class="mini">Hide all</button></div>
  <p class="note" id="vsub">Each view is 60 m across; click one to enlarge and zoom. Obliques show outlines at ground level, so a roof outline sits at the building’s base.</p>
  <div class="views" id="views"></div>
-<dialog id="zbox" aria-label="Enlarged view"><div class="zin"><div class="zbar"><b id="zcap"></b><button type="button" id="zprev" aria-label="Previous view">←</button><button type="button" id="znext" aria-label="Next view">→</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zinb" aria-label="Zoom in">+</button><button type="button" id="zfit">Fit</button><button type="button" id="zov">Hide outlines</button><button type="button" class="pri" id="zx">Close</button></div><div id="zwrap"><canvas id="zc"></canvas></div><div class="zhelp">Scroll, pinch or double-click to zoom; drag to move; ← → for the other views; Esc to close. Each photo is 256 pixels for 60 m (about 23 cm a pixel), so zooming enlarges it rather than adding detail.</div></div></dialog>
+<dialog id="zbox" aria-label="Enlarged view"><div class="zin"><div class="zbar"><b id="zcap"></b><button type="button" id="zprev" aria-label="Previous view">←</button><button type="button" id="znext" aria-label="Next view">→</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zinb" aria-label="Zoom in">+</button><button type="button" id="zfit">Fit</button><button type="button" id="zov">Hide outlines</button><button type="button" class="pri" id="zx">Close</button></div><div id="zwrap"><canvas id="zc"></canvas></div><div class="zhelp">Scroll, pinch or double-click to zoom; drag to move; ← → for the other views; Esc to close. Possible adds open at full detail (768 pixels for 60 m, about 8 cm a pixel). Other spots are 256 pixels for 60 m (about 23 cm a pixel), so zooming those enlarges them rather than adding detail.</div></div></dialog>
  <dl id="vinfo"></dl>
 </div>
 </div>
@@ -283,6 +283,7 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 <p><b>Lidar roofs.</b> KyFromAbove Phase 3 point cloud (2024, about 7 points per m²; no building class), read as cloud-optimised files straight from the public bucket. 1 m cells 2.5 m or more above ground where the laser hit one flat, hard surface, grouped into shapes of 30–3,000 m². Run only along roads and around address points (133 km²).</p>
 </div>
 <div>
+<p><b>Review order.</b> The first AI check worked from 256-pixel views (about 23 cm a pixel), and some barns, garages and workshops passed as homes. The possible adds were cut again at 768 pixels for 60 m, close to the photos’ own detail (the ortho is 3-inch; the obliques about 7 cm), with anti-aliased resampling, and a second AI model scored each from 1 to 5 for a home someone lives in: building type (windows, doors, porches against big vehicle doors and pole-barn sides) and signs of use (vehicles, worn drives, mowed yards, satellite dishes, propane tanks). Ties are broken by the first check (home before likely home), then by how many sources see a building there. A structure seen only in the 2024 NAIP photo was placed after the 2023 flights; these score 3. A vacant but habitable home is still a housing unit for the Census, so a low score does not by itself make an add wrong.</p>
 <p><b>Image views.</b> Each spot is cut 60 m across from NAIP 2024 (Planetary Computer), the KyFromAbove 3-inch ortho (spring 2023) and, for each of the forward, backward, left and right cameras, the KyFromAbove oblique frame that sees the spot nearest its centre. Map layers are projected into the obliques with each frame’s published camera position and angles and the frame’s ground-height grid.</p>
 <p><b>Building model.</b> GeoAI’s pretrained building model for US imagery (Mask R-CNN, building_footprints_usa), run on the CPU over a 512 × 512 image centred on each spot, from the ortho resampled to 30 cm. Settings were picked on the AI-checked addresses, 80 random footprints and 60 points at least 100 m from any building, address or roof. Overlapping outlines from neighbouring images are merged.</p>
 <p><b>Limits.</b> Imagery is from 2023 and lidar from 2024, so newer placements and removals are missed. Review calls are AI checks (Claude, from the six images, by fixed rules); nobody visited. The building and lidar queues were checked by a second AI model; on the 60 of them checked earlier it agreed on home or not at 46, and was more cautious (11 of the 14 changes moved a home call to unclear or not a home). On 83 spots checked twice by separate runs, the two agreed on home or not at 67; the full check was stricter, moving 8 “likely home” calls to “unclear”. Claude’s first calls on a random 40 addresses matched it at 35 of 40. No call has yet been checked on the ground or against county records. The 589 address points at a building FEMA does not class as residential were checked the same way; the 4,824 at a building it does class as residential were not, so some at a garage, an empty footprint or a home since torn down are still counted, and the count may be a little high. Homes within 30 m of an existing address point count as found, so a second mobile home or unit on the same lot is not flagged; these hidden units are a common source of homes missing from address lists.</p>
@@ -369,6 +370,13 @@ let gca,Q=[],qi=-1,hl=null,bhl=null,X={},BD={},BF={},BK=new Set(),curB=null,setB
 const typ=c=>c[1];
 const XA=k=>(X[k]||[])[2]||'';const XB=k=>(X[k]||[])[1]||'';
 const sg=v=>(v>0?'+':v<0?'−':'')+n(Math.abs(v));
+const SL={5:'lived in, clearly',4:'lived in, probably',3:'a home, but use unclear',2:'doubtful',1:'probably not a home'};
+const SS={5:'lived in',4:'probably lived in',3:'use unclear',2:'doubtful',1:'probably not a home'};
+const SC={5:'#3dd68c',4:'#3dd68c',3:'#c8d84a',2:'#ffb020',1:'#a59a93'};
+const rk=c=>{const r=(X[c[0]]||[])[7];return r==null?1e9:r};let NADD=0;
+// sharper views: hires/<key>.webp, or an uploaded asset when data/hires.json maps the key to one
+const HIP={},HIL={};let HM=null;const hmap=()=>HM||(HM=fetch('data/hires.json').then(r=>r.ok?r.json():{}).catch(()=>({})));
+const hiImg=k=>HIP[k]||(HIP[k]=hmap().then(m=>new Promise(r=>{const i=new Image();i.onload=()=>{i.hi=true;HIL[k]=i;r(i)};i.onerror=()=>r(null);i.src=m[k]?'/_blob/'+m[k]:'hires/'+k+'.webp'})));
 const WL={add:'Possible add',unc:'Look closer',pt:'Check E911 point',mv:'Move E911 point'};
 const AO=['Possible add','Move E911 point','Look closer','Check E911 point','No MAF action','Same building','Outside'];
 const ao=c=>{const a=XA(c[0]);const i=AO.findIndex(p=>a.startsWith(p));return i<0?9:i};
@@ -378,21 +386,22 @@ function queue(){
  const es=c=>(c[8].fpx?0:2)+((c[8].lix||c[8].ms!=null)?1:0);
  const cr=c=>{const k=c[7]&&c[7].call;return k=='home'||k=='dwelling'?0:k=='likely home'?1:k=='unclear'?2:3};
  const ky=c=>+c[0].slice(1);
- if(WL[v])Q.sort((a,b)=>XB(a[0]).localeCompare(XB(b[0]))||cr(a)-cr(b)||typ(a).localeCompare(typ(b))||ky(a)-ky(b));
+ if(v=='add')Q.sort((a,b)=>rk(a)-rk(b));
+ else if(WL[v])Q.sort((a,b)=>XB(a[0]).localeCompare(XB(b[0]))||cr(a)-cr(b)||typ(a).localeCompare(typ(b))||ky(a)-ky(b));
  else if(v=='blk')Q.sort((a,b)=>ao(a)-ao(b)||cr(a)-cr(b)||typ(a).localeCompare(typ(b))||ky(a)-ky(b));
  else if(v=='e')Q.sort((a,b)=>cr(a)-cr(b)||es(b)-es(a));
  else if(v=='a'||v=='m'||v=='p')Q.sort((a,b)=>cr(a)-cr(b));
  else if(v!='r')Q.sort((a,b)=>((b[7]?2:0)-(b[8].road?1:0))-((a[7]?2:0)-(a[8].road?1:0)));
  gca.clearLayers();Q.forEach(c=>gca.addLayer(L.circleMarker([c[3],c[2]],{renderer:cv,radius:9,color:'#ff4fd8',weight:2,fill:true,fillOpacity:0}).on('click',()=>open(c[0],true))));
- $('qlist').innerHTML=Q.map((c,i)=>`<li><button data-i="${i}"><span class="sw" style="background:${VD(c[7])?VD(c[7])[1]:'#4a403a'}"></span>${esc(WL[v]||v=='blk'?wlabel(c,v):label(c))}</button></li>`).join('');
+ $('qlist').innerHTML=Q.map((c,i)=>`<li><button data-i="${i}"><span class="sw" style="background:${v=='add'&&X[c[0]]&&X[c[0]][8]?SC[X[c[0]][8]]:VD(c[7])?VD(c[7])[1]:'#4a403a'}"></span>${esc(WL[v]||v=='blk'?wlabel(c,v):label(c))}</button></li>`).join('');
  $('qinfo').textContent=WL[v]||v=='blk'?QI(v):`${n(Q.length)} candidates${v=='r'?'':v=='e'?'; homes first, then unclear, then not homes; within each, those with no footprint first':v=='a'||v=='p'?'; homes first, then unclear, then not homes':v=='m'?'; the model found a building within 30 m but no footprint, lidar roof or FEMA structure is there':'; AI-checked ones first'}${v=='l'?', roofs on a mapped road (mostly bridges) last':''}.`;qi=-1;
  if(Q.length)open(Q[0][0],false);
 }
 $('qlist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(Q[+b.dataset.i][0],true)});
 const bn=g=>g?'block '+g.slice(-4):'outside the county';
-const wlabel=(c,v)=>{const a=XA(c[0]);return `${c[0].toUpperCase()} · ${v=='blk'?a.split(':')[0]+' · ':''}${VD(c[7])?VD(c[7])[0]:'not checked'}${v=='blk'?'':' · '+bn(XB(c[0]))}${c[8].area?' · '+c[8].area+' m²':''}`};
+const wlabel=(c,v)=>{const a=XA(c[0]);const x=X[c[0]]||[];if(v=='add'&&x[7]!=null)return `${x[7]}. ${c[0].toUpperCase()} · ${SS[x[8]]}${x[9]?' ('+x[9]+')':''} · ${bn(XB(c[0]))}`;return `${c[0].toUpperCase()} · ${v=='blk'?a.split(':')[0]+' · ':''}${VD(c[7])?VD(c[7])[0]:'not checked'}${v=='blk'?'':' · '+bn(XB(c[0]))}${c[8].area?' · '+c[8].area+' m²':''}`};
 const QI=v=>v=='blk'?`${n(Q.length)} candidates in block ${curB}: possible adds first, then point moves, unclear, E911 points to check, and no action.`:
- `${n(Q.length)} ${{add:'possible adds: homes with no E911 point within 30 m',unc:'spots the AI check called unclear',pt:'E911 points with no home at them',mv:'homes whose E911 point sits up to 100 m away'}[v]}. Sorted by census block (the last four digits are shown), homes first within each.`;
+ `${n(Q.length)} ${{add:'possible adds: homes with no E911 point within 30 m',unc:'spots the AI check called unclear',pt:'E911 points with no home at them',mv:'homes whose E911 point sits up to 100 m away'}[v]}. ${v=='add'?'In review order: most likely lived in first, from a second look at sharper views. Open one to see why.':'Sorted by census block (the last four digits are shown), homes first within each.'}`;
 // block panel: counts from the same per-block table as the summary, and the block's candidates as a queue
 function showBlock(g,fly){
  const d=BD[g],f=BF[g];if(!d&&!f)return false;curB=g;BK=new Set(d?d.k.map(x=>x[0].toLowerCase()):[]);
@@ -446,8 +455,9 @@ function open(k,fly){curK=k;
  if(I.road)rows.push(['On a mapped road','yes: most of these are bridges']);
  if(R)rows.unshift(['AI check',VD(R)[0]+(R.call=='likely home'||R.call=='home'||R.call=='dwelling'?'':' ('+(R.call=='none'?'no building':R.call)+')')+(R.note?': '+R.note:'')+(R.first&&R.first!=R.call?' (an earlier check said: '+R.first+')':'')]);
  const x=X[k]||[];const kb=s=>`<button type="button" class="mini" data-k="${esc(s.toLowerCase())}">${esc(s)}</button>`;
- const refs=[...new Set((x[2]||'').replace(/E911/g,'').match(/\b[ABEL]\d+\b/g)||[])];
+ const refs=[...new Set((x[2]||'').replace(/E911/g,'').match(/\b[ABELP]\d+\b/g)||[])];
  if(x[2])rows.unshift(['Suggested action',esc(x[2])+(refs.length?' '+refs.map(kb).join(''):''),1]);
+ if(x[7]!=null){if(!NADD)NADD=Object.values(X).filter(e=>e[7]!=null).length;rows.splice(1,0,['Review priority',`${n(x[7])} of ${n(NADD)}: ${x[8]} of 5, ${SL[x[8]]}${x[9]?' ('+x[9]+')':''}${x[10]?'. Seen: '+x[10]:''}${x[11]?'. Could be wrong if: '+x[11]:''}`])}
  const ll=`${c[3]}, ${c[2]}`;rows.push(['Spot (lat, lon, WGS 84)',`${esc(ll)} <button type="button" class="mini" data-copy="${esc(ll)}">Copy</button>`,1]);
  rows.push(['Census block (2020)',x[1]?`${esc(x[1])} <button type="button" class="mini" data-blk="${esc(x[1])}">Show block</button>`:'outside Martin County',1]);
  if(x[0])rows.push(['Spot ID',x[0]+(x[5]?' (primary row)':' (not primary: count the primary row)')]);
@@ -457,13 +467,14 @@ function open(k,fly){curK=k;
  $('vinfo').innerHTML=rows.map(([a,b,h])=>`<dt>${esc(a)}</dt><dd>${h?b:esc(b)}</dd>`).join('');
  const V=c[6];
  $('views').innerHTML=VO.map(v=>`<div class="view"><canvas width="256" height="256" id="cv_${v}"${V[v]?` class="zm" tabindex="0" role="button" aria-label="Enlarge ${esc(VN[v])}" data-v="${v}"`:''}></canvas><div>${esc(VN[v])}${V[v]&&V[v][1]?', looking '+esc(V[v][1])+(VO.filter(w=>V[w]&&V[w][1]===V[v][1]).length>1?' ('+{Fwd:'forward',Bwd:'backward',Left:'left',Right:'right'}[v]+' camera)':''):''}${V[v]?'':' · no image'}</div></div>`).join('');
- const im=new Image();im.onload=()=>{VO.forEach((v,j)=>{if(V[v])draw($('cv_'+v),im,j,c,V[v][0])});ZS.im=im;ZS.c=c;if($('zbox').open)zdraw()};im.src=`chips/${c[4]}.webp`;
+ const im=new Image();im.onload=()=>{VO.forEach((v,j)=>{if(V[v])draw($('cv_'+v),HIL[k]||im,j,c,V[v][0])});ZS.im=im;ZS.c=c;if($('zbox').open)zdraw()};im.src=`chips/${c[4]}.webp`;
+ if(x[7]!=null)hiImg(k).then(h=>{if(!h||curK!==k)return;VO.forEach((v,j)=>{if(V[v])draw($('cv_'+v),h,j,c,V[v][0])});if($('zbox').open)zdraw()});
 }
 function near(arr,get,c,d){return arr.filter(f=>{const p=get(f);return Math.abs(p[0]-c[2])<d&&Math.abs(p[1]-c[3])<d*.8})}
 function draw(cn,im,j,c,a,T){
  const x=cn.getContext('2d');let u=1;
  if(T){const k=cn.width/256*T.s;x.setTransform(1,0,0,1,0,0);x.fillStyle='#2a2623';x.fillRect(0,0,cn.width,cn.height);x.imageSmoothingQuality='high';x.setTransform(k,0,0,k,-T.x*k,-T.y*k);u=T.css/256*T.s/1.3}
- x.drawImage(im,j*256,c[5]*256,256,256,0,0,256,256);
+ x.imageSmoothingQuality='high';if(im.hi)x.drawImage(im,j*768,0,768,768,0,0,256,256);else x.drawImage(im,j*256,c[5]*256,256,256,0,0,256,256);
  const P=(lon,lat)=>[a[0]*(lon-c[2])+a[1]*(lat-c[3])+a[2],a[3]*(lon-c[2])+a[4]*(lat-c[3])+a[5]];
  const poly=(r,col,w)=>{x.beginPath();r.forEach((p,i)=>{const q=P(p[0],p[1]);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.closePath();x.strokeStyle=col;x.lineWidth=w/u;x.stroke()};
  const dot=(lon,lat,col,r)=>{const q=P(lon,lat);x.beginPath();x.arc(q[0],q[1],r/u,0,7);x.fillStyle=col;x.fill()};
@@ -478,10 +489,11 @@ function draw(cn,im,j,c,a,T){
 // enlarged view: zoom and pan by redrawing, so outlines stay sharp
 const ZS={v:null,s:1,x:0,y:0,im:null,c:null,css:0};
 function zsize(){const w=$('zwrap'),d=Math.max(200,Math.floor(Math.min(w.clientWidth,w.clientHeight))),r=devicePixelRatio||1,cn=$('zc');ZS.css=d;cn.style.width=cn.style.height=d+'px';cn.width=cn.height=Math.round(d*r)}
-function zclamp(){ZS.s=Math.min(4,Math.max(1,ZS.s));const m=256-256/ZS.s;ZS.x=Math.min(m,Math.max(0,ZS.x));ZS.y=Math.min(m,Math.max(0,ZS.y))}
-function zdraw(){const c=ZS.c,V=c&&c[6];if(!V||!V[ZS.v]||!ZS.im)return;zclamp();draw($('zc'),ZS.im,VO.indexOf(ZS.v),c,V[ZS.v][0],{s:ZS.s,x:ZS.x,y:ZS.y,css:ZS.css});const t=document.querySelector(`#cv_${ZS.v}+div`);$('zcap').textContent=(t?t.textContent:'')+(c?' · '+c[0].toUpperCase():'')+(ZS.s>1?` · ${ZS.s.toFixed(1)}×`:'');$('zov').textContent=VT.some(i=>$(i).checked)?'Hide outlines':'Show outlines'}
+const zmax=()=>ZS.c&&HIL[ZS.c[0]]?8:4;
+function zclamp(){ZS.s=Math.min(zmax(),Math.max(1,ZS.s));const m=256-256/ZS.s;ZS.x=Math.min(m,Math.max(0,ZS.x));ZS.y=Math.min(m,Math.max(0,ZS.y))}
+function zdraw(){const c=ZS.c,V=c&&c[6];if(!V||!V[ZS.v]||!ZS.im)return;zclamp();const hi=HIL[c[0]];draw($('zc'),hi||ZS.im,VO.indexOf(ZS.v),c,V[ZS.v][0],{s:ZS.s,x:ZS.x,y:ZS.y,css:ZS.css});const t=document.querySelector(`#cv_${ZS.v}+div`);$('zcap').textContent=(t?t.textContent:'')+(c?' · '+c[0].toUpperCase():'')+(hi?' · full detail':'')+(ZS.s>1?` · ${ZS.s.toFixed(1)}×`:'');$('zov').textContent=VT.some(i=>$(i).checked)?'Hide outlines':'Show outlines'}
 function zopen(v){ZS.v=v;ZS.s=1;ZS.x=ZS.y=0;const b=$('zbox');if(!b.open)b.showModal();zsize();zdraw();$('zc').focus?.()}
-function zat(f,px,py){const o=ZS.s;ZS.s=Math.min(4,Math.max(1,o*f));const cx=ZS.x+px/ZS.css*256/o,cy=ZS.y+py/ZS.css*256/o;ZS.x=cx-px/ZS.css*256/ZS.s;ZS.y=cy-py/ZS.css*256/ZS.s;zdraw()}
+function zat(f,px,py){const o=ZS.s;ZS.s=Math.min(zmax(),Math.max(1,o*f));const cx=ZS.x+px/ZS.css*256/o,cy=ZS.y+py/ZS.css*256/o;ZS.x=cx-px/ZS.css*256/ZS.s;ZS.y=cy-py/ZS.css*256/ZS.s;zdraw()}
 function zstep(d){const c=ZS.c;if(!c)return;const L=VO.filter(v=>c[6][v]);const i=L.indexOf(ZS.v);zopen(L[(i+d+L.length)%L.length])}
 $('views').addEventListener('click',e=>{const t=e.target.closest('canvas.zm');if(t)zopen(t.dataset.v)});
 $('views').addEventListener('keydown',e=>{const t=e.target.closest('canvas.zm');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();zopen(t.dataset.v)}});
@@ -522,10 +534,10 @@ function text(){
    tr('Likely homes minus the MAF',`<b>${sg(b.net)}</b>`,`About ${b.net_pct}% more than the MAF`,'tot')+gr('Possible deletes and corrections')+
    tr('Blocks where the MAF has more units than likely homes',n(b.maf_higher_units),`In ${n(b.maf_higher_blocks)} blocks: deletes, or apartments and parks with one point for many units`)+
    tr('Homes whose E911 point sits off the house',n(b.misplaced),`${n(b.misplaced_points)} points up to 100 m away: map-spot corrections, not adds`)+'</tbody>';
-  $('bridgen').textContent=`A net count, not a list: which units the MAF already holds can only be checked against the Title 13 address list LUCA participants receive. Left out, so the true figure could be higher: ${n(b.unclear)} structures the AI check called unclear, second homes sharing one address point, and buildings with several units. Counted as homes, so it could be lower: ${n(b.unclear_points)} address points the AI check called unclear, and about ${n(b.unchecked_points)} points at buildings FEMA classes as residential, which were not checked. ${n(b.outside)} candidates just outside the county are left out too. Nothing here has been checked on the ground. Every line is the sum of the block list’s columns, plus the ${n(b.ungeocoded)} unplaced units in the MAF.`;
+  $('bridgen').textContent=`A net count, not a list: which units the MAF already holds can only be checked against the Title 13 address list LUCA participants receive. Left out, so the true figure could be higher: ${n(b.unclear)} structures the AI check called unclear, second homes sharing one address point, and buildings with several units. Counted as homes, so it could be lower: ${n(b.unclear_points)} address points the AI check called unclear, and about ${n(b.unchecked_points)} points at buildings FEMA classes as residential, which were not checked.${b.add_scores?` A second look at the possible adds in sharper views found ${n(b.add_scores['1']||0)} that are probably not homes (barns, garages, sheds, workshops); without them the gap would be about ${sg(b.net-(b.add_scores['1']||0))}.`:''} ${n(b.outside)} candidates just outside the county are left out too. Nothing here has been checked on the ground. Every line is the sum of the block list’s columns, plus the ${n(b.ungeocoded)} unplaced units in the MAF.`;
   const wr=(q,t,v,h)=>`<tr><td><button type="button" data-q="${q}">${t}</button></td><td class="n">${n(v)}</td><td>${h}</td></tr>`;
   $('work').innerHTML=`<thead><tr><th>List (opens in the map)</th><th class="n">Spots</th><th>What to do</th></tr></thead><tbody>`+
-   wr('add','Possible adds',b.adds,'Homes with no E911 point within 30 m. Check each against the Census list and your own records; add it if it is a home the list lacks.')+
+   wr('add','Possible adds',b.adds,'Homes with no E911 point within 30 m, in review order. Check each against the Census list and your own records; add it if it is a home the list lacks.'+(b.add_scores?` A second look at sharper views ranks them: ${n(b.add_scores['5']||0)} clearly lived in, ${n(b.add_scores['4']||0)} probably, ${n(b.add_scores['3']||0)} a home but use unclear, ${n(b.add_scores['2']||0)} doubtful and ${n(b.add_scores['1']||0)} probably not a home.`:''))+
    wr('unc','Look closer',b.unclear+b.unclear_points,`The AI check could not tell: ${n(b.unclear)} structures (mostly small buildings under trees, cabin or shed, and campers; not counted) and ${n(b.unclear_points)} address points (counted as homes). Check parcel records or visit.`)+
    wr('pt','E911 points to check',b.points_no_home+b.misplaced_points,`${n(b.nobuilding)} points on no building and ${n(b.nonhome)} at a church, business or other non-home: possible deletes if the Census list has a unit there. ${n(b.misplaced_points)} more probably belong to a home nearby.`)+
    wr('mv','Move E911 points',b.misplaced,`Homes whose E911 point sits up to 100 m away (${n(b.misplaced_points)} points). Fix where the unit sits rather than adding one.`)+'</tbody>';
