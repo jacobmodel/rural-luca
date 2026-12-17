@@ -6,6 +6,8 @@
 #        s16_review_sets.py aicheck  -> W/aicheck/keys_all.csv (every e and a spot with chips) and 8 batches
 #        s16_review_sets.py aicheck_bl -> W/aicheck/keys_bl.csv (every b and l spot with chips, in the site's row order;
 #                                       run after step site) and 6 batches batch_bl_<i>.csv (every 6th key), as in the pilot
+#        s16_review_sets.py aicheck_p -> W/aicheck/keys_p.csv (every p spot with chips, cand_p.csv order) and 4 batches
+#                                       batch_p_<i>.csv (every 4th key). The label leaves out the FEMA class on purpose.
 #        s16_review_sets.py lidar    -> W/lrev/keys.json: 30 l spots (random.seed(11) over the l spots that have
 #                                       chips, in cand_l.csv order, as in the pilot)
 import os, json, numpy as np, pandas as pd, geopandas as gpd, sys
@@ -48,6 +50,13 @@ elif mode == 'aicheck_bl':
     k.to_csv(w(C, 'aicheck', 'keys_bl.csv'), index=False); print(len(k), (k.key.str[0] == 'b').sum(), (k.key.str[0] == 'l').sum())
     for i in range(6):
         bt = k.iloc[i::6]; bt.to_csv(w(C, 'aicheck', f'batch_bl_{i}.csv'), index=False); print(i, len(bt))
+elif mode == 'aicheck_p':
+    os.makedirs(w(C, 'aicheck'), exist_ok=True)
+    k = pd.read_csv(w(C, 'cand_p.csv'))[['key']]; k['label'] = 'Address point (ring) with a building footprint within 30 m'
+    ok = k.key.map(lambda x: os.path.exists(w(C, 'chips', f'{x}.json'))); print('missing chips', (~ok).sum()); k = k[ok].reset_index(drop=True)
+    k.to_csv(w(C, 'aicheck', 'keys_p.csv'), index=False); print(len(k))
+    for i in range(4):
+        bt = k.iloc[i::4]; bt.to_csv(w(C, 'aicheck', f'batch_p_{i}.csv'), index=False); print(i, len(bt))
 elif mode == 'lidar':
     os.makedirs(w(C, 'lrev'), exist_ok=True)
     import random

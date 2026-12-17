@@ -1,0 +1,590 @@
+key,call,model_outline,best_view,note
+p3,home,,ortho,"long house or mobile home with vehicles, yard, outbuildings"
+p77,non-home,,ortho,"large metal-roof building on gravel lot, no residential cues"
+p158,home,,oblique,small dark house with cars and mowed yard
+p198,non-home,,ortho,long red-roof institutional building with paved lot near playground
+p250,non-home,,ortho,small park shelter beside playground and sand courts
+p342,no building,,ortho,"grass field, no structure near ring"
+p370,unclear,,ortho,long white camper or bus-like trailer in woods
+p407,unclear,,ortho,"deep shade and trees, nothing discernible"
+p451,likely home,,ortho,small structure at ring in yard; house with vehicles beside
+p541,no building,,ortho,"wooded slope, no structure visible"
+p564,non-home,,oblique,large airport hangar with aircraft and paved apron
+p568,home,,oblique,"house with green roof, gravel drive, yard"
+p576,non-home,,oblique,"gravel lot beside large metal warehouse, nothing at ring"
+p631,unclear,,oblique,flat-roof multi-unit block with parking; apartments or offices
+p639,unclear,,ortho,"small white-roof building at road end, shed or cabin"
+p682,no building,,ortho,"brushy hillside, no building visible"
+p719,home,,ortho,"house with sheds, vehicles, cluttered rural yard beside ring"
+p799,home,,ortho,"large house with pool, patio and lawn"
+p856,non-home,,ortho,"industrial plant with conveyors, silos and metal buildings"
+p875,non-home,,ortho,mine or processing facility with large industrial roofs
+p896,unclear,,ortho,"small green-roof building by road, house or utility shed"
+p918,likely home,,ortho,"two mobile homes in grassy yard, no vehicles seen"
+p1025,unclear,,ortho,"multi-roof building cluster by road, house or shop unclear"
+p1140,unclear,,oblique,small cabin-like structure in dense woods
+p1178,unclear,,oblique,"long roadside building with gravel lot, shop or dwelling unclear"
+p1236,home,,ortho,"house with red roof, driveway, parked cars"
+p1302,no building,,ortho,"grass field with bare foundation scar, no building"
+p1314,unclear,,ortho,"leafless woods, nothing clearly built at ring"
+p1384,unclear,,ortho,dense trees hide the footprint
+p1461,home,,ortho,mobile home with dirt drive and yard clutter
+p1535,non-home,,ortho,convenience store or gas station with canopy and parking
+p1637,unclear,,ortho,"gray-roof building among junk vehicles, shop or home unclear"
+p1649,likely home,,ortho,"white-roof building among metal-roof homes and vehicles, partly cluttered"
+p1738,non-home,,ortho,gravel lot with rows of parked cars and small white building
+p1799,home,,oblique,mobile homes with gravel drive and parked vehicles
+p1873,home,,ortho,large house with circular drive and lawn
+p1974,home,,ortho,"large house with patio, RVs and long driveway"
+p2003,non-home,,oblique,large white-roof building with school buses and parking
+p2013,non-home,,oblique,huge warehouse or factory roof with parking
+p2046,unclear,,ortho,"dark wooded lot, possible trailers hidden under trees"
+p2121,likely home,,ortho,long white trailer-type home with cars by drive
+p2180,non-home,,oblique,brown-roof church-like building with steeple and big paved lot
+p2235,no building,,ortho,"wooded roadside slope, no structure"
+p2350,no building,,ortho,"garden plots and field, no building at ring"
+p2443,non-home,,ortho,small utility building on industrial gravel pad
+p2517,no building,,ortho,"grassy hillside, no structure at ring"
+p2576,unclear,,ortho,"small building on gravel pad, cabin or shed"
+p2614,non-home,,ortho,striped parking lot beside church-like building
+p2629,unclear,,ortho,"small narrow structure by road, houses nearby have own points"
+p2651,home,,ortho,house in dense neighborhood with driveway and cars
+p2703,home,,ortho,small house with blue roof beside road and yard
+p2712,non-home,,ortho,"huge flat white roof, big-box store with parking"
+p2725,home,,ortho,house in row of houses with yards
+p2732,non-home,,ortho,downtown commercial buildings with flat roofs
+p2736,non-home,,ortho,small utility building beside industrial warehouse and tower
+p2741,home,,ortho,red-roof house with cars and yard in neighborhood
+p2761,unclear,,ortho,"large green-roof building with pool and several dots, use unclear"
+p2765,non-home,,ortho,flat-roof commercial building on town street with paved lot
+p2769,non-home,,ortho,"paved commercial lot with small kiosk building, nothing at ring"
+p2775,unclear,,ortho,small orange-roof building squeezed between commercial buildings
+p2809,non-home,,ortho,gravel yard beside large industrial warehouse
+p2890,unclear,,oblique,"long dark-roof roadside building with gravel lot, use unclear"
+p2987,unclear,,oblique,low dark structure in shaded woods by track
+p3226,no building,,ortho,"wooded hillside, no structure at ring"
+p3292,unclear,,ortho,"forest track with debris, small dark building south, unclear"
+p3363,home,,ortho,"house with brown roof, gravel drive, attached outbuildings"
+p3433,unclear,,ortho,"collapsed shed or debris pile in yard, no clear building"
+p3452,likely home,,ortho,small house in woods with driveway and vehicle
+p3522,unclear,,ortho,"yard with parked cars and clutter, building east of ring unclear"
+p3603,no building,,ortho,"gravel bench in woods, no structure"
+p3627,non-home,,oblique,brick church with steeple in town
+p3691,non-home,,ortho,flat gray-roof commercial building with gravel lot
+p3713,likely home,,ortho,"mobile home in park lot with drive, no vehicle at it"
+p3768,unclear,,ortho,small dark structure by track in woods
+p3826,no building,,ortho,"wooded roadside, no structure seen"
+p3876,no building,,ortho,"bare cleared slope in woods, no building"
+p3892,unclear,,ortho,"cleared patch with scattered debris, possible ruins or foundation"
+p4045,unclear,,ortho,long white trailer or camper on grass pad
+p4093,unclear,,ortho,"gray-roof building in housing complex with lot, use unclear"
+p4097,home,,oblique,apartment row with parking lot full of cars
+p4111,likely home,,ortho,"small gray house with cluttered yard, red shed and drive"
+p4154,unclear,,ortho,"dense shaded woods, nothing clear"
+p4158,home,,oblique,green-roof house with gravel drive and yard
+p4189,unclear,,ortho,long white camper-like object in woods
+p4295,non-home,,ortho,large green-roof public building with big paved parking lot
+p4316,non-home,,ortho,small flat-roof commercial building with paved lot
+p4323,non-home,,ortho,small shed beside commercial buildings and customer parking
+p4333,unclear,,ortho,orange-roof narrow building with parking lot in town
+p4345,home,,oblique,"gabled house with lawn, trees and yard"
+p4352,no building,,ortho,"wooded slope behind commercial lot, no structure"
+p4368,non-home,,ortho,long flat-roof commercial building with vents and parking
+p4381,likely home,,ortho,"homestead with outbuildings, trailers and gravel drive"
+p4426,likely home,,ortho,large dark-roof house-like building by road with cars
+p4440,likely home,,ortho,"row of mobile homes along road, no vehicles at ring"
+p4497,home,,ortho,"large house with pool, wings and lawn"
+p4504,likely home,,ortho,small dark house in woods with vehicle and drive
+p4576,non-home,,ortho,large flat white-roof commercial building with parking
+p4606,unclear,,oblique,"narrow roadside building, storefront-like, could include apartment"
+p4633,non-home,,oblique,multi-story masonry government-style building with parking
+p4653,unclear,,ortho,"long low shaded building with several dots, motel or row units"
+p4657,non-home,,ortho,green-roof L-shaped building with large parking lot among houses
+p4668,home,,ortho,"large house with paved drive, trampoline and RV"
+p4744,no building,,ortho,"roadside grass and woods, no structure"
+p4755,home,,ortho,mobile home in trailer park with parked vehicles
+p4763,non-home,,ortho,commercial building with large striped parking lot
+p4767,home,,ortho,mobile home in park with vans parked at drive
+p4782,unclear,,ortho,"small narrow roadside structure on lawn, kiosk or shed"
+p4796,non-home,,oblique,downtown commercial row building on main street
+p4800,non-home,,oblique,downtown multi-storefront building with several dots
+p4804,non-home,,oblique,downtown commercial building at street corner
+p4808,non-home,,oblique,courthouse-style government buildings in town center
+p4812,non-home,,oblique,stone courthouse with columns and annexes
+p4816,unclear,,oblique,"gabled downtown building, house-like but several dots, offices likely"
+p4821,non-home,,ortho,long green metal-roof institutional or church building
+p4825,non-home,,ortho,blue-roof commercial building with parking beside main road
+p4829,non-home,,oblique,brown-roof motel-style building with parked cars at doors
+p4835,non-home,,ortho,gray-roof office or commercial complex with several dots and lot
+p4841,non-home,,ortho,huge flat industrial or commercial roof
+p4846,non-home,,ortho,white flat-roof store with large parking lot
+p4850,unclear,,ortho,"small roadside buildings on gravel lot, office or dwelling unclear"
+p4854,non-home,,ortho,gas station or convenience store with pumps and canopy
+p4860,non-home,,oblique,flat-roof retail store with large parking lot
+p4893,unclear,,ortho,"empty lawn in trailer-park loop, nearby homes have own points"
+p4898,non-home,,ortho,long rows of self-storage units with doors
+p4912,non-home,,ortho,ballfield dugout and concession beside diamond
+p5096,likely home,,ortho,dark trailer on gravel loop drive with vehicles
+p5114,unclear,,ortho,small debris-like structure under trees in woods
+p5121,unclear,,ortho,gravel pad in woods with small dark building and truck
+p5159,home,,oblique,"house with gravel drive, outbuildings and lawn"
+p5227,home,,oblique,mobile home on lawn with gravel drive and sheds
+p5311,likely home,,ortho,small house or shack in woods with vehicle
+p5347,likely home,,ortho,house and trailers with vehicles and outbuildings on hillside
+p5378,unclear,,ortho,small cabin-like structure with debris in woods
+p5414,non-home,,ortho,industrial yard with warehouses and parked work vehicles
+p5418,non-home,,ortho,sawmill or industrial yard with metal buildings and dozer
+p5424,home,,oblique,"mobile home with gray roof, gravel drive and vehicles"
+p5478,home,,oblique,"house with light roof, yard and gravel drive among homes"
+p5593,home,,ortho,house with paved drive and retaining wall beside road
+p5638,home,,ortho,house with RV and gravel drive
+p5671,no building,,ortho,"gravel road at lake edge, no structure"
+p5741,no building,,ortho,"gravel road with debris and trucks, no building at ring"
+p5814,non-home,,oblique,"dark-roof building with striped parking lot, church-like"
+p5890,no building,,ortho,"wooded slope, building to north has its own point"
+p5909,no building,,ortho,"grassy hillside field, no structure"
+p5928,non-home,,oblique,church with large asphalt parking lot
+p5963,no building,,ortho,"roadside brush, no structure"
+p6050,likely home,,ortho,"mobile home with dirt track and yard clutter, no vehicle"
+p6084,likely home,,ortho,rusty-roof mobile home with cluttered yard and drive
+p50,no building,,ortho,footprint over empty grass and trees
+p102,non-home,,ortho,flat-roof commercial building with paved lot
+p189,likely home,,ortho,"mobile home beside road, no vehicles visible"
+p206,no building,,ortho,only wooded slope near ring
+p264,unclear,,ortho,"large red-roof multi-wing building, use ambiguous"
+p343,no building,,ortho,"open pasture, no structure"
+p371,unclear,,oblique,long white trailer or camper in woods
+p416,unclear,,oblique,"small structure in woods, cabin or shed"
+p464,no building,,ortho,"wooded slope, no structure"
+p553,non-home,,oblique,industrial metal building with bay doors
+p565,non-home,,ortho,large gray-roof industrial complex
+p571,home,,oblique,house with dark roof in fenced yard
+p577,non-home,,ortho,long flat-roof commercial building with parking
+p632,non-home,,ortho,long flat-roof commercial buildings with parking lot
+p645,unclear,,ortho,ring in woods; small cabins near track
+p683,no building,,ortho,"wooded slope, footprint empty"
+p744,no building,,ortho,"bare hillside, no structure"
+p811,no building,,ortho,"mowed lawn, no structure"
+p858,non-home,,ortho,water treatment plant with clarifier and sheds
+p876,non-home,,ortho,large industrial shed with metal roof
+p904,no building,,ortho,"gravel pull-off in woods, no structure"
+p935,no building,,ortho,"steep woods, footprint empty"
+p1058,unclear,,ortho,ring on dirt track; trailers with junk about 30 m away
+p1141,unclear,,ortho,"small dark-roof structure in clearing, cabin or shed"
+p1189,home,,ortho,green-roof house beside road
+p1238,likely home,,oblique,small dark-roof house with parked vehicles beside
+p1303,home,,ortho,mobile home with gravel drive and outbuilding
+p1352,likely home,,ortho,"dark pitched-roof building in woods, no drive seen"
+p1406,non-home,,ortho,small building in cemetery with paved loop
+p1483,no building,,ortho,"overgrown brush, no structure visible"
+p1536,non-home,,ortho,gas station canopy and store with paved lot
+p1638,unclear,,oblique,ring beside small shed on drive; houses have own points
+p1650,unclear,,ortho,cleared yard with junk; buildings further south
+p1746,unclear,,ortho,long red-roof motel or apartment-style building with lot
+p1805,likely home,,ortho,small metal-roof building among scattered cabins
+p1876,home,,ortho,red-roof house with driveway and yard
+p1985,non-home,,ortho,large dark-roof institutional building with parking lot
+p2004,non-home,,ortho,"long gray-roof building on paved pad, nonresidential look"
+p2016,non-home,,ortho,large red-roof commercial building with big parking lot
+p2047,unclear,,ortho,"shaded wooded yard, footprint area obscured"
+p2122,likely home,,ortho,small flat-roof unit with vehicles in trailer-lined drive
+p2201,non-home,,ortho,dark-roof commercial building with large paved lot
+p2237,non-home,,ortho,ring in parking lot; red-roof business building nearby
+p2418,unclear,,ortho,lawn with tiny shed-like structure
+p2465,no building,,ortho,"grass roadside lot, no structure"
+p2519,no building,,ortho,"wooded hillside, no structure"
+p2604,no building,,ortho,"brushy roadside, no structure"
+p2615,non-home,,oblique,small church-like building with paved parking lot
+p2640,no building,,ortho,"mowed grass loop drive, no structure"
+p2660,likely home,,ortho,small unit among houses with vehicles and yard
+p2709,non-home,,ortho,fuel pump canopy and kiosk at paved lot
+p2713,non-home,,ortho,commercial building with large paved parking lot
+p2726,likely home,,oblique,ring in yard beside house in residential row
+p2733,non-home,,ortho,"town commercial building, several address points cluster on it"
+p2737,non-home,,ortho,large white metal shop building; small houses have own points
+p2742,likely home,,oblique,small house-like unit among houses on residential street
+p2762,non-home,,ortho,"downtown commercial block, several points clustered"
+p2766,non-home,,ortho,narrow awning structure between commercial buildings
+p2771,likely home,,ortho,dark gable-roof house in street row with yard
+p2778,non-home,,ortho,large red-roof public-style building with parking lot
+p2833,no building,,ortho,"shaded lawn and woods, no structure at ring"
+p2891,unclear,,ortho,"long roadside building, motel or row units, ambiguous"
+p3082,non-home,,ortho,large industrial warehouse with trucks and yard
+p3231,no building,,ortho,"ring on dirt road in woods, nothing within 30 m"
+p3317,no building,,ortho,"wooded roadside strip, no structure"
+p3401,non-home,,ortho,large institutional multi-wing building with paved lots
+p3437,no building,,ortho,"woods and roadside, no structure"
+p3484,non-home,,ortho,metal-roof shop buildings with vehicles and junk yard
+p3525,unclear,,ortho,ring in gravel lot with cars; long trailers nearby
+p3610,home,,ortho,"house with gray roof, driveway and mowed yard"
+p3679,non-home,,ortho,large flat-roof commercial building with parking
+p3693,non-home,,ortho,long metal-roof commercial or storage building beside road
+p3717,no building,,ortho,"empty grass in mobile home park, nearby units have own points"
+p3774,non-home,,ortho,small chapel-like building beside cemetery
+p3843,no building,,ortho,"cleared sawdust pad in woods, no structure"
+p3877,unclear,,oblique,"gravel pad with campers and RVs, no clear building"
+p3919,no building,,ortho,"wooded slope, no structure"
+p4090,non-home,,ortho,ring on small utility object; utility pad and sheds nearby
+p4094,likely home,,ortho,apartment-style row building with parking lot
+p4098,no building,,ortho,"demolished building foundation pads, no standing structure"
+p4117,non-home,,ortho,park restroom or concession building by ball field
+p4155,no building,,ortho,"dense woods, no structure"
+p4167,likely home,,oblique,"small house in trees beside ring, shaded"
+p4201,home,,ortho,"house with yard, drive and outbuildings"
+p4311,non-home,,ortho,green-roof commercial building with parking lots
+p4317,non-home,,ortho,L-shaped red-roof commercial building on main road
+p4324,non-home,,ortho,"blue-roof commercial building, several points clustered"
+p4334,unclear,,oblique,"small building behind commercial lot, use ambiguous"
+p4347,non-home,,ortho,"large metal-roof industrial buildings, many points clustered"
+p4353,non-home,,ortho,industrial shop buildings with vehicles and yard
+p4369,no building,,ortho,"shaded lawn and brush, no structure"
+p4405,no building,,ortho,"steep wooded slope, no structure"
+p4437,likely home,,ortho,old trailer in yard beside house with vehicle
+p4446,likely home,,ortho,"dark gable-roof house-like building in town lot, drive beside"
+p4499,unclear,,ortho,"L-shaped dark-roof building with lot, apartments or institution"
+p4528,unclear,,ortho,"small shaded building beside industrial yard, shed or trailer"
+p4580,unclear,,ortho,long metal-roof trailer-like building in salvage yard
+p4610,unclear,,ortho,group of identical blue-roof small buildings with parking
+p4643,non-home,,ortho,"large gray hip-roof building with parking, church or office"
+p4654,unclear,,ortho,"long shaded row building with several points, roadside"
+p4663,likely home,,oblique,worn house in woods with drive and vehicles
+p4705,unclear,,ortho,small dark structure in woods by power line
+p4750,non-home,,ortho,white-roof shop on gravel yard with equipment and vehicles
+p4756,home,,ortho,mobile home in park with vehicles and yard
+p4764,home,,ortho,mobile home in park with vehicles beside
+p4768,home,,ortho,mobile home in park with vehicles and lawn
+p4793,non-home,,ortho,red-roof church with parking lot
+p4797,non-home,,ortho,downtown commercial block with several points clustered
+p4801,non-home,,ortho,downtown commercial block with several points clustered
+p4805,non-home,,ortho,narrow downtown commercial building with several points
+p4809,non-home,,ortho,dark-roof commercial building beside large paved lot
+p4813,non-home,,ortho,ring on lawn between downtown commercial buildings
+p4818,non-home,,ortho,ring on lawn beside long institutional-style building
+p4822,non-home,,ortho,small commercial buildings with shared paved lot
+p4826,unclear,,oblique,"small gable building on roadside lot, house or shop"
+p4832,non-home,,ortho,flat dark-roof commercial building with parking in town
+p4836,non-home,,ortho,office-style building in commercial cluster with parking
+p4843,non-home,,ortho,white flat-roof commercial or storage building on gravel lot
+p4847,non-home,,ortho,institutional multi-wing building with paved parking
+p4851,non-home,,ortho,utility equipment pad with small shelters
+p4855,non-home,,ortho,roadside convenience store and fuel canopy
+p4862,non-home,,ortho,flat-roof commercial building with large parking lot
+p4895,no building,,ortho,"empty lawn in mobile home park, units have own points"
+p4901,unclear,,ortho,"small gray-roof building beside storage units, house or office"
+p4979,no building,,ortho,"wooded fence line at field edge, no structure"
+p5103,home,,ortho,red-roof house with yard and neighbors on lane
+p5116,unclear,,ortho,"gray dormered building with parking lot, apartments or office"
+p5125,no building,,ortho,"woods, no structure"
+p5178,no building,,ortho,shaded wooded slope; only sheds elsewhere
+p5233,no building,,ortho,"ring on dirt road, small sheds further away"
+p5313,unclear,,oblique,collapsed or ruined shack in woods with debris
+p5349,unclear,,oblique,tiny structure at edge of junk-filled yard
+p5383,likely home,,ortho,"dark-roof house-like building beside road, no vehicle seen"
+p5415,non-home,,ortho,industrial yard with vehicles and large metal buildings
+p5419,non-home,,ortho,lumber yard with stacked timber on gravel
+p5439,likely home,,ortho,cluttered homestead with low roofed structure and dirt drive
+p5494,non-home,,ortho,"brown-roof building with curved road and parking, church-like"
+p5594,likely home,,ortho,dark-roof small houses side by side on roadside
+p5647,home,,ortho,green-roof house with yard and drive
+p5702,likely home,,oblique,"dark-roof house-like building beside road, partly hidden"
+p5758,no building,,ortho,"lawn with brush pile, no structure"
+p5815,unclear,,ortho,ring on lane between two houses that have own points
+p5895,no building,,ortho,"wooded yard, mobile homes nearby have own points"
+p5919,non-home,,oblique,pump or utility station with small sheds and tanks
+p5929,likely home,,oblique,brown-roof house in vehicle-filled yard with trailers
+p5975,unclear,,ortho,worn camper-like trailer beside drive in field
+p6051,non-home,,ortho,dark gable-roof church-style building with large paved lot
+p74,no building,,ortho,collapsed ruin and debris on bare ground
+p142,home,,ortho,long house with driveway and lawn
+p191,likely home,,oblique,long metal-roof mobile home with gravel drive
+p210,no building,,ortho,"only trees and creek bank, no structure visible"
+p271,home,,oblique,house with cars in gravel drive
+p346,no building,,ortho,"trees and pasture, no structure visible"
+p401,likely home,,oblique,small cabin-like homes in woods with vehicles
+p425,home,,oblique,white-sided house with gravel drive
+p492,unclear,,ortho,small dark-roofed structure 20 m away in woods
+p554,non-home,,ortho,huge metal-roof industrial or farm building
+p566,likely home,,ortho,long green-roof mobile-type unit in gravel lot
+p573,non-home,,oblique,small roadside utility building
+p578,non-home,,ortho,large flat-roof building with HVAC and parking lot
+p633,non-home,,ortho,long flat-roof institutional building with parking lot
+p664,unclear,,ortho,"dark wooded slope, structure not discernible"
+p695,likely home,,ortho,house-like roof in woods with gravel drive
+p797,no building,,ortho,"empty grass clearing, no structure"
+p840,no building,,ortho,"grass and gravel road, no structure"
+p863,no building,,ortho,"roadside brush and trees, no structure"
+p877,no building,,ortho,"gravel road bend, no structure"
+p916,home,,ortho,brown-roof house with paved drive and vehicles
+p988,non-home,,oblique,coal tipple and loadout with rail cars
+p1059,no building,,ortho,"bare hillside clearing, no structure"
+p1146,no building,,ortho,"collapsed foundation and rubble, no roof"
+p1200,non-home,,ortho,park shelter with picnic tables and parking
+p1286,unclear,,ortho,tiny shed or cabin in meadow nearby
+p1308,no building,,ortho,"wooded hillside, no structure visible"
+p1358,home,,oblique,house with vehicle and driveway on wooded slope
+p1442,likely home,,ortho,house-like building in large paved lot among homes
+p1487,home,,ortho,mobile home with vehicle in park of similar units
+p1561,no building,,ortho,"wooded clearing, no structure visible"
+p1641,home,,oblique,dark-roof house with gravel drive on hillside
+p1653,likely home,,ortho,"small trailer home beside gravel road, no vehicle"
+p1751,home,,ortho,hipped-roof house with paved drive and car
+p1818,home,,oblique,mobile home with truck and yard clutter
+p1887,non-home,,ortho,"small equipment pad with tanks, utility site"
+p1990,non-home,,oblique,small roadside commercial building with sign and lot
+p2007,non-home,,ortho,flat-roof commercial building with paved lot by highway
+p2022,no building,,ortho,"dense woods, no structure"
+p2062,likely home,,ortho,small shed at ring; house with car 25 m away
+p2128,no building,,ortho,"wooded slope, no structure near ring"
+p2213,non-home,,ortho,large flat-roof building with rooftop HVAC units
+p2239,non-home,,ortho,long strip commercial building with angled parking
+p2429,unclear,,oblique,"long gray metal outbuilding beside yard, shed or garage"
+p2483,likely home,,oblique,small house or outbuilding cluster beside road
+p2530,likely home,,ortho,"gable-roof house in woods with drive, ring offset"
+p2605,unclear,,ortho,"ring in woods across road, tiny structure hidden"
+p2621,likely home,,ortho,small tan-roof mobile home beside larger one
+p2645,unclear,,ortho,"long gray-roof strip building over creek, use unclear"
+p2661,home,,ortho,dark-roof house with cars among clustered homes
+p2710,non-home,,ortho,small gray-roof shop buildings on gravel lot by road
+p2717,likely home,,ortho,"white mobile home with outbuilding in neighborhood, no vehicle"
+p2730,no building,,ortho,"vacant grassy lot, no structure"
+p2734,unclear,,ortho,small flat roof tucked among downtown buildings
+p2739,non-home,,oblique,flat-roof commercial building with large parking lot
+p2748,non-home,,ortho,metal-roof commercial building with parking
+p2763,non-home,,ortho,downtown multi-roof commercial block with several address dots
+p2767,non-home,,oblique,downtown storefront building on main street
+p2773,non-home,,ortho,downtown gray-roof commercial building with clustered address dots
+p2779,non-home,,ortho,small flat-roof public or utility building with flag and lot
+p2835,home,,oblique,brown-roof house with yellow vehicle and gravel drive
+p2909,non-home,,oblique,long green-roof commercial building with parking by highway
+p3112,unclear,,ortho,"gravel pad with trailers and debris, no clear building"
+p3235,no building,,ortho,"wooded hillside beside gravel road, no structure"
+p3351,home,,oblique,mobile home with sheds on gravel drive in woods
+p3415,no building,,ortho,"pasture with faint rectangle only, no structure"
+p3448,likely home,,oblique,mobile home with white roof on gravel drive
+p3520,no building,,ortho,"roadside rubble and junk, no structure"
+p3552,no building,,ortho,"empty grassy lot, no structure"
+p3612,non-home,,ortho,large white-roof warehouse or industrial complex
+p3683,non-home,,ortho,dark-roof commercial building with striped parking lot
+p3694,non-home,,oblique,gas station or convenience store with canopy
+p3722,no building,,ortho,"bare yard in mobile home area, no structure at ring"
+p3795,no building,,ortho,"dense woods, nearest buildings over 30 m away"
+p3858,home,,ortho,gable-roof house in lawn with dirt drive
+p3890,unclear,,ortho,"debris and clutter in woods, ruin or shed unclear"
+p3966,home,,ortho,long dark-roof house with vehicles and drive
+p4091,home,,ortho,pitched-roof apartment building with garden and parking
+p4095,home,,ortho,apartment building in complex with parking and lawn
+p4100,home,,ortho,apartment building in complex with parking and lawn
+p4120,non-home,,oblique,small green-roof park or utility building with gravel lot
+p4156,no building,,ortho,"dark wooded slope, no structure at ring"
+p4182,unclear,,ortho,collapsed ruin with debris in woods
+p4232,no building,,ortho,"wooded gully, no structure"
+p4312,unclear,,ortho,"small gable building behind commercial lot, use unclear"
+p4318,likely home,,oblique,small old house-like building beside commercial building
+p4325,non-home,,ortho,blue-roof commercial buildings with parking and several dots
+p4335,likely home,,oblique,small orange-roof house beside restaurant lot
+p4348,non-home,,ortho,metal industrial buildings with several address dots
+p4354,non-home,,ortho,industrial yard with metal-roof sheds and equipment
+p4378,non-home,,ortho,large flat-roof school with brick wall and paved walks
+p4411,home,,ortho,dark-roof house with RVs and circular gravel drive
+p4438,likely home,,ortho,small orange-roof unit beside mobile homes
+p4454,non-home,,ortho,large flat-roof commercial building with parking
+p4500,non-home,,ortho,small building at athletic field with lot
+p4529,non-home,,ortho,huge white flat-roof commercial building with parking
+p4585,home,,ortho,dark-roof house by road with vehicles and drive
+p4612,non-home,,ortho,red metal-roof building in commercial lot with large neighbors
+p4647,non-home,,ortho,flat dark-roof commercial building in paved lot
+p4655,unclear,,ortho,"long dark-roof building with three address dots, motel or apartments"
+p4666,home,,ortho,mobile home with truck and gravel drive
+p4741,home,,oblique,large landscaped house with paved drive
+p4751,non-home,,ortho,metal shop or storage buildings beside paved lot
+p4758,home,,ortho,mobile home park with trailers and vehicles
+p4765,home,,ortho,mobile home in park with vehicles
+p4770,home,,ortho,mobile home in park with vehicles
+p4794,non-home,,oblique,small shelter by basketball court in apartment complex
+p4798,non-home,,ortho,downtown commercial row with several address dots
+p4802,non-home,,ortho,empty lot beside downtown commercial building with several dots
+p4806,non-home,,ortho,downtown brick row buildings with several address dots
+p4810,non-home,,ortho,small commercial buildings among parking lots by rail
+p4814,non-home,,ortho,small downtown storefront with flat roof beside lot
+p4819,home,,ortho,gable-roof house with yard and cars
+p4823,non-home,,ortho,commercial strip buildings with parking lot
+p4827,no building,,ortho,"cleared gravel lot and slope, no building at ring"
+p4833,non-home,,ortho,downtown dark-roof building with rooftop units and neighbors
+p4837,non-home,,oblique,"large red-roof brick building with parking, institutional"
+p4844,non-home,,ortho,large downtown commercial building with parking lot
+p4848,non-home,,ortho,L-shaped dark-roof office-type building with parking lot
+p4852,non-home,,ortho,long white-roof commercial building with paved lot
+p4856,non-home,,ortho,small flat dark-roof commercial building with lot
+p4863,non-home,,ortho,flat-roof commercial building with parking
+p4896,no building,,ortho,"empty lawn in mobile home park, trailer gone"
+p4903,non-home,,ortho,large brown-roof institutional or office building with parking
+p5050,no building,,ortho,"wooded hillside, no structure at ring"
+p5104,likely home,,ortho,long red-roof dwelling-like building among houses
+p5118,home,,ortho,red-roof house with paved drive
+p5126,no building,,ortho,"dense woods, no structure"
+p5213,likely home,,ortho,small dark-roof house near mobile home with RV and drive
+p5244,likely home,,ortho,small red-roof house in woods with yard clutter
+p5322,home,,ortho,red-roof house with vehicles on gravel drive
+p5351,home,,oblique,mobile home with yard items and vehicles
+p5385,unclear,,ortho,small structure hidden by trees
+p5416,non-home,,ortho,industrial yard with metal sheds and several address dots
+p5420,home,,ortho,mobile home with vehicles on gravel drive
+p5470,home,,ortho,dark-roof house with gravel drive
+p5591,likely home,,oblique,small roadside dark-roof dwellings with debris
+p5628,no building,,ortho,"bare hillside with dirt tracks, no structure"
+p5648,likely home,,ortho,"gable green-metal-roof house on rural lawn, no vehicle"
+p5734,no building,,ortho,"burned-out roofless long building, rubble only"
+p5772,unclear,,ortho,lawn with tiny sheds near gravel drive
+p5857,no building,,ortho,"wooded slope, no structure"
+p5896,unclear,,oblique,small white structure with camper beside loop drive
+p5923,home,,ortho,gray-roof house with paved drive and lawn
+p5930,non-home,,ortho,"long trailer building at salvage yard, ring on round tank"
+p6022,likely home,,ortho,"mobile home in woods, no vehicle visible"
+p6052,no building,,ortho,"open lawn, apartment buildings over 20 m away have own dots"
+p75,non-home,,ortho,long white metal industrial buildings on gravel yard
+p146,non-home,,ortho,large metal-roof warehouse beside road
+p195,non-home,,oblique,gas well or utility site with equipment and tanks
+p213,likely home,,oblique,small white building with asphalt drive; could be small business
+p285,non-home,,ortho,"small building in paved lot beside hillside, utility-like"
+p358,no building,,ortho,only grass and trees at footprint
+p402,unclear,,ortho,tiny white shed or camper in trees; mobile home 25 m off
+p450,no building,,ortho,"forest slope, nothing built"
+p518,no building,,ortho,"woods and trail, no structure"
+p556,non-home,,oblique,large industrial metal warehouse with tanks
+p567,likely home,,oblique,long multi-door manufactured building with gravel lot; maybe lodging
+p575,non-home,,ortho,industrial metal buildings in gravel yard
+p607,no building,,ortho,"trees, footprint empty ground"
+p634,likely home,,ortho,"long trailer-like structure by highway, no vehicle seen"
+p673,no building,,ortho,"rubble and debris pad, building gone"
+p714,home,,ortho,house with asphalt driveway and lawn
+p798,home,,ortho,new house with pool and concrete drive; ring in yard
+p844,home,,oblique,mobile home with vehicles and dirt drive
+p870,no building,,ortho,"woods with debris, no structure"
+p892,likely home,,ortho,"small house-like building at road bend, no vehicles"
+p917,likely home,,oblique,mobile home with cluttered yard and gravel drive
+p1009,non-home,,ortho,large flat-roof industrial building with rooftop units
+p1073,likely home,,oblique,"small house-like building in woods, no vehicles seen"
+p1165,non-home,,ortho,church-like building with paved lot and nearby cemetery
+p1203,home,,ortho,red-roof houses along road with vehicles and drives
+p1301,no building,,ortho,rubble slab of demolished building
+p1313,no building,,ortho,"wooded hillside, only faint debris"
+p1371,non-home,,ortho,large brown-roof building with big striped parking lot
+p1446,non-home,,oblique,communications tower with equipment shed and gravel pad
+p1529,non-home,,ortho,"small red-roof shed in mown plot by road, no house"
+p1596,likely home,,ortho,footprint empty; trailer and vehicles within 15 m
+p1648,no building,,ortho,"wooded slope and gravel road, nothing built"
+p1728,no building,,ortho,"open field, footprint empty"
+p1798,unclear,,oblique,blue-roof building with many vehicles in gravel lot; shop or home
+p1854,likely home,,ortho,"small building in mobile home park lot, may be office"
+p1928,likely home,,ortho,trailer and outbuildings beside ring; footprint field empty
+p1997,unclear,,ortho,"dark wooded spot, small structure hidden by trees"
+p2012,non-home,,ortho,convenience store or gas station with canopy and parking
+p2045,unclear,,ortho,"woods; faint trailer under trees, other address points nearby"
+p2080,likely home,,ortho,dark building beside highway with vehicle; shaded
+p2167,non-home,,ortho,church-like long building with steeple and big parking lot
+p2229,non-home,,oblique,dark ruined industrial structures near facility parking lot
+p2240,non-home,,ortho,small commercial building amid very large parking lot
+p2442,non-home,,oblique,water storage tank on hillside
+p2484,unclear,,ortho,long low building with paved lot beside road; use unclear
+p2541,unclear,,ortho,small weathered structure with debris in woods; could be shed
+p2606,no building,,ortho,"brushy roadside strip, nothing built"
+p2622,likely home,,ortho,tan-roof mobile-home-like building by road with neighbor unit
+p2646,likely home,,ortho,"house-like building with drive and black roof, no cars seen"
+p2701,non-home,,ortho,large school roof with courtyards
+p2711,unclear,,ortho,ring on lawn; small trailer-like units and pad 20 m away
+p2718,likely home,,ortho,long gabled row building like apartments or motel
+p2731,non-home,,ortho,downtown commercial block of attached buildings
+p2735,no building,,ortho,"empty grass lot, footprint vacant"
+p2740,non-home,,ortho,office or commercial building with striped parking lot
+p2760,likely home,,ortho,long garage-like outbuilding; house nearby has its own point
+p2764,non-home,,ortho,"downtown commercial buildings, several address points"
+p2768,non-home,,oblique,church-like building with paved parking lot
+p2774,non-home,,ortho,downtown commercial buildings along street with parking
+p2780,non-home,,oblique,small red-roof shed on hillside by gravel road
+p2889,non-home,,ortho,large metal-roof industrial building along road
+p2912,no building,,ortho,"trees and brush at footprint, nothing visible"
+p3199,no building,,ortho,"bare graded pad, no structure"
+p3281,no building,,ortho,"grassy track beside woods, nothing built"
+p3362,home,,ortho,red-roof house with yard and connected additions
+p3431,unclear,,ortho,small structure hidden in dense woods
+p3451,home,,ortho,"house with red roof and gravel drive, yard debris"
+p3521,no building,,ortho,brush; footprint is rubble strip by road
+p3602,no building,,ortho,"forested slope with road, nothing built"
+p3626,likely home,,ortho,small building in backyard among houses; garage or small house
+p3684,non-home,,ortho,roadside commercial strip buildings with parking
+p3711,unclear,,ortho,empty footprint in mobile home park yard; sheds nearby
+p3724,unclear,,ortho,small shed-like structure in trees at mobile home park edge
+p3807,no building,,ortho,"open grass slope, nothing built"
+p3863,non-home,,ortho,red-roof institutional building with large fenced paved lot
+p3891,no building,,ortho,"wooded slope, ruins only to the south"
+p4031,non-home,,ortho,"small gabled building on road with striped parking, church or shop"
+p4092,likely home,,ortho,garden apartment building with parking lot and cars
+p4096,likely home,,ortho,garden apartment row with parking lot and cars
+p4106,non-home,,ortho,huge flat white roof of school or institution
+p4143,non-home,,ortho,gas well or pipeline facility with equipment on gravel pad
+p4157,unclear,,oblique,campers and trailers under trees at ring; no clear dwelling
+p4183,no building,,ortho,overgrown foundation ruins in woods
+p4271,non-home,,ortho,water treatment plant with clarifier tanks and vehicles
+p4314,non-home,,ortho,white-roof store building with paved lot along road
+p4319,non-home,,ortho,store with white roof and lot; house beside has own point
+p4326,non-home,,ortho,"commercial complex with blue roofs and parking, several points"
+p4336,unclear,,oblique,"derelict dark building in overgrown yard, shaded"
+p4350,non-home,,ortho,row of metal industrial or storage buildings with several points
+p4358,non-home,,ortho,long commercial strip building with parking lot
+p4379,non-home,,ortho,large school roof and paved plaza
+p4424,unclear,,ortho,dark-roof buildings by road with vehicles; use unclear
+p4439,likely home,,ortho,manufactured-home-like units in a cluster with several points
+p4472,non-home,,ortho,large flat-roof retail store with rooftop units
+p4503,non-home,,ortho,large dark flat-roof school complex
+p4534,non-home,,oblique,long roadside commercial building with metal roof
+p4605,non-home,,ortho,commercial buildings around striped parking lot
+p4632,non-home,,oblique,large government-type brick building with parking
+p4649,likely home,,ortho,"small house-like building with drive near road, shaded"
+p4656,non-home,,ortho,"large hipped-roof building with big parking lot, church-like"
+p4667,non-home,,ortho,big-box retail roof with large parking lot
+p4742,likely home,,ortho,"old trailer beside drive off highway, no vehicle seen"
+p4754,home,,oblique,mobile home in park with vehicles and drives
+p4762,unclear,,ortho,long dormered building with big lot; apartments or office
+p4766,home,,ortho,mobile home in dense park with vehicles
+p4771,home,,ortho,mobile home in dense park with vehicles
+p4795,non-home,,ortho,commercial building with parking lot on main street
+p4799,non-home,,ortho,downtown commercial buildings with several points
+p4803,unclear,,ortho,"older downtown row buildings; use unclear, several points"
+p4807,unclear,,ortho,"old downtown row buildings, possible upper apartments, several points"
+p4811,non-home,,oblique,courthouse-style stone building with columns
+p4815,non-home,,ortho,multi-story flat-roof office building with parking
+p4820,unclear,,ortho,narrow older building on main street; house or shop
+p4824,non-home,,ortho,blue-roof commercial building with parking and several points
+p4828,non-home,,ortho,small roadside commercial building with drive-through lot
+p4834,non-home,,ortho,"commercial buildings with shared parking lot, several points"
+p4840,non-home,,ortho,small commercial kiosk-like building on paved lot
+p4845,non-home,,ortho,small flat-roof commercial building beside large parking lot
+p4849,non-home,,ortho,trailer-like office units in gravel equipment yard
+p4853,no building,,ortho,"bare slab pad by road, structure gone"
+p4859,non-home,,oblique,fast-food restaurant with drive-through and lot
+p4864,non-home,,ortho,bank-like building with drive and large parking lot
+p4897,home,,oblique,mobile home in park with trucks and gravel drive
+p4906,likely home,,ortho,apartment building with parking lot and cars
+p5083,home,,ortho,"house with gabled roof, drive and mown yard"
+p5108,likely home,,ortho,long red-roof apartment-like building with parking and cars
+p5120,unclear,,ortho,"dark derelict structure in woods, mostly hidden"
+p5134,unclear,,oblique,small shed or trailer by track in woods
+p5214,unclear,,ortho,small outbuilding or trailer in woods; houses nearby have own points
+p5258,non-home,,oblique,small orange-roof shed in fenced pasture
+p5325,non-home,,ortho,small gray shed on rocky clearing; footprint empty
+p5376,home,,oblique,"house with many vehicles, outbuildings and yard clutter"
+p5413,unclear,,ortho,small gray building in gravel yard with equipment; business or home
+p5417,non-home,,ortho,sawmill with metal buildings and sawdust piles
+p5422,non-home,,ortho,large school complex with courtyard and tables
+p5471,likely home,,ortho,"mobile home with drive and outbuilding, no vehicle seen"
+p5592,likely home,,ortho,small dark-roof house-like building by road with debris
+p5629,no building,,ortho,"brushy slope with trails, nothing built"
+p5651,no building,,ortho,"bare reclaimed slope, no structure"
+p5735,non-home,,oblique,small shelter or equipment pad in park area
+p5798,no building,,ortho,"wooded slope with scattered debris, no structure"
+p5889,no building,,ortho,"wooded slope with track, footprint empty"
+p5897,unclear,,oblique,ring in woods between two mobile homes with own points
+p5924,likely home,,ortho,lawn beside house; house has its own point
+p5931,unclear,,ortho,small dark-roof buildings on paved lot; shop or dwelling
+p6040,likely home,,ortho,"small gabled house-like building beside road, no vehicle seen"
+p6056,no building,,ortho,grass strip; only tiny sheds elsewhere

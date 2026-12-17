@@ -91,6 +91,28 @@ checked by a second AI model with the instructions above, changed as follows:
 
 ---
 
+## Address points at a non-residential or unclassified building (p)
+
+Queue p (`s16_review_sets.py aicheck_p`: `batch_p_[N].csv`, 4 batches) holds address points that have a footprint
+within 30 m but whose nearest FEMA structure is not Residential, or have no FEMA structure within 30 m. Without a
+check, the count would take each of them as a home. The Martin batches were checked by a second AI model with the
+instructions above, changed as follows. The panel label does not say the FEMA class, on purpose.
+
+- **Question**: what is the building this address belongs to? Usually the building nearest the ring. Points are
+  often placed at the road or the end of a driveway, so follow the driveway when the ring sits on a road.
+- **Calls**: `home` also covers a house with a small shop or home business in it, and a store with an apartment
+  visibly attached. `non-home` covers church, school, store, office, post office, fire station, government or
+  industrial building, mine facility, farm building, cell tower or utility site, cemetery building, storage
+  building. `no building`: nothing built within about 30 m (the footprint is wrong or the building is gone).
+- **Edge cases**: if the nearest building is not a home but a home stands within about 30 m and no other red
+  address dot is nearer to that home, call `likely home` and say so in the note. If several red dots cluster on one
+  non-home building (a school, a mine site), call `non-home`. A detached garage or shed belongs to its house: if the
+  ring is on the garage and the house is the address's main building, call `home`.
+- `model_outline`: leave empty. Notes: no street addresses, business names or personal details.
+- **Output**: `[out_dir]/work/aicheck/calls_p_[N].csv`, same header and checks as the b/l batches.
+
+---
+
 ## Notes
 
 - The earlier "second reviewer" set in Martin (`review2`: 30 random `e` spots and the 53 `m` spots) used the
@@ -100,5 +122,5 @@ checked by a second AI model with the instructions above, changed as follows:
   sheets of `pipeline/sample_sheets.py`) used older calls: `dwelling` / `unclear` /
   `none` for address spots, and `likely home` / `unclear` / `non-home` / `no building` for footprint spots.
   "Homes or likely homes" in the README counts `dwelling`, `home` and `likely home`.
-- `pipeline/s17_aicheck.py` merges `calls_[N].csv` and `calls_bl_[N].csv` into `work/aicheck/calls_all.csv`;
+- `pipeline/s17_aicheck.py` merges `calls_[N].csv`, `calls_bl_[N].csv` and `calls_p_[N].csv` into `work/aicheck/calls_all.csv`;
   `site/build_site.py` shows each call in the site's viewer and `site/exports.py` turns it into a suggested action.

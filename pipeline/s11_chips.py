@@ -2,7 +2,7 @@
 # the spot) -> pixel, so the site and the review panels can draw any layer on top.
 # Views: naip, ortho, Fwd, Bwd, Left, Right. 60 m box, 256 px. Obliques are KENTUCKY-SPECIFIC (skipped if
 # obliques.enabled is false); the ortho view needs an ortho tile index (step 5).
-# usage: s11_chips.py all            (cand_ab, cand_a2, cand_l, then backfill, then cand_e)
+# usage: s11_chips.py all            (cand_ab, cand_a2, cand_l, then backfill, then cand_e, then cand_p)
 #        s11_chips.py <cand.csv> [threads]
 # out:   W/chips/<key>.json and W/chips/<key>_<view>.webp; W/cand_all.csv
 import sys, os, json, glob, numpy as np, pandas as pd, geopandas as gpd, rasterio, warnings
@@ -97,5 +97,6 @@ if __name__ == '__main__':
             if len(json.load(open(f))['v']) < nv: os.remove(f)
         ca = pd.concat([pd.read_csv(w(C, f)) for f in ['cand_ab.csv', 'cand_a2.csv', 'cand_l.csv']]); ca.to_csv(w(C, 'cand_all.csv'), index=False)
         run(ca, 6); run(pd.read_csv(w(C, 'cand_e.csv')), 6)
+        if os.path.exists(w(C, 'cand_p.csv')): run(pd.read_csv(w(C, 'cand_p.csv')), 8)
     else:
         run(pd.read_csv(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 6)

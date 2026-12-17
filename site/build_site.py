@@ -15,7 +15,7 @@ C = load(); P = C.proj_crs
 S = os.path.join(C.OUT, 'site'); os.makedirs(f'{S}/data', exist_ok=True); os.makedirs(f'{S}/chips', exist_ok=True)
 CH = w(C, 'chips'); VO = ['naip', 'ortho', 'Fwd', 'Bwd', 'Left', 'Right']
 to_ll = Transformer.from_crs(P, 4326, always_xy=True); to_ft = Transformer.from_crs(4326, P, always_xy=True)
-cand = pd.concat([pd.read_csv(w(C, f)) for f in ['cand_ab.csv', 'cand_a2.csv', 'cand_l.csv', 'cand_e.csv']]).reset_index(drop=True)
+cand = pd.concat([pd.read_csv(w(C, f))[['key', 'x', 'y']] for f in ['cand_ab.csv', 'cand_a2.csv', 'cand_l.csv', 'cand_e.csv', 'cand_p.csv'] if os.path.exists(w(C, f))]).reset_index(drop=True)
 AD = gpd.read_file(w(C, 'addr_scored2.gpkg')); B = gpd.read_file(w(C, 'bldg_scored2.gpkg')); LI = gpd.read_file(w(C, 'lidar_scored.gpkg'))
 AM = pd.read_csv(w(C, 'det', 'a_model.csv'), index_col=0); EM = pd.read_csv(w(C, 'det', 'e_scored.csv')).set_index('ekey')
 def r1(v): return None if v is None or (isinstance(v, float) and math.isnan(v)) else int(round(v))
@@ -64,7 +64,7 @@ for c in cand.itertuples():
         if v not in ('naip', 'ortho'): dr = DIRS[int(((math.degrees(math.atan2(-a[3], -a[4])) + 22.5) % 360) // 45)]
         V[v] = [[round(A[0, 0], 1), round(A[0, 1], 1), round(a[2], 1), round(A[1, 0], 1), round(A[1, 1], 1), round(a[5], 1)], dr]
     t = c.key[0]; i = int(c.key[1:])
-    if t == 'a':
+    if t in ('a', 'p'):
         r = AD.loc[i]; info = dict(dfp=r1(r.d_fp), dfe=r1(r.d_fe), fk=r.fe_kind if isinstance(r.fe_kind, str) else None, dli=r1(r.d_li))
         if i in AM.index and AM.loc[i, 'model']: info.update(dmo=r1(AM.loc[i, 'dmo']), ms=round(float(AM.loc[i, 'mscore']), 2), mo=bool(AM.loc[i, 'mo']))
     elif t == 'e':
@@ -81,7 +81,7 @@ ck = {r[0] for r in rows}
 A4 = AD.to_crs(4326)
 cat = np.where(AD.d_fp <= 30, 0, np.where(AD.d_fe <= 30, 1, np.where(AD.d_li <= 30, 2, 3)))  # NaN distance = nothing within search radius
 AD['cat'] = cat
-json.dump([[round(g.x, 6), round(g.y, 6), int(cc), ('a' + str(i)) if ('a' + str(i)) in ck else None] for i, g, cc in zip(AD.index, A4.geometry, cat)], open(f'{S}/data/addr.json', 'w'), separators=(',', ':'))
+json.dump([[round(g.x, 6), round(g.y, 6), int(cc), ('a' + str(i)) if ('a' + str(i)) in ck else ('p' + str(i)) if ('p' + str(i)) in ck else None] for i, g, cc in zip(AD.index, A4.geometry, cat)], open(f'{S}/data/addr.json', 'w'), separators=(',', ':'))
 def flat(g):
     g = g.simplify(0.000005); p = max(getattr(g, 'geoms', [g]), key=lambda q: q.area)
     return [int(round(v * 1e6)) for xy in p.exterior.coords for v in xy]
@@ -113,7 +113,7 @@ html = open(os.path.join(ROOT, 'site', 'index.html')).read()
 html = html.replace('__MAP_BOUNDS__', json.dumps(C.site.map_bounds)).replace('__MAX_BOUNDS__', json.dumps(C.site.max_bounds))
 open(f'{S}/index.html', 'w').write(html)
 st = dict(addr=dict(n=len(AD), cat=[int((cat == i).sum()) for i in range(4)]),
-          cand={t: sum(r[1] == t for r in rows) for t in 'able'}, model_only=sum(1 for r in rows if r[8].get('mo')), model_bldg=len(MB), review=NS, checked=len(RV),
+          cand={t: sum(r[1] == t for r in rows) for t in 'ablep'}, model_only=sum(1 for r in rows if r[8].get('mo')), model_bldg=len(MB), review=NS, checked=len(RV),
           lidar=dict(n=len(LI), matched=int((~LI.lonly).sum()), lonly=int(LI.lonly.sum()), lonly_near_addr=int((LI.lonly & (LI.d_ad <= 30)).sum())),
           bld=dict(n=len(B), noaddr=int((~(B.d_addr <= 30)).sum()), noaddr_li=int(((~(B.d_addr <= 30)) & (B.d_li <= 5)).sum()), noaddr_fe=int(((~(B.d_addr <= 30)) & (B.d_fe <= 15)).sum()), li5=int((B.d_li <= 5).sum())))
 json.dump(st, open(w(C, 'stats.json'), 'w'), indent=1); print(json.dumps(st))

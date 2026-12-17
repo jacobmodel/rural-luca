@@ -39,9 +39,10 @@ step() {
     chips)    $PY $P/s11_chips.py all ;;                # 60 m image views (obliques are KY)
     basemap)  $PY $P/s15_basemap.py ;;                  # KY: web basemap from the 3-inch ortho
     review)   $PY $P/s16_review_sets.py sample; $PY $P/s16_review_sets.py lidar
-              $PY $P/s16_review_sets.py em; $PY $P/s16_review_sets.py aicheck
+              $PY $P/s16_review_sets.py em; $PY $P/s16_review_sets.py aicheck; $PY $P/s16_review_sets.py aicheck_p
               $PY $P/review_panels.py $W/review2/keys.csv $W/review2/panels
-              $PY $P/review_panels.py $W/aicheck/keys_all.csv $W/aicheck/panels ;;
+              $PY $P/review_panels.py $W/aicheck/keys_all.csv $W/aicheck/panels
+              $PY $P/review_panels.py $W/aicheck/keys_p.csv $W/aicheck/panels ;;
     aicheck)  $PY $P/s17_aicheck.py ;;                  # merge the full AI check (W/aicheck/calls_*.csv); homes per block
     site)     $PY $ROOT/site/build_site.py ;;
     review_bl) $PY $P/s16_review_sets.py aicheck_bl     # b and l AI-check batches (needs the site's cand.json)

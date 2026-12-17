@@ -8,7 +8,7 @@ from rlconfig import load, d, w
 C = load(); P = C.proj_crs
 FT = C.FT; HW = 30 * FT
 keys = pd.read_csv(sys.argv[1]); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
-cand = pd.concat([pd.read_csv(w(C, f)) for f in ['cand_ab.csv', 'cand_a2.csv', 'cand_l.csv', 'cand_e.csv']]).drop_duplicates('key').set_index('key')
+cand = pd.concat([pd.read_csv(w(C, f))[['key', 'x', 'y']] for f in ['cand_ab.csv', 'cand_a2.csv', 'cand_l.csv', 'cand_e.csv', 'cand_p.csv'] if os.path.exists(w(C, f))]).drop_duplicates('key').set_index('key')
 kb = pd.read_parquet(d(C, 'buildings.parquet')); KB = gpd.GeoDataFrame(geometry=shapely.from_wkb(kb.geometry), crs=4326).to_crs(P)
 FE = gpd.read_file(d(C, 'fema.geojson')).to_crs(P)
 LI = gpd.read_file(d(C, 'lidar_roofs.gpkg')).to_crs(P)

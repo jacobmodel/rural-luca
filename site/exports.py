@@ -12,7 +12,7 @@ from rlconfig import load, d, w
 
 C0 = load(); S = os.path.join(C0.OUT, 'site'); FT = C0.FT; P = C0.proj_crs; NAME = C0.name
 rows = json.load(open(f'{S}/data/cand.json'))
-cand = pd.concat([pd.read_csv(w(C0, f)) for f in ['cand_ab.csv', 'cand_a2.csv', 'cand_l.csv', 'cand_e.csv']]).drop_duplicates('key').set_index('key')
+cand = pd.concat([pd.read_csv(w(C0, f))[['key', 'x', 'y']] for f in ['cand_ab.csv', 'cand_a2.csv', 'cand_l.csv', 'cand_e.csv', 'cand_p.csv'] if os.path.exists(w(C0, f))]).drop_duplicates('key').set_index('key')
 HOME = {'home', 'likely home', 'dwelling'}; NOHOME = {'no building', 'non-home', 'none'}
 NORM = {'dwelling': 'home', 'none': 'no building'}
 
@@ -29,23 +29,25 @@ def lidar_id(g):
     c = g.centroid; return f'LIDAR-{int(round(c.x / 10)) * 10}-{int(round(c.y / 10)) * 10}'   # centroid on a 10-unit grid in proj_crs: stable across reruns
 
 QN = {'a': 'Address point, no footprint within 30 m', 'b': 'Footprint, no address point within 30 m',
-      'l': 'Lidar roof on no map, no address point within 30 m', 'e': 'FEMA residential structure, no address point within 30 m'}
+      'l': 'Lidar roof on no map, no address point within 30 m', 'e': 'FEMA residential structure, no address point within 30 m',
+      'p': 'Address point at a footprint, nearest FEMA structure within 30 m not residential (or none)'}
 recs = []; outl = []
 for r in rows:
     k, t, lon, lat = r[0], r[1], r[2], r[3]; R = r[7] or {}; I = r[8]; i = int(k[1:]) if t != 'e' else None
     call = NORM.get(R.get('call'), R.get('call')) or 'not checked'
     rec = dict(key=k.upper(), queue=QN[t], lat_wgs84=lat, lon_wgs84=lon, size_m2=I.get('area'),
-               nearest_address_m=(0 if t == 'a' else (I.get('dad') if I.get('dad') is not None else '>100')),
+               nearest_address_m=(0 if t in ('a', 'p') else (I.get('dad') if I.get('dad') is not None else '>100')),
                ai_call=call, ai_check=('full' if R.get('full') else 'sample') if R else '', first_call=R.get('first', ''), ai_note=R.get('note', ''),
                fema_build_id='', fema_occ_cls='', fema_prim_occ='', fema_sec_occ='', fema_outbldg='', fema_height_m='', fema_image_date='', fema_val_method='',
-               overture_building_id='', footprint_source='', overture_address_id='', nad_uuid='', lidar_roof_id='')
+               overture_building_id='', footprint_source='', overture_address_id='', nad_uuid='', lidar_roof_id='',
+               nearest_fema_class_30m=(AD.loc[i, 'fe_kind'] if isinstance(AD.loc[i, 'fe_kind'], str) else 'none') if t in ('a', 'p') else '')
     if t == 'e':
         bid = str(es.loc[k, 'key'])[1:]; a = FEa.loc[bid]
         rec.update(source_id='FEMA ' + bid, fema_build_id=bid, fema_occ_cls=a.OCC_CLS, fema_prim_occ=a.PRIM_OCC, fema_sec_occ=a.SEC_OCC or '',
                    fema_outbldg=a.OUTBLDG or '', fema_height_m=a.HEIGHT, fema_image_date=str(pd.to_datetime(a.IMAGE_DATE, unit='ms').date()) if pd.notna(a.IMAGE_DATE) else '',
                    fema_val_method=a.VAL_METHOD)
         if bid in FEpoly.index: outl.append(dict(key=k.upper(), outline='FEMA structure', geometry=FEpoly.loc[bid, 'geometry']))
-    elif t == 'a':
+    elif t in ('a', 'p'):
         aid = AD.loc[i, 'id']; rec.update(source_id='Overture address ' + aid, overture_address_id=aid, nad_uuid=nad_uuid.get(aid) or '')
     elif t == 'b':
         b = B.loc[i]; rec.update(source_id='Overture building ' + b.id, overture_building_id=b.id, footprint_source=b.src)
@@ -79,7 +81,7 @@ for n, (rt, mem) in enumerate(sorted(grp.items(), key=lambda kv: min(C.key[j] fo
     sid = 'S' + C.key[mem[0]]
     for j in mem:
         C.loc[j, 'spot_id'] = sid; C.loc[j, 'primary'] = int(j == mem[0]); C.loc[j, 'same_spot_as'] = ';'.join(C.key[m] for m in mem if m != j)
-A_ = C[q == 'a'].index
+A_ = C[q.isin(['a', 'p'])].index
 C.loc[A_, 'spot_id'] = 'S' + C.key[A_]
 # ---- suggested action
 prim_home = C[(q.isin(['e', 'b', 'l'])) & (C.primary == 1) & C.ai_call.isin(['home', 'likely home'])]
@@ -97,7 +99,7 @@ for j, r in C.iterrows():
         if c in ('home', 'likely home'): a = 'No MAF action: address has a home'
         elif c == 'unclear': a = 'Look closer: unclear'
         else:
-            dd, ii = tree.query([r.x, r.y]) if tree is not None else (1e9, None)
+            dd, ii = tree.query([r.x, r.y]) if tree is not None and (t == 'a' or c == 'no building') else (1e9, None)   # a p point sits at a building: no move
             if dd <= 100 * FT: a = f'Check E911 point: probably belongs to {prim_home.key.iloc[ii]}, {int(round(dd / FT))} m away'
             elif c == 'no building': a = 'Check E911 point: no building (possible delete if on the MAF)'
             else: a = 'Check E911 point: not a home (possible delete if on the MAF)'
@@ -122,11 +124,13 @@ LJ = json.load(open(d(C0, 'luca_cmp.json'))) if os.path.exists(d(C0, 'luca_cmp.j
 LJ = LJ.get(NAME, LJ)   # step luca writes {name: {...}}
 UNG = int(LJ.get('ungeocoded', 0) or 0)   # Census units not yet placed in a block
 adds = C[C.suggested_action.str.startswith('Possible add')]; ptsno = C[C.suggested_action.str.startswith('Check E911') & ~C.suggested_action.str.contains('probably belongs')]
-unc = C[(C.primary == 1) & (C.ai_call == 'unclear')]
+unc_all = C[(C.primary == 1) & (C.ai_call == 'unclear')]
+unc = unc_all[unc_all.key.str[0].isin(['E', 'B', 'L'])]; uncp = unc_all[unc_all.key.str[0].isin(['A', 'P'])]
 cnt = lambda df: df.groupby('block_geoid20').size()
 bd['likely_adds'] = bd.GEOID20.map(cnt(adds)).fillna(0).astype(int)
 bd['points_no_home'] = bd.GEOID20.map(cnt(ptsno)).fillna(0).astype(int)
 bd['unclear'] = bd.GEOID20.map(cnt(unc)).fillna(0).astype(int)
+bd['unclear_points'] = bd.GEOID20.map(cnt(uncp)).fillna(0).astype(int)
 for qq, nm in [('e', 'fema'), ('b', 'footprint'), ('l', 'lidar')]:
     bd[f'adds_{nm}'] = bd.GEOID20.map(cnt(adds[adds.key.str[0] == qq.upper()])).fillna(0).astype(int)
 bd['homes_at_points'] = bd.nad - bd.points_no_home
@@ -138,7 +142,7 @@ br = dict(maf=int(bd.luca.sum()) + UNG, ungeocoded=UNG, points=int(bd.nad.sum())
           homes_at_points=int(bd.homes_at_points.sum()), adds=int(bd.likely_adds.sum()),
           adds_fema=int(bd.adds_fema.sum()), adds_footprint=int(bd.adds_footprint.sum()), adds_lidar=int(bd.adds_lidar.sum()),
           likely_homes=int(bd.likely_homes.sum()), net=int(bd.net_vs_maf.sum()) - UNG,
-          unclear=int(len(unc[unc.block_geoid20.notna()])), unclear_spots=int(len(unc)), misplaced=int(mis), misplaced_points=int(mis_pts),
+          unclear=int(len(unc[unc.block_geoid20.notna()])), unclear_spots=int(len(unc)), unclear_points=int(len(uncp[uncp.block_geoid20.notna()])), misplaced=int(mis), misplaced_points=int(mis_pts),
           maf_higher_blocks=int(len(over)), maf_higher_units=int(-over.net_vs_maf.sum()),
           nobuilding=int((ptsno.ai_call == 'no building').sum()), nonhome=int((ptsno.ai_call == 'non-home').sum()),
           spots=int(C.spot_id.nunique()), rows=int(len(C)),
@@ -146,17 +150,21 @@ br = dict(maf=int(bd.luca.sum()) + UNG, ungeocoded=UNG, points=int(bd.nad.sum())
 br['net_pct'] = round(100 * br['net'] / br['maf'])
 br['outside'] = int((out & (C.primary == 1)).sum()); br['outside_homes'] = int((out & (C.primary == 1) & C.ai_call.isin(['home', 'likely home'])).sum())
 br['nonhome_spots'] = int((C.suggested_action == 'No MAF action: not a home').sum())
+pi = ptsno[ptsno.block_geoid20.notna()]
+br['points_no_home_nofp'] = int((pi.key.str[0] == 'A').sum()); br['points_no_home_atbldg'] = int((pi.key.str[0] == 'P').sum())
+P_ = C[C.key.str[0] == 'P']; br['p_checked'] = int(len(P_)); br['p_home'] = int(P_.ai_call.isin(['home', 'likely home']).sum())
+br['unchecked_points'] = int(((AD.d_fp <= 30) & (AD.fe_kind == 'Residential')).sum())   # taken as homes without an AI check
 print(json.dumps(br))
 
 # ---- write CSVs (GEOIDs as text: the .csvt sidecars tell GDAL/QGIS the column types)
 cols = ['key', 'spot_id', 'primary', 'suggested_action', 'queue', 'block_geoid20', 'lat_wgs84', 'lon_wgs84', 'ai_call', 'ai_check', 'first_call', 'ai_note',
         'size_m2', 'nearest_address_m', 'source_id', 'fema_build_id', 'fema_occ_cls', 'fema_prim_occ', 'fema_sec_occ', 'fema_outbldg', 'fema_height_m',
-        'fema_image_date', 'fema_val_method', 'overture_building_id', 'footprint_source', 'overture_address_id', 'nad_uuid', 'lidar_roof_id', 'same_spot_as']
+        'fema_image_date', 'fema_val_method', 'overture_building_id', 'footprint_source', 'overture_address_id', 'nad_uuid', 'nearest_fema_class_30m', 'lidar_roof_id', 'same_spot_as']
 O = C.sort_values(['block_geoid20', 'spot_id', 'primary'], ascending=[True, True, False])[cols]
 O.to_csv(f'{S}/data/candidates.csv', index=False)
 bo = pd.DataFrame(dict(block_geoid20=bd.GEOID20, census_units_aug2026=bd.luca, census_units_2020=bd.hu2020, address_points=bd.nad,
      points_no_home=bd.points_no_home, homes_at_points=bd.homes_at_points, likely_adds=bd.likely_adds, adds_fema=bd.adds_fema,
-     adds_footprint=bd.adds_footprint, adds_lidar=bd.adds_lidar, likely_homes=bd.likely_homes, net_vs_maf=bd.net_vs_maf, unclear=bd.unclear,
+     adds_footprint=bd.adds_footprint, adds_lidar=bd.adds_lidar, likely_homes=bd.likely_homes, net_vs_maf=bd.net_vs_maf, unclear_structures=bd.unclear, unclear_points=bd.unclear_points,
      footprints_40m2=bd.fp40, fema_residential=bd.fema_res))
 bo = bo[(bo.drop(columns='block_geoid20') != 0).any(axis=1)].sort_values('net_vs_maf', ascending=False)
 bo.to_csv(f'{S}/data/blocks.csv', index=False)
@@ -182,7 +190,7 @@ bdet = {}
 for r in bo.itertuples():
     ks = C[C.block_geoid20 == r.block_geoid20].sort_values(['primary', 'key'], ascending=[False, True])
     bdet[r.block_geoid20] = dict(maf=int(r.census_units_aug2026), pts=int(r.address_points), nh=int(r.points_no_home), add=int(r.likely_adds),
-                                 net=int(r.net_vs_maf), unc=int(r.unclear), k=[[k.lower(), a] for k, a in zip(ks.key, ks.suggested_action)])
+                                 net=int(r.net_vs_maf), unc=int(r.unclear_structures), uncp=int(r.unclear_points), k=[[k.lower(), a] for k, a in zip(ks.key, ks.suggested_action)])
 json.dump(bdet, open(f'{S}/data/bdetail.json', 'w'), separators=(',', ':'))
 sm = json.load(open(f'{S}/data/summary.json')); sm['bridge'] = br
 json.dump(sm, open(f'{S}/data/summary.json', 'w'), ensure_ascii=False, indent=1)

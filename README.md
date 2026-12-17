@@ -50,6 +50,7 @@ Distances are measured in metres, to the edge of the nearest feature.
 | l | lidar roof 40 m²+ | no footprint within 3 m and no address point within 30 m |
 | m | address point in queue a | the model finds a building within 30 m (not on a footprint), and there is no lidar roof or FEMA structure within 30 m |
 | e | FEMA residential structure | no address point within 30 m |
+| p | address point | a footprint within 30 m, but the nearest FEMA structure within 30 m is not residential, or there is none |
 
 For queue e, a structure is "confirmed" if a footprint or lidar roof is within 3 m of it, or a model building
 touches it (3 m buffer).
@@ -75,7 +76,7 @@ site can draw footprints, FEMA, lidar and model outlines on top.
 Review panels show the six views with all overlays. A vision-capable model reviews them using the instructions
 in `prompts/ai_check.md`. The calls are: home, likely home, unclear, non-home, or no building. Address spots also
 get a call on whether the nearest model outline is a real building. The rules are conservative: "home" needs
-clear residential cues. In Martin every candidate was checked: queues a and e by one model, b and l by a second
+clear residential cues. In Martin every candidate was checked: queues a and e by one model, b, l and p by a second
 AI model with the same views and rules.
 
 ### From calls to a worklist
@@ -111,8 +112,9 @@ a point on the wrong side of a block line.
   building by a footprint, lidar roof or the model.
 - **Model.** The model finds a building within 30 m of 347 of the 685 addresses with no footprint. For 53 of
   them, only the model sees a building.
-- **AI check.** Every spot in all four queues was AI-checked: 1,594 a and e spots
-  (`data/martin_ky/aicheck_calls.csv`) and 1,040 b and l spots (`data/martin_ky/aicheck_bl_calls.csv`).
+- **AI check.** Every spot in all five queues was AI-checked: 1,594 a and e spots
+  (`data/martin_ky/aicheck_calls.csv`), 1,040 b and l spots (`data/martin_ky/aicheck_bl_calls.csv`) and 589 p
+  spots (`data/martin_ky/aicheck_p_calls.csv`).
 
   | Queue | Checked | Home or likely home | Unclear | Not a home |
   |---|---|---|---|---|
@@ -121,6 +123,7 @@ a point on the wrong side of a block line.
   | m: address, model-only building (part of a) | 53 of 53 | 13 | 16 | 24 |
   | b: footprint, no address | 805 of 805 | 139 | 238 | 428 (156 no building, 272 other) |
   | l: lidar roof, no footprint or address | 235 of 235 | 95 | 49 | 91 (2 no building, 89 other) |
+  | p: address at a building FEMA does not class as residential | 589 of 589 | 164 | 103 | 322 (106 no building, 216 other) |
 
   In queue e, agreement between sources is the best guide: 185 of the 265 structures that the footprints, lidar
   and model all see are homes (70%), against 17 of the 158 that none sees (11%). In queue a, 277 of the 359
@@ -145,24 +148,25 @@ a point on the wrong side of a block line.
   | | Housing units |
   |---|---|
   | Census address list (MAF), August 2026 | 5,162 (154 not yet placed in a block) |
-  | Homes at address points: 6,102 points less 276 with no home (243 on no building, 33 on something else) | 5,826 |
-  | Possible adds: homes with no address point (362 FEMA structures, 16 other footprints, 14 lidar roofs) | 392 |
-  | Likely homes | 6,218 |
-  | **Likely homes minus the MAF** | **+1,056 (about 20%)** |
-  | Blocks where the MAF is higher than likely homes | 292 units in 49 blocks |
-  | Homes whose address point sits up to 100 m away (point moves, not adds) | 30 (32 points) |
+  | Homes at address points: 6,102 points less 586 with no home (276 with no footprint, 310 at a footprint that is not a home or where nothing stands) | 5,516 |
+  | Possible adds: homes with no address point (354 FEMA structures, 16 other footprints, 14 lidar roofs) | 384 |
+  | Likely homes | 5,900 |
+  | **Likely homes minus the MAF** | **+738 (about 14%)** |
+  | Blocks where the MAF is higher than likely homes | 356 units in 60 blocks |
+  | Homes whose address point sits up to 100 m away (point moves, not adds) | 38 (44 points) |
 
-  434 unclear spots are left out, as are second homes sharing one address point and buildings with several
-  units. 375 of the 392 adds are in blocks where address points already equal or exceed the Census count. This is
+  368 unclear structures are left out, as are second homes sharing one address point and buildings with several
+  units; 169 unclear address points are counted as homes, and so are the 4,824 address points at a building FEMA
+  classes as residential, which were not checked. 368 of the 384 adds are in blocks where address points already equal or exceed the Census count. This is
   a gap between two lists, not a count of missing housing units; only the Title 13 address list LUCA participants
   receive can confirm it.
-- **Downloads.** The `exports` step writes `candidates.csv` (2,634 queue rows, 2,057 spots: suggested action,
+- **Downloads.** The `exports` step writes `candidates.csv` (3,223 queue rows, 2,646 spots: suggested action,
   `spot_id` and `primary`, block GEOID as text, coordinates, AI call and note, and source IDs: FEMA `BUILD_ID` with
   occupancy and image date, Overture building and address IDs, NAD UUID, a lidar roof ID), `blocks.csv` (348
   blocks with any count; its columns sum to the table above) and `<name>_luca_review.zip`, a GeoPackage in
   EPSG:4326 with candidates, their outlines, blocks and county totals. No street addresses are written. The page
   turns the same numbers into a worklist (possible adds, look closer, E911 points to check, point moves), a
-  clickable block layer and a "go to an ID or block" box.
+  clickable block layer, a "go to an ID or block" box, and views that open full-screen with zoom.
 
 The result files are in `data/martin_ky/`, described in `data/martin_ky/README.md`.
 
@@ -214,7 +218,7 @@ so a stopped run can be restarted.
 | `luca` | `s07_luca_cmp.py` | Block-level counts and LUCA comparison |
 | `lidar` | `lidar_run.sh` → `s08_lidar.py`, `s08b_lidar_fill.py` | **KY data.** Roofs from the point cloud (longest step) |
 | `merge` | `s09_merge_lidar.py` | Lidar vs footprints and addresses; road flag; queue l |
-| `cand` | `s10_candidates.py` | Queues a, b and e; model targets |
+| `cand` | `s10_candidates.py` | Queues a, b, e and p; model targets |
 | `detect` | `s12_detect.py` | Downloads the model weights if needed; runs the model around queue a and e spots |
 | `model` | `s13_model_merge.py` | Model buildings; queue m; confirms queue e |
 | `blocks` | `s14_blocks_fema.py` | LUCA comparison with confirmed FEMA buildings added |
@@ -227,10 +231,10 @@ so a stopped run can be restarted.
 | `exports` | `site/exports.py` | Suggested actions, spots, block counts; `candidates.csv`, `blocks.csv`, GeoPackage zip |
 
 The checks themselves are not automated. Give each batch of panels to a vision-capable model with
-`prompts/ai_check.md` and save its CSV to `work/aicheck/calls_<N>.csv` (b and l batches: `calls_bl_<N>.csv`).
+`prompts/ai_check.md` and save its CSV to `work/aicheck/calls_<N>.csv` (b and l batches: `calls_bl_<N>.csv`; p batches: `calls_p_<N>.csv`).
 Then run the `aicheck`, `site` and `exports` steps again. To rebuild the Martin site without redoing the check,
-copy `data/martin_ky/aicheck_calls.csv` to `work/aicheck/calls_all.csv` and `data/martin_ky/aicheck_bl_calls.csv`
-to `work/aicheck/calls_bl.csv`.
+copy `data/martin_ky/aicheck_calls.csv` to `work/aicheck/calls_all.csv` `data/martin_ky/aicheck_bl_calls.csv`
+to `work/aicheck/calls_bl.csv` and `data/martin_ky/aicheck_p_calls.csv` to `work/aicheck/calls_p.csv`.
 
 Other tools:
 
@@ -330,8 +334,11 @@ SOURCES.md                  every data source, with URLs, vintages and licences
 - **LUCA counts are units in the Census address list, by block.** They are not structures. The comparison is
   only meaningful in aggregate.
 - **The AI check has not been compared with field visits or county records** in Martin. Every queue was
-  checked in full, b and l by a second model that was more cautious than the first. About a third of queue e
+  checked in full, b, l and p by a second model; on b and l it was more cautious than the first. About a third of queue e
   is "unclear", mostly small buildings in woods that could be a cabin or a shed.
+- **Most address points at a building were not checked.** The 4,824 whose nearest FEMA structure within 30 m is
+  residential count as homes. Some will be at a garage, an empty footprint or a home torn down since, so the count
+  may be a little high. Of the 589 that were checked (non-residential or no FEMA structure), 322 had no home.
 - **Second units on one lot are missed.** A home within 30 m of an existing address point counts as found, so a
   second mobile home or unit sharing an address is not flagged.
 - **The imagery has dates.** NAIP is from 2024, the ortho and obliques from early 2023, the lidar from 2024. A home

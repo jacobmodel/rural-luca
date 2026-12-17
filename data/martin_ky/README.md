@@ -30,13 +30,14 @@ rerun later steps without the earlier ones.
 | `blocks_cmp.gpkg` | `data/blocks_cmp.gpkg` | 2020 blocks with LUCA and other counts |
 | `blocks_luca_fema.csv` | `work/det/blocks_luca_fema.csv` | The same plus confirmed FEMA structures with no address |
 | `Census_Address_Block_Counts_22115900000.txt` | `data/luca/` | LUCA block count file as downloaded |
-| `cand_ab.csv`, `cand_a2.csv`, `cand_l.csv`, `cand_e.csv`, `cand_all.csv` | `work/` | Review queues |
+| `cand_ab.csv`, `cand_a2.csv`, `cand_l.csv`, `cand_e.csv`, `cand_all.csv`, `cand_p.csv` | `work/` | Review queues |
 | `sample.csv`, `review.csv` | `work/` | First check: 40 a + 30 b spots and their calls |
 | `review_l.csv`, `review_l_keys.json` | `work/review_l.csv`, `work/lrev/keys.json` | Lidar check: 30 l spots |
 | `review2_keys.csv`, `review2_calls.csv` | `work/review2/keys.csv`, `work/review2/calls.csv` | Second check: 30 e + 53 m spots |
 | `stats.json` | `work/stats.json` | Counts written by the site build |
 | `aicheck_keys.csv`, `aicheck_calls.csv` | `work/aicheck/keys_all.csv`, `work/aicheck/calls_all.csv` | Full AI check: all 909 e + 685 a spots |
 | `aicheck_bl_keys.csv`, `aicheck_bl_calls.csv` | `work/aicheck/keys_bl.csv`, `work/aicheck/calls_bl.csv` | Full AI check: all 805 b + 235 l spots |
+| `aicheck_p_keys.csv`, `aicheck_p_calls.csv` | `work/aicheck/keys_p.csv`, `work/aicheck/calls_p.csv` | Full AI check: all 589 p spots |
 | `county.gpkg` | `data/county.gpkg` | County polygon (Overture divisions) |
 | `zone.gpkg` | `data/zone.gpkg` | Search zone |
 | `meta/lidar_tiles.json` | `data/lidar_tiles.json` | Lidar work tiles |
@@ -138,6 +139,9 @@ Columns `key`, `x`, `y` (EPSG:3089). The point is the address point (a), the foo
 - `cand_a2.csv`: a and b spots with no match within the 200 m search radius (196).
 - `cand_l.csv`: queue l (235). `cand_e.csv`: queue e, keyed `e1`...`e909` (909).
 - `cand_all.csv`: `cand_ab` + `cand_a2` + `cand_l` (1,712).
+- `cand_p.csv`: queue p, keyed `p` + the row of `addr_scored2.gpkg` (589): address points with a footprint within
+  30 m whose nearest FEMA structure within 30 m is not residential, or that have none. Extra column `fe_kind`
+  (that structure's FEMA `OCC_CLS`, `Unclassified`, or `none`).
 
 Queue m has no file of its own: it is the a keys with `mo` = true in `a_model.csv`.
 
@@ -225,3 +229,26 @@ Copy it to `work/aicheck/calls_bl.csv` and run the `aicheck`, `site` and `export
 was more cautious (11 of the 14 changes moved a home call to unclear or non-home). 94 of the l spots and 4 of the
 b spots fall outside the county's 2020 blocks (across the Tug Fork or another county line); `exports.py` marks them
 "Outside Martin County" and leaves them out of the counts.
+
+### `aicheck_p_keys.csv` and `aicheck_p_calls.csv` (full AI check of address points at non-residential buildings)
+
+Every spot in queue p, checked by a second AI model with the p section of `prompts/ai_check.md`, in 4 batches
+(every 4th key of `keys_p.csv`). The question is whether the building the address belongs to is a home; the panel
+label does not show FEMA's class. Same columns as `aicheck_calls.csv`; `model_outline` is empty. Copy it to
+`work/aicheck/calls_p.csv` and run the `aicheck`, `site` and `exports` steps. Calls: 82 home, 82 likely home,
+103 unclear, 216 non-home, 106 no building. By the nearest FEMA structure's class (home includes likely home):
+
+| FEMA class | Points | Home | Unclear | Non-home | No building |
+|---|--:|--:|--:|--:|--:|
+| Agriculture | 46 | 35 | 10 | 0 | 1 |
+| Assembly | 79 | 36 | 13 | 28 | 2 |
+| Commercial | 42 | 13 | 10 | 14 | 5 |
+| Education | 11 | 3 | 1 | 7 | 0 |
+| Government | 67 | 18 | 7 | 40 | 2 |
+| Industrial | 6 | 1 | 0 | 5 | 0 |
+| Unclassified | 178 | 30 | 26 | 116 | 6 |
+| No FEMA structure within 30 m | 160 | 28 | 36 | 6 | 90 |
+
+The 90 "no building" calls with no FEMA structure are footprints over woods, fields and graded pads (old or false
+footprints). An apartment building is called a home; it counts as one home per point. The 4,824 address points
+whose nearest FEMA structure within 30 m is residential were not checked.

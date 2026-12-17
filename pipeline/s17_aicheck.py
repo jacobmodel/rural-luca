@@ -1,7 +1,8 @@
 # Merge the full AI check (queues a and e, then b and l) and summarise it by source agreement and census block.
 # Input:  W/aicheck/calls_<i>.csv (a/e batches) or W/aicheck/calls_all.csv, plus W/aicheck/calls_bl_<i>.csv (b/l batches)
-#         or W/aicheck/calls_bl.csv, all from prompts/ai_check.md. For Martin, copy data/martin_ky/aicheck_calls.csv
-#         to calls_all.csv and data/martin_ky/aicheck_bl_calls.csv to calls_bl.csv.
+#         or W/aicheck/calls_bl.csv, and W/aicheck/calls_p_<i>.csv (p batches) or calls_p.csv, all from prompts/ai_check.md.
+#         For Martin, copy data/martin_ky/aicheck_calls.csv to calls_all.csv, aicheck_bl_calls.csv to calls_bl.csv and
+#         aicheck_p_calls.csv to calls_p.csv.
 # Output: W/aicheck/calls_all.csv, a_calls.csv, e_calls.csv, block_homes.csv (GEOID20, eh = FEMA no-address
 #         structures called home or likely home, eu = called unclear). build_site.py reads calls_all and block_homes.
 import os, sys, glob, json
@@ -12,10 +13,11 @@ from rlconfig import load, d, w
 C = load(); P = C.proj_crs; A_DIR = w(C, 'aicheck'); os.makedirs(A_DIR, exist_ok=True)
 fs = sorted(glob.glob(os.path.join(A_DIR, 'calls_[0-9]*.csv'))) or [os.path.join(A_DIR, 'calls_all.csv')]
 fs += sorted(glob.glob(os.path.join(A_DIR, 'calls_bl_[0-9]*.csv'))) or glob.glob(os.path.join(A_DIR, 'calls_bl.csv'))
+fs += sorted(glob.glob(os.path.join(A_DIR, 'calls_p_[0-9]*.csv'))) or glob.glob(os.path.join(A_DIR, 'calls_p.csv'))
 CA = pd.concat([pd.read_csv(f)[['key', 'call', 'model_outline', 'best_view', 'note']] for f in fs if os.path.exists(f)])
 CA = CA.drop_duplicates('key', keep='last')
 print('calls by queue:', CA.groupby(CA.key.str[0]).call.value_counts().unstack(fill_value=0).to_dict('index'))
-KF = [f for f in ('keys_all.csv', 'keys_bl.csv') if os.path.exists(os.path.join(A_DIR, f))]
+KF = [f for f in ('keys_all.csv', 'keys_bl.csv', 'keys_p.csv') if os.path.exists(os.path.join(A_DIR, f))]
 K = pd.concat([pd.read_csv(os.path.join(A_DIR, f)) for f in KF]) if KF else None
 if K is not None:
     miss = sorted(set(K.key) - set(CA.key))
