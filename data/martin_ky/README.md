@@ -36,6 +36,7 @@ rerun later steps without the earlier ones.
 | `review2_keys.csv`, `review2_calls.csv` | `work/review2/keys.csv`, `work/review2/calls.csv` | Second check: 30 e + 53 m spots |
 | `stats.json` | `work/stats.json` | Counts written by the site build |
 | `aicheck_keys.csv`, `aicheck_calls.csv` | `work/aicheck/keys_all.csv`, `work/aicheck/calls_all.csv` | Full AI check: all 909 e + 685 a spots |
+| `aicheck_bl_keys.csv`, `aicheck_bl_calls.csv` | `work/aicheck/keys_bl.csv`, `work/aicheck/calls_bl.csv` | Full AI check: all 805 b + 235 l spots |
 | `county.gpkg` | `data/county.gpkg` | County polygon (Overture divisions) |
 | `zone.gpkg` | `data/zone.gpkg` | Search zone |
 | `meta/lidar_tiles.json` | `data/lidar_tiles.json` | Lidar work tiles |
@@ -201,7 +202,6 @@ segments and address points, clipped to the county (EPSG:3089).
   The pipeline downloads them again.
 - Raw model detections (`targets_ortho_0.3.gpkg`, `fema_ortho_0.3.gpkg`) and the model pilot sets.
 - Model weights.
-- The full AI check of all 909 e and 685 a spots: in progress at the time of packaging.
 
 ### `aicheck_keys.csv` and `aicheck_calls.csv` (full AI check)
 
@@ -213,3 +213,15 @@ only: whether the nearest model outline is `building`, `not a building` or `none
 the `aicheck` and `site` steps. Where an earlier check called the same spot, the site and `candidates.csv` show
 this call and keep the earlier one as `first_call`. No call has been checked on the ground or against county
 records.
+
+### `aicheck_bl_keys.csv` and `aicheck_bl_calls.csv` (full AI check of footprints and lidar roofs)
+
+Every spot in queues b (805 footprints of 40 m² and up with no address point within 30 m) and l (235 lidar roofs
+on no footprint map), checked by a second AI model with the b/l section of `prompts/ai_check.md`,
+in 6 batches (every 6th key of `keys_bl.csv`). Same columns as `aicheck_calls.csv`; `model_outline` is empty.
+Copy it to `work/aicheck/calls_bl.csv` and run the `aicheck`, `site` and `exports` steps. Calls: b 51 home,
+88 likely home, 238 unclear, 272 non-home, 156 no building; l 55 home, 40 likely home, 49 unclear, 89 non-home,
+2 no building. On the 60 b and l spots an earlier check had called, the two agreed on home or not at 46; this check
+was more cautious (11 of the 14 changes moved a home call to unclear or non-home). 94 of the l spots and 4 of the
+b spots fall outside the county's 2020 blocks (across the Tug Fork or another county line); `exports.py` marks them
+"Outside Martin County" and leaves them out of the counts.

@@ -12,7 +12,11 @@ await p.waitForTimeout(2500);await p.screenshot({path:path.join(SH,'t_top.png')}
 const res={};
 for(const v of ['a','b','l','m','e','r']){await p.selectOption('#qtype',v);await p.waitForTimeout(300);res[v]=await p.$$eval('#qlist li',l=>l.length);}
 await p.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true));await p.check('input[name=bk][value=e]');await p.waitForTimeout(500);
-for(const v of []){await p.selectOption('#qtype',v);await p.waitForTimeout(300);res[v]=await p.$$eval('#qlist li',l=>l.length);}
+// worklist queues, the go-to box and the block panel
+for(const v of ['add','unc','pt','mv']){await p.selectOption('#qtype',v);await p.waitForTimeout(300);res[v]=await p.$$eval('#qlist li',l=>l.length);}
+res.bridge=await p.$$eval('#bridge tr',t=>t.length);
+await p.fill('#goto','e42');await p.click('#gof button');await p.waitForTimeout(800);res.goto=await p.textContent('#vtitle');
+await p.click('#vinfo button[data-blk]');await p.waitForTimeout(800);res.block=(await p.textContent('#bpanel')).slice(0,40);
 await p.selectOption('#qtype','m');await p.click('#next');await p.waitForTimeout(3000);res.mInfo=await p.textContent('#vinfo');await p.evaluate(()=>document.getElementById('viewer').scrollIntoView());await p.waitForTimeout(500);await p.screenshot({path:path.join(SH,'t_view_m.png')});
 await p.selectOption('#qtype','e');await p.click('#next');await p.waitForTimeout(3000);res.eInfo=await p.textContent('#vinfo');res.eLabel=await p.textContent('#qlist li');await p.screenshot({path:path.join(SH,'t_view_e.png')});
 await p.evaluate(()=>window.scrollTo(0,0));await p.selectOption('#qtype','l');await p.click('#next');await p.waitForTimeout(3000);

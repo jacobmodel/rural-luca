@@ -1,19 +1,5 @@
 {
- "figs": [
-  {
-   "v": "405",
-   "t": "FEMA residential structures with no address point that look like homes",
-   "acc": true
-  },
-  {
-   "v": "+940",
-   "t": "more address points than Census housing units (6,102 vs 5,162)"
-  },
-  {
-   "v": "4 in 10",
-   "t": "flagged spots are homes, AI-checked in six aerial views"
-  }
- ],
+ "figs": [],
  "bars": [
   {
    "t": "All 6,098 address points",

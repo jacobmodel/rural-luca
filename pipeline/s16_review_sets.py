@@ -4,6 +4,8 @@
 #                                       (the pilot's first hand review; panels with sample_sheets.py)
 #        s16_review_sets.py em       -> W/review2/keys.csv: 30 random e spots (random_state 11) + every m spot
 #        s16_review_sets.py aicheck  -> W/aicheck/keys_all.csv (every e and a spot with chips) and 8 batches
+#        s16_review_sets.py aicheck_bl -> W/aicheck/keys_bl.csv (every b and l spot with chips, in the site's row order;
+#                                       run after step site) and 6 batches batch_bl_<i>.csv (every 6th key), as in the pilot
 #        s16_review_sets.py lidar    -> W/lrev/keys.json: 30 l spots (random.seed(11) over the l spots that have
 #                                       chips, in cand_l.csv order, as in the pilot)
 import os, json, numpy as np, pandas as pd, geopandas as gpd, sys
@@ -36,6 +38,16 @@ elif mode == 'aicheck':
     k = k.sample(frac=1, random_state=5).reset_index(drop=True)
     for i in range(8):
         b = k.iloc[i::8]; b.to_csv(w(C, 'aicheck', f'batch_{i}.csv'), index=False); print(i, len(b), (b.key.str[0] == 'e').sum())
+elif mode == 'aicheck_bl':
+    # needs the site's data/cand.json (step site): keys follow its row order, which the pilot's batches used
+    os.makedirs(w(C, 'aicheck'), exist_ok=True)
+    rows = json.load(open(os.path.join(C.OUT, 'site', 'data', 'cand.json')))
+    LB = {'b': 'Building footprint (ring), no address point within 30 m', 'l': 'Lidar roof (ring) on no footprint map, no address point within 30 m'}
+    k = pd.DataFrame([dict(key=r[0], label=LB[r[1]]) for r in rows if r[1] in LB])
+    ok = k.key.map(lambda x: os.path.exists(w(C, 'chips', f'{x}.json'))); print('missing chips', (~ok).sum()); k = k[ok].reset_index(drop=True)
+    k.to_csv(w(C, 'aicheck', 'keys_bl.csv'), index=False); print(len(k), (k.key.str[0] == 'b').sum(), (k.key.str[0] == 'l').sum())
+    for i in range(6):
+        bt = k.iloc[i::6]; bt.to_csv(w(C, 'aicheck', f'batch_bl_{i}.csv'), index=False); print(i, len(bt))
 elif mode == 'lidar':
     os.makedirs(w(C, 'lrev'), exist_ok=True)
     import random

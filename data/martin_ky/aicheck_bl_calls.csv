@@ -1,0 +1,1041 @@
+key,call,model_outline,best_view,note,q
+b15,non-home,,ortho,long rusty-roof industrial/storage building in salvage yard,b
+b43,likely home,,ortho,"small structure with white vehicle, wooded, partly hidden",b
+b92,unclear,,ortho,"small building under trees, hard to tell",b
+b131,home,,ortho,"house with yard clutter, outbuildings, cars and driveway",b
+b180,non-home,,oblique,tiny shed or pad in open field,b
+b236,home,,ortho,"mobile home on gravel pad, neighbours alike",b
+b296,unclear,,ortho,"structure amid junk and cars, ambiguous",b
+b329,no building,,ortho,"nothing visible, grass and shadow",b
+b383,no building,,ortho,"bare grass spot, footprint empty",b
+b433,unclear,,ortho,"small structure in woods, no cues",b
+b477,unclear,,ortho,"small gray-roof building by gravel drive, ambiguous",b
+b539,non-home,,ortho,small shed with tarp beside field,b
+b584,non-home,,oblique,coal tipple industrial buildings,b
+b606,unclear,,ortho,"trailer-like structures in clearing, ambiguous",b
+b643,home,,ortho,"large house, paved drive, vehicle, pool",b
+b729,home,,oblique,"mobile home, vehicles, gravel drive",b
+b803,non-home,,ortho,small outbuilding on loop drive near houses,b
+b826,home,,ortho,house with paved drive and yard,b
+b862,likely home,,ortho,"long mobile home in cluttered yard, no vehicle",b
+b899,unclear,,ortho,"brown-roof building on slope, no residential cues",b
+b991,likely home,,ortho,"small white house-like building in pasture, no vehicle",b
+b1002,likely home,,ortho,"long white mobile home, dirt drive, no vehicle",b
+b1040,non-home,,ortho,farm barn or outbuilding beside field,b
+b1071,unclear,,ortho,dark-roof building amid vehicles and clutter,b
+b1137,unclear,,ortho,"small structure in woods, gravel pad",b
+b1185,non-home,,oblique,small garage-like building on gravel pad near houses,b
+b1265,non-home,,ortho,tiny shed beside track in woods,b
+b1301,no building,,ortho,"bare grass slope, no structure",b
+b1319,non-home,,ortho,large long barn or industrial roof,b
+b1367,non-home,,ortho,small garage or shed beside larger building,b
+b1376,likely home,,ortho,"small gabled house-like building in pasture, no vehicle",b
+b1427,non-home,,ortho,small shed with metal roof,b
+b1447,unclear,,ortho,"small dark-roof building in woods clearing, cabin or shed",b
+b1472,likely home,,ortho,"small house with outbuilding, dirt yard",b
+b1515,no building,,ortho,"brush and trees, nothing visible",b
+b1579,unclear,,ortho,"roofed structure under trees, debris",b
+b1649,non-home,,ortho,small shed with vehicle by road,b
+b1695,non-home,,ortho,small shed or camper-sized structure in field,b
+b1752,likely home,,ortho,"small brown-roof building by road, yard",b
+b1807,unclear,,ortho,small debris-covered structure on hillside,b
+b1888,unclear,,ortho,"small dark structure in woods, cabin or shed",b
+b1923,no building,,ortho,"gray concrete pad in park loop, no structure",b
+b1954,unclear,,ortho,small dark structure under trees on slope,b
+b2008,non-home,,ortho,small domed tank-like object in field,b
+b2041,unclear,,ortho,"small structure among parked cars, dark woods",b
+b2062,no building,,ortho,"wooded gully, nothing built",b
+b2203,non-home,,ortho,small brown-roof outbuilding beside house and pool,b
+b2335,non-home,,ortho,large commercial building with parking lot,b
+b2406,non-home,,ortho,pool house beside pool between two houses,b
+b2497,likely home,,ortho,"small brown-roof house-like building, yard, rural",b
+b2542,unclear,,ortho,"small building in woods, gravel drive, debris",b
+b2622,unclear,,ortho,dark-roof building near drive and white shed,b
+b2668,non-home,,ortho,commercial or industrial building in gravel lot,b
+b2690,non-home,,oblique,small pump house at pond edge,b
+b2714,non-home,,ortho,small white storage building in junk yard,b
+b2757,unclear,,ortho,gabled roof hidden in shade and trees,b
+b2789,no building,,ortho,"dark wooded ground, nothing visible",b
+b2819,non-home,,ortho,industrial plant structure beside silo,b
+b2842,non-home,,ortho,small industrial shed in barren yard,b
+b2889,likely home,,ortho,"small white-roof trailer-like building, gravel loop drive",b
+b2937,non-home,,ortho,small shed beside gravel road,b
+b2983,non-home,,ortho,small outbuilding near pools and house,b
+b3045,non-home,,ortho,small farm shed in pasture,b
+b3081,unclear,,ortho,white-roof small building on gravel in woods,b
+b3155,non-home,,ortho,barn-like farm building in pasture,b
+b3193,unclear,,ortho,small structure under trees beside drive,b
+b3237,non-home,,ortho,long pool-house or outbuilding beside pool,b
+b3331,no building,,ortho,"trees only, white tank-like dome beside ring",b
+b3401,non-home,,ortho,small shed in field near red shed,b
+b3493,non-home,,ortho,small red-roof barn or shed beside gravel yard,b
+b3541,no building,,ortho,lumber or rubble pile on bare ground,b
+b3676,non-home,,ortho,small red-roof shed near another outbuilding,b
+b3730,non-home,,ortho,gray metal-roof shed in yard with trampoline,b
+b3768,unclear,,ortho,roof partly hidden under trees,b
+b3846,unclear,,ortho,dark roof in woods at end of drive,b
+b3910,likely home,,ortho,"dark-roof building, vehicles, trampoline, cluttered yard",b
+b3986,non-home,,ortho,long narrow gray-roof outbuilding in pasture,b
+b4052,non-home,,ortho,arched metal storage building,b
+b4095,no building,,ortho,"grass and bare dirt, nothing built",b
+b4127,non-home,,ortho,white dome tank or radar structure on hillside,b
+b4162,unclear,,ortho,small building in cluttered yard with vehicles,b
+b4227,unclear,,ortho,"small gray-roof building on paved lot, trailer nearby",b
+b4252,non-home,,ortho,small shed or garage behind roadside houses,b
+b4350,no building,,ortho,brush and shrubs only,b
+b4375,unclear,,ortho,small dark-roof structure on slope by dirt track,b
+b4494,unclear,,ortho,"large cross-shaped roof, cars alongside, church or large house",b
+b4519,non-home,,ortho,long barn or poultry house,b
+b4611,unclear,,ortho,"dense woods, no structure clearly visible",b
+b4660,non-home,,ortho,small brown-roof utility building on paved loop,b
+b4698,unclear,,ortho,"small gray-roof building beside shed, field",b
+b4733,unclear,,ortho,"deep shade, small structure possibly beside drive",b
+b4836,unclear,,ortho,small shaded structure by roadside,b
+b4983,no building,,ortho,"grass slope, nothing built",b
+b5062,non-home,,ortho,small metal-roof shed in clearing,b
+b5142,non-home,,ortho,small brown-roof farm outbuilding,b
+b5224,non-home,,ortho,small white shed in yard near house,b
+b5258,non-home,,ortho,"small utility or pump building, gravel pad",b
+b5458,unclear,,ortho,"large gray-roof building, barn or double-wide",b
+b5501,non-home,,ortho,industrial yard buildings along road,b
+b5555,home,,ortho,"long mobile home, cars, gravel drive off road",b
+b5662,no building,,ortho,"open grass, nothing there",b
+b5760,non-home,,ortho,small brown-roof building beside road and field,b
+b5927,likely home,,ortho,"narrow mobile home along drive, no vehicle seen",b
+b5981,unclear,,ortho,small shaded structure in woods,b
+b6016,unclear,,ortho,roofs hidden under dense trees,b
+b6061,no building,,ortho,bare gravel pad and track,b
+b6145,non-home,,ortho,small shed among sheds and trailers on lawn,b
+b6217,unclear,,ortho,small roof partly under trees,b
+b6275,no building,,ortho,"fence line and brush, no structure",b
+b0,no building,,ortho,"rock outcrop and ravine, nothing built",b
+b24,non-home,,ortho,institutional building with solar array and parking,b
+b111,non-home,,ortho,small park structure beside courts,b
+b117,non-home,,ortho,industrial building with trucks and paved yard,b
+b124,non-home,,ortho,white storage trailers on gravel pad,b
+b573,unclear,,ortho,small structure at end of dirt drive in woods,b
+b593,non-home,,ortho,tan utility or industrial building on hillside,b
+b602,no building,,ortho,"bare gravel pad, only lidar noise",b
+b790,non-home,,ortho,large gray-roof industrial or commercial building,b
+b1033,non-home,,oblique,small gray metal-roof shed in woods clearing,b
+b2319,non-home,,oblique,small equipment shelter at radio tower base,b
+b2773,no building,,ortho,"brush and trees, nothing visible",b
+b2779,no building,,ortho,"bare mine bench edge, no structure",b
+b2791,no building,,ortho,"coal slurry or spoil surface, nothing built",b
+b2800,no building,,ortho,"bare disturbed ground, empty pad",b
+b2810,unclear,,ortho,small structures by gravel pull-off in shade,b
+b3703,no building,,ortho,"woods beside large dish antennas, ring on ground",b
+b3773,non-home,,ortho,small shed and white trailer in pasture,b
+b4317,unclear,,ortho,small pinkish roof under trees,b
+b4343,no building,,ortho,"grass slope, nothing there",b
+b4406,unclear,,ortho,"small green-roof building in woods, cabin or shed",b
+b4425,no building,,ortho,"shrub thicket, nothing built",b
+b4627,no building,,ortho,"bare gravel road, no structure at ring",b
+b5717,unclear,,ortho,"small gray-roof building in field, no cues",b
+b6190,unclear,,ortho,small dark structure with tin sheets in woods,b
+b6215,home,,ortho,"house with blue roof additions, car, yard",b
+l87,non-home,,ortho,small dark-roof shed on gravel pad,l
+l292,unclear,,ortho,roof-like object hidden in shade and trees,l
+l481,home,,ortho,"large white-roof house, truck and trailer, drive",l
+l541,home,,ortho,"mobile home with white roof, yard, trampoline",l
+l557,non-home,,ortho,long storage trailers or sheds in logging yard,l
+l613,likely home,,ortho,"gray-roof building, parked vehicle, cleared yard with clutter",l
+l865,non-home,,ortho,road bridge deck over creek,l
+l950,likely home,,ortho,"long brown-roof mobile home, truck beside, park nearby",l
+l1207,home,,ortho,small dark-roof house on village street with neighbours,l
+l1336,non-home,,ortho,small gray-roof garage-like building in yard,l
+l1566,non-home,,ortho,commercial or industrial building amid trailers,l
+l1737,unclear,,ortho,"brown-roof structure with debris, possibly derelict",l
+l1996,likely home,,ortho,"gabled house-like roof, bare dirt yard, no vehicle",l
+l2442,non-home,,ortho,elevated road or bridge deck,l
+l2501,non-home,,ortho,institutional building end with solar roof and parking,l
+l2568,unclear,,ortho,"small green-roof building by railroad, yard clutter",l
+l2661,home,,ortho,"mobile home on gravel pad, vehicles nearby",l
+l2898,non-home,,ortho,road bridge over creek,l
+l3176,home,,ortho,"white-roof house on residential street, car in drive",l
+l3301,non-home,,ortho,conveyor over industrial clarifier tank,l
+l3443,non-home,,ortho,road bridge over stream,l
+l3544,non-home,,ortho,industrial structure beside silo,l
+l3849,home,,ortho,"house on residential street, vehicles in yard",l
+l3929,non-home,,ortho,small industrial structure at quarry or dock,l
+l4254,unclear,,ortho,rusty roof remnants under dense trees,l
+l4481,non-home,,ortho,elevated road bridge over rail line,l
+l4672,non-home,,ortho,highway bridge deck over creek,l
+l4810,unclear,,ortho,rusty roof remnants under dense trees,l
+l4975,non-home,,ortho,small shed at edge of paved parking lot,l
+l4993,likely home,,ortho,small brown-roof house-like building near mobile homes,l
+l5052,non-home,,ortho,aircraft hangar with planes outside,l
+l5405,home,,oblique,"long mobile home, truck and car on paved drive",l
+l5589,non-home,,ortho,small road bridge over creek,l
+l5698,home,,ortho,"house with white siding, yard, cars, street",l
+l5886,non-home,,ortho,road bridge over creek,l
+l6095,unclear,,ortho,brown-roof cabin or shed beside gravel drive in woods,l
+l6149,home,,ortho,"large dark-roof house with additions, drive, yard",l
+l6205,home,,ortho,"house beside road, cars in gravel drive",l
+l6409,non-home,,ortho,road bridge over railroad,l
+b17,non-home,,ortho,small utility building on gravel pad,b
+b52,non-home,,ortho,small garage or shed on paved pad,b
+b100,non-home,,ortho,small shed by pond,b
+b132,non-home,,oblique,red-roofed shed in cluttered yard,b
+b194,likely home,,oblique,multi-roof building amid vehicles and clutter,b
+b242,unclear,,ortho,farmstead cluster of metal-roofed buildings,b
+b298,non-home,,ortho,long gray utility/industrial building on pad,b
+b339,non-home,,ortho,small shed beside road in woods,b
+b385,unclear,,ortho,small red-roofed cabin or shed in woods,b
+b438,likely home,,ortho,"long mobile home, no vehicle or drive",b
+b478,unclear,,ortho,small structure with sheds on dirt track,b
+b541,likely home,,oblique,small white-roofed house-like building near road,b
+b586,non-home,,oblique,industrial tipple/processing structure with conveyor,b
+b607,non-home,,ortho,storage trailer or container on gravel,b
+b705,likely home,,ortho,"dark-roofed manufactured-home-like building, no vehicle",b
+b730,non-home,,oblique,small gray-roofed shed in woods,b
+b808,unclear,,ortho,dark structure in shade near gravel drive,b
+b837,unclear,,oblique,gray-roofed building under trees beside road,b
+b871,non-home,,ortho,gray-roofed shed or garage on gravel pad,b
+b904,no building,,ortho,"bare ground and debris, no structure",b
+b992,non-home,,oblique,water tank in woods,b
+b1019,non-home,,ortho,salvage-yard shed with scattered vehicles,b
+b1043,non-home,,ortho,long white-roofed commercial or modular building,b
+b1082,likely home,,oblique,"small white-roofed house by road, neighbor house adjacent",b
+b1147,unclear,,ortho,cluttered shack among debris in woods,b
+b1242,non-home,,ortho,large metal-roofed barn or warehouse,b
+b1279,unclear,,ortho,small tarp-like structure near log piles,b
+b1302,non-home,,oblique,"green-roofed industrial/lumber building, lumber stacks",b
+b1321,no building,,ortho,"brushy slope, no structure",b
+b1368,no building,,ortho,"mown grass field with tracks, no structure",b
+b1389,non-home,,ortho,small shed in woods,b
+b1434,likely home,,ortho,house-like roof on curved drive in woods,b
+b1450,unclear,,ortho,overgrown small structure beside old road,b
+b1489,non-home,,ortho,pool house or outbuilding beside large house pool,b
+b1520,non-home,,oblique,long dark-roofed barn-like building in field,b
+b1581,unclear,,ortho,"nothing clear in dense trees, possible tiny structure",b
+b1650,unclear,,ortho,shaded elongated structure among clutter,b
+b1700,unclear,,ortho,small shed or cabin on shaded slope,b
+b1753,non-home,,ortho,dark flat-roofed outbuilding on lawn,b
+b1817,unclear,,ortho,small ruined structure with vehicles nearby,b
+b1894,non-home,,ortho,small brown-roofed shed on gravel pad,b
+b1926,non-home,,ortho,large dark-roofed industrial building with debris,b
+b1955,no building,,ortho,"grassy slope, no structure",b
+b2019,unclear,,oblique,small cabin-like white-roofed building in woods,b
+b2043,unclear,,oblique,"narrow dark structure in woods, maybe old trailer",b
+b2069,unclear,,ortho,flat-roofed building in cluttered yard with outbuildings,b
+b2252,unclear,,ortho,small gray-roofed building beside garden plots,b
+b2365,likely home,,ortho,large dark-roofed multi-wing house near another house,b
+b2441,no building,,ortho,"wooded slope beside road, no structure",b
+b2499,likely home,,oblique,"small gabled dark-roofed house in field, vehicle at side",b
+b2557,home,,ortho,"white-roofed mobile home, vehicles and drive",b
+b2631,non-home,,ortho,round park structure by ball field,b
+b2673,non-home,,ortho,dark-roofed shop in industrial yard,b
+b2691,unclear,,ortho,boxy gray-roofed building in yard with vehicles and logs,b
+b2721,unclear,,ortho,tiny structure under trees,b
+b2758,home,,oblique,mobile home with skirting and yard items,b
+b2790,no building,,ortho,"shaded gravel pad, no structure",b
+b2823,no building,,ortho,"gravel pad beside coal tipple, no structure at ring",b
+b2854,non-home,,oblique,small shed beside road near mobile home,b
+b2891,unclear,,ortho,small dark structure in shaded woods edge,b
+b2941,unclear,,ortho,"small reddish-roofed structure beside larger shop, shaded",b
+b2984,non-home,,ortho,small dark-roofed shed in yard,b
+b3050,likely home,,oblique,gabled red-roofed building in farm yard with greenhouses,b
+b3086,non-home,,ortho,small shed on bank above creek,b
+b3163,home,,ortho,"house with pinkish roof, vehicles and drive",b
+b3206,unclear,,oblique,small brown structure under trees,b
+b3241,non-home,,ortho,long dark-roofed shop building near salvage yard,b
+b3346,unclear,,ortho,roofed structure amid heavy debris,b
+b3415,non-home,,oblique,small garage or outbuilding on drive loop beside large house,b
+b3514,likely home,,ortho,small tan-roofed house-like building in pasture,b
+b3542,non-home,,ortho,small gray-roofed shed on gravel,b
+b3707,unclear,,ortho,dark-roofed structure beside camper-like trailer,b
+b3732,non-home,,oblique,small brown-roofed shed above road,b
+b3780,likely home,,ortho,small hip-roofed building on lawn with yard items,b
+b3882,unclear,,ortho,narrow structure under trees at field edge,b
+b3937,non-home,,ortho,debris-covered collapsed or storage building,b
+b3988,likely home,,oblique,red-roofed house-like building on lawn by road,b
+b4054,unclear,,ortho,small orange-roofed structures beside paved lot,b
+b4096,no building,,ortho,"open grass, no structure",b
+b4147,unclear,,ortho,small dark-roofed building at end of mobile home row,b
+b4164,likely home,,oblique,small red-roofed house beside road and lawn,b
+b4229,home,,oblique,dark-roofed mobile home with trucks and gravel drive,b
+b4272,unclear,,ortho,small gray-roofed structure in woods clearing,b
+b4352,no building,,ortho,"open field, no structure",b
+b4379,unclear,,oblique,"small building amid mobile homes, pool and cars",b
+b4495,non-home,,oblique,small shed beside larger building,b
+b4553,no building,,ortho,"grass roadside, no structure",b
+b4612,unclear,,ortho,small dark structure shaded beside dirt road,b
+b4661,non-home,,oblique,picnic shelter on paved lot,b
+b4699,unclear,,ortho,small narrow gray-roofed object on dirt track,b
+b4743,non-home,,ortho,small orange-roofed utility building on pad,b
+b4858,unclear,,ortho,partly hidden building under trees,b
+b4984,unclear,,ortho,"brown-roofed cabin or shed in field, no drive or vehicle",b
+b5064,unclear,,ortho,small structure under trees,b
+b5165,no building,,oblique,"bare dirt patch beside drive, no structure",b
+b5232,unclear,,ortho,small gray-roofed building in wooded cluster,b
+b5272,likely home,,oblique,small house-like building on lawn near neighbors,b
+b5462,non-home,,ortho,large metal industrial buildings with yard,b
+b5506,likely home,,ortho,gray-roofed building on drive loop with vehicles,b
+b5565,non-home,,ortho,park shelter near playground and courts,b
+b5712,home,,ortho,gray-roofed house with paved drive and truck,b
+b5781,unclear,,ortho,dark small building on dirt pad with clutter,b
+b5933,unclear,,ortho,small white-roofed structure among debris,b
+b5984,no building,,ortho,"grass strip, no structure visible",b
+b6024,likely home,,ortho,small brown-roofed house-like building beside camper on lawn,b
+b6068,likely home,,ortho,white-roofed building on gravel drive with clutter,b
+b6176,unclear,,ortho,"debris-covered spot under trees, possible roof",b
+b6230,non-home,,oblique,small shed in clearing,b
+b6282,likely home,,ortho,"green-roofed multi-wing house on lawn, no vehicle",b
+b3,no building,,ortho,"old pad near tower base, no structure",b
+b26,no building,,ortho,paved court inside fenced yard,b
+b112,non-home,,ortho,large metal-roofed institutional building,b
+b118,non-home,,ortho,large warehouse roof,b
+b125,no building,,ortho,"mown grass, no structure",b
+b580,non-home,,ortho,long tan-roofed modular multi-unit building on industrial lot,b
+b597,likely home,,ortho,"large dark-roofed house-like building in field, no vehicle",b
+b603,no building,,ortho,"bare mine pad with dump trucks, no building",b
+b822,non-home,,ortho,small gray-roofed shed or tank in pasture,b
+b2157,likely home,,ortho,long mobile home in woods with drive and vehicle,b
+b2510,non-home,,ortho,small brown-roofed shed at woods edge,b
+b2774,non-home,,ortho,large metal industrial shop with vehicles,b
+b2780,no building,,ortho,"bare reclaimed ground, no structure",b
+b2794,non-home,,ortho,small metal-roofed shed in woods clearing,b
+b2801,no building,,ortho,"bare graded pad, no structure",b
+b2817,non-home,,ortho,small white-roofed shed in open field,b
+b3704,non-home,,oblique,"satellite dish antennas, no dwelling",b
+b4032,unclear,,ortho,brown-roofed damaged house-like building on dirt drive,b
+b4335,no building,,ortho,"brushy field, no structure",b
+b4344,no building,,ortho,"grass and rock edge, no structure",b
+b4407,no building,,ortho,ruined roof frame of collapsed building,b
+b4426,unclear,,ortho,narrow gray-roofed structure overgrown by trees,b
+b4628,non-home,,ortho,small outbuilding by fenced lot,b
+b5998,unclear,,ortho,small gray-roofed cabin or shed in dirt clearing,b
+b6204,unclear,,ortho,gray rubble-like roof patch in woods,b
+l18,non-home,,ortho,white utility enclosure on concrete spillway,l
+l107,non-home,,ortho,road bridge over creek,l
+l293,likely home,,ortho,worn mobile home with debris beside road,l
+l483,unclear,,ortho,tarp-covered small structure in town lot,l
+l544,likely home,,ortho,white-roofed mobile-home-like building beside road,l
+l559,non-home,,ortho,trailer or container with material in yard,l
+l646,non-home,,ortho,road bridge over creek,l
+l867,non-home,,ortho,gravel road bridge or culvert crossing,l
+l951,non-home,,ortho,narrow shed among small outbuildings in yard,l
+l1236,non-home,,ortho,small outbuilding beside paved drive and tractor,l
+l1371,likely home,,ortho,dark-roofed building on gravel drive with cars,l
+l1599,non-home,,ortho,small bridge over creek,l
+l1884,likely home,,oblique,house-like building on drive in residential cluster with vehicles,l
+l2001,non-home,,ortho,gray-roofed trailer or container on pad,l
+l2443,non-home,,ortho,road bridge or overpass,l
+l2532,home,,oblique,red-roofed house with drive among neighbors,l
+l2573,non-home,,ortho,elevated bridge deck,l
+l2668,non-home,,ortho,white trailer in pipe and equipment yard,l
+l2913,unclear,,ortho,derelict long structure among scattered trailers and junk,l
+l3181,likely home,,oblique,"gray-roofed mobile home among trees, drive and neighbors",l
+l3302,non-home,,oblique,industrial processing plant structures,l
+l3450,non-home,,ortho,highway overpass ramp,l
+l3558,likely home,,ortho,"long gray-roofed mobile home on cleared lot, no vehicle",l
+l3851,home,,ortho,house on town lot with vehicles and yard,l
+l3936,unclear,,ortho,shaded structure in woods beside dirt track,l
+l4256,unclear,,ortho,overgrown ruin under dense trees,l
+l4482,non-home,,ortho,road bridge,l
+l4673,non-home,,ortho,wide highway bridge deck,l
+l4816,non-home,,oblique,old dark-roofed barn or shed with sheds and animals,l
+l4978,non-home,,ortho,large church-like building with parking lot,l
+l5006,unclear,,ortho,dark mass under trees behind houses,l
+l5075,likely home,,ortho,gray-roofed house-like building on gravel drive with equipment,l
+l5407,unclear,,ortho,small dark-roofed building on paved pad beside mobile home,l
+l5608,home,,ortho,brown-roofed house beside neighbors on cleared lot,l
+l5705,non-home,,oblique,brown-roofed shop by railroad with yard vehicles,l
+l5908,home,,ortho,"white-roofed mobile home with vehicles, sheds, bare yard",l
+l6114,likely home,,oblique,"long brown-roofed mobile home in field, no drive or vehicle",l
+l6175,unclear,,ortho,small brown-roofed structure under trees,l
+l6206,home,,ortho,gray-roofed house wing beside pools and drive,l
+l6456,home,,ortho,"mobile home with cars, yard, beside road",l
+b28,non-home,,ortho,large metal industrial building,b
+b65,no building,,ortho,woods only,b
+b107,non-home,,ortho,large flat-roof industrial building,b
+b135,non-home,,oblique,small red-roof outbuilding in field,b
+b197,unclear,,ortho,small low structure beside road partly hidden,b
+b244,likely home,,oblique,mobile homes in row on hillside yard,b
+b300,likely home,,ortho,older metal-roof house with outbuildings,b
+b353,likely home,,ortho,small house near red shed,b
+b401,non-home,,ortho,flat dark roof structure in work yard,b
+b440,non-home,,ortho,long white-roof commercial building in salvage yard,b
+b509,unclear,,ortho,small dark structure in shade near trailers,b
+b542,unclear,,ortho,small structure in woods hidden by trees,b
+b587,non-home,,ortho,industrial water-treatment building,b
+b608,no building,,ortho,bare ground with debris near small pad,b
+b707,home,,ortho,red-roof house with paved drive and yard,b
+b736,non-home,,ortho,small utility structure beside concrete pad,b
+b810,no building,,ortho,bare dirt clearing,b
+b845,unclear,,ortho,structure under tree shade in woods,b
+b872,home,,ortho,gray-roof house with paved drive and lawn,b
+b905,no building,,ortho,debris pile on bare ground,b
+b994,non-home,,ortho,rusty metal-roof barn or outbuilding,b
+b1020,unclear,,ortho,small building in vehicle yard,b
+b1048,likely home,,oblique,small house at road corner with porch,b
+b1084,non-home,,oblique,small shed on lawn,b
+b1155,unclear,,oblique,small structure among vehicles and clutter,b
+b1260,non-home,,oblique,small red-roof shed or barn in field,b
+b1282,likely home,,oblique,dark-roof house with RVs and trucks,b
+b1308,non-home,,ortho,green-roof commercial garage in equipment yard,b
+b1325,unclear,,ortho,small structure in woods,b
+b1369,likely home,,oblique,house-like building with adjacent outbuilding,b
+b1392,no building,,ortho,"shaded wooded ground, no roof visible",b
+b1438,non-home,,oblique,small outbuilding on lawn near houses,b
+b1451,unclear,,ortho,collapsed or damaged roof with debris,b
+b1490,home,,ortho,large house with pool and paved drive,b
+b1555,unclear,,ortho,small structure hidden in dark woods,b
+b1594,unclear,,ortho,small tarp-covered structure on hillside,b
+b1658,non-home,,ortho,small shed next to farm buildings and garden,b
+b1710,no building,,ortho,brush and slope no structure,b
+b1754,non-home,,ortho,small shed on lawn,b
+b1872,unclear,,ortho,small white-roof structure in trees,b
+b1895,non-home,,ortho,flat-roof utility structure on gravel pad,b
+b1932,unclear,,oblique,small structure beside track near vehicles,b
+b1959,likely home,,oblique,small dark-roof house with gravel drive and camper,b
+b2022,non-home,,ortho,small garage or shed beside paved drive,b
+b2046,no building,,ortho,brush and woods only,b
+b2076,non-home,,ortho,flat-roof commercial or institutional building by road,b
+b2258,unclear,,ortho,small structure hidden in woods,b
+b2366,unclear,,oblique,small structure by road partly hidden,b
+b2448,non-home,,ortho,pavilion or pool house between tennis courts,b
+b2517,likely home,,oblique,small house-like building with drive and truck,b
+b2558,no building,,ortho,wooded ground only,b
+b2654,non-home,,ortho,white-roof barn or shed in field,b
+b2676,no building,,ortho,gravel pad in industrial yard,b
+b2705,non-home,,oblique,small shed in pasture,b
+b2722,non-home,,oblique,small shed in orchard field,b
+b2785,no building,,ortho,bare graded ground,b
+b2793,no building,,ortho,brush on bare ground,b
+b2824,non-home,,oblique,small white-roof structure at mine site,b
+b2859,unclear,,ortho,trailer or camper-like object beside road,b
+b2897,unclear,,ortho,faint dark roof edge in woods,b
+b2943,unclear,,ortho,small structure by cluttered yard,b
+b3009,non-home,,oblique,small shed beside creek,b
+b3052,non-home,,oblique,small white shed in field,b
+b3092,unclear,,ortho,small cabin or shed among trees,b
+b3167,unclear,,ortho,small structure under tree shade,b
+b3220,unclear,,ortho,narrow trailer-like object in trees,b
+b3276,unclear,,ortho,small roofed building partly shaded in trees,b
+b3361,non-home,,ortho,football stadium grandstand,b
+b3424,likely home,,oblique,"single-wide mobile-home-like building, no vehicle",b
+b3515,non-home,,oblique,small dark-roof garage or shed with gravel apron,b
+b3582,home,,ortho,red-roof house with paved drive and outbuildings,b
+b3710,unclear,,ortho,small dark-roof structure partly shaded,b
+b3741,unclear,,ortho,small structure or camper on hillside,b
+b3790,no building,,ortho,cleared hillside debris no roof,b
+b3884,non-home,,ortho,small shed in pasture,b
+b3938,likely home,,oblique,gray-roof mobile-home-like building by road,b
+b4004,likely home,,ortho,long gray-roof mobile home on gravel pad,b
+b4055,unclear,,ortho,small structure with red and white roof in trees,b
+b4099,unclear,,ortho,small structure in cluttered wooded yard,b
+b4148,unclear,,ortho,small red-roof structure in cluttered yard,b
+b4178,no building,,ortho,bare ground and brush,b
+b4234,likely home,,oblique,small house or trailer with gravel drive,b
+b4273,unclear,,oblique,small structure in woods,b
+b4353,no building,,ortho,brush at field edge,b
+b4400,likely home,,ortho,"white-roof mobile home on lawn, no vehicle",b
+b4500,unclear,,ortho,small worn structure in field edge,b
+b4558,likely home,,ortho,white-roof small building beside parking lot with cars,b
+b4614,likely home,,ortho,small dark-roof house with gravel drive,b
+b4667,unclear,,ortho,small white-roof structure in woods,b
+b4706,non-home,,oblique,small outbuilding on lawn near houses,b
+b4750,non-home,,ortho,small shed on lawn,b
+b4875,home,,oblique,mobile home with truck and gravel drive,b
+b5027,home,,oblique,mobile home with cars in drive,b
+b5097,unclear,,ortho,small gray-roof structure near trailers,b
+b5178,no building,,ortho,"grass beside drive, no structure",b
+b5235,non-home,,ortho,small attached garage or breezeway structure,b
+b5304,non-home,,ortho,narrow outbuilding near pond,b
+b5489,unclear,,ortho,small structure with debris and white roofing,b
+b5529,likely home,,oblique,"large red-roof house on lawn, no vehicles",b
+b5583,non-home,,ortho,small park shelter by tennis courts,b
+b5715,no building,,ortho,"grass lawn, no structure",b
+b5792,non-home,,oblique,small shed on lawn,b
+b5940,home,,ortho,"small house with cars, trampoline and yard",b
+b5985,no building,,ortho,"open grass, no structure",b
+b6027,non-home,,oblique,small shed with woodpile,b
+b6108,unclear,,ortho,structure among debris and vehicles in woods,b
+b6181,unclear,,ortho,dilapidated trailer-like structure with debris,b
+b6232,no building,,ortho,trees and lawn only,b
+b6292,unclear,,ortho,small structure in debris-strewn cleared area,b
+b4,non-home,,ortho,small concrete utility box in loop,b
+b31,non-home,,ortho,large industrial metal-roof building in storage yard,b
+b113,non-home,,ortho,utility building by parking lot,b
+b119,non-home,,ortho,small utility shed beside road,b
+b126,non-home,,ortho,commercial shed with trailers on gravel lot,b
+b585,non-home,,ortho,industrial coal-prep buildings,b
+b598,non-home,,ortho,metal industrial shed at mine site,b
+b604,non-home,,ortho,large flat-roof industrial building,b
+b842,no building,,ortho,grass and brush clearing,b
+b2158,unclear,,ortho,small structure hidden in woods,b
+b2754,no building,,ortho,woods only,b
+b2775,no building,,ortho,gravel pad with equipment,b
+b2781,no building,,ortho,graded pad near substation,b
+b2795,unclear,,ortho,small gray structure in woods clearing,b
+b2802,non-home,,ortho,large flat-roof institutional or industrial building,b
+b2825,non-home,,ortho,small utility box in clearing,b
+b3718,unclear,,oblique,small cabin or shed in field edge,b
+b4217,no building,,ortho,gravel clearing in woods,b
+b4339,no building,,ortho,"grassy loop, no structure",b
+b4346,no building,,ortho,shaded brush by substation,b
+b4408,non-home,,ortho,white tent-like or trailer structures in field,b
+b4450,unclear,,ortho,small red-roof structure among sheds in woods,b
+b4639,no building,,ortho,pasture with brush patch,b
+b6030,unclear,,ortho,small metal-roof cabin or shed,b
+b6205,no building,,ortho,bare graded ground,b
+l33,likely home,,ortho,weathered mobile home on lawn,l
+l203,non-home,,ortho,highway bridge deck,l
+l374,unclear,,ortho,"narrow weathered trailer, could be storage",l
+l514,home,,ortho,gray-roof house with cars and paved lot,l
+l548,home,,ortho,brown-roof house with vehicles and yard,l
+l560,unclear,,ortho,small roof in cluttered yard under trees,l
+l653,likely home,,ortho,mobile home in row of trailers with drive,l
+l924,home,,ortho,dark-roof house with RVs and truck in yard,l
+l1115,unclear,,ortho,small structure in dark woods,l
+l1262,non-home,,ortho,small outbuilding in commercial salvage yard,l
+l1380,non-home,,ortho,small footbridge over creek,l
+l1613,home,,ortho,large new house with drive and patio,l
+l1920,home,,ortho,dark-roof house with trailers and vehicles,l
+l2017,home,,ortho,gray-roof house with car and yard,l
+l2462,likely home,,oblique,small house with gravel drive and trampoline,l
+l2536,home,,ortho,house with paved drive loop and lawn,l
+l2615,likely home,,ortho,"white-roof mobile home with gravel drive, no vehicle",l
+l2711,unclear,,ortho,"trailers on cleared ground, condition unclear",l
+l3080,home,,ortho,"house with pool, paved drive and garden",l
+l3182,non-home,,oblique,small white-roof shed beside gravel lot,l
+l3363,non-home,,ortho,highway bridge deck,l
+l3456,unclear,,ortho,small green-roof building with vehicles nearby,l
+l3611,non-home,,ortho,large industrial metal building,l
+l3873,non-home,,oblique,"long building with cars beside graveyard, likely church",l
+l4007,home,,ortho,gray-roof house with paved drive and lawn,l
+l4264,unclear,,ortho,small cabin-like roof in woods,l
+l4598,home,,ortho,dark-roof house with cars and paved drive,l
+l4674,non-home,,ortho,highway bridge deck,l
+l4935,likely home,,ortho,dark-roof house or trailer with vehicles and drive,l
+l4979,unclear,,ortho,brown-roof building in junk-filled yard,l
+l5010,likely home,,ortho,dark-roof house with debris around,l
+l5110,home,,ortho,house with paved drive and parked cars,l
+l5495,home,,oblique,dark-roof house with cars on gravel drive,l
+l5626,unclear,,ortho,dilapidated roof by road with debris,l
+l5733,non-home,,ortho,small office or shed in equipment yard with trailers,l
+l5933,likely home,,ortho,gray-roof mobile home in woods near trailers,l
+l6130,non-home,,ortho,road bridge over railroad,l
+l6179,non-home,,ortho,commercial building in salvage and equipment yard,l
+l6260,non-home,,ortho,road bridge over river,l
+b32,non-home,,ortho,"large metal-roof industrial building, bay doors, equipment yard",b
+b72,unclear,,ortho,"small grey-roof structure in woods, no drive, shed or cabin",b
+b108,non-home,,ortho,small utility building on fenced pad in prison compound,b
+b146,unclear,,ortho,"dilapidated or collapsed structure with debris, wooded hillside",b
+b198,unclear,,ortho,collapsed ruin or debris outline in woods,b
+b246,non-home,,ortho,small outbuilding beside house and yard sheds,b
+b306,unclear,,ortho,"small roofed structure in cluttered yard, shaded",b
+b354,unclear,,ortho,"metal-roof building in woods, shed or cabin",b
+b410,likely home,,ortho,long roofed building with dirt drive and vehicles,b
+b444,home,,ortho,"house with driveway, cars, camper nearby",b
+b511,non-home,,ortho,"large green-roof building with dirt lot, likely institutional",b
+b544,non-home,,ortho,small metal-roof shed in field,b
+b588,non-home,,ortho,coal tipple industrial structure,b
+b611,non-home,,ortho,"small shed-like structure in field, no drive",b
+b722,non-home,,ortho,salvage yard trailer or garage among junk vehicles,b
+b781,unclear,,ortho,small shaded structure in woods beside gravel drive,b
+b812,no building,,ortho,"bare cleared ground and dirt track, no structure",b
+b846,no building,,ortho,"wooded patch, no structure under ring",b
+b877,unclear,,ortho,small grey-roof structure in woods on trail,b
+b908,non-home,,ortho,industrial plant building with equipment,b
+b997,non-home,,ortho,small white-roof outbuilding in lawn,b
+b1027,unclear,,ortho,"roofed building in woods with outbuildings, no clear cues",b
+b1054,non-home,,ortho,large flat-roof commercial or industrial building,b
+b1105,non-home,,oblique,small shed in field beside road,b
+b1166,non-home,,oblique,small shed or garage among junk vehicles beside road,b
+b1261,likely home,,ortho,"dwelling-like brown roof with attached part, gravel yard",b
+b1287,unclear,,ortho,small dark-roof structure with dirt drive in woods,b
+b1309,non-home,,ortho,large metal industrial shed in scrap yard,b
+b1327,no building,,ortho,"gravel pad and debris, no structure",b
+b1370,no building,,ortho,"open mowed grass field, no structure",b
+b1393,unclear,,ortho,"small structure on wooded slope, mostly hidden",b
+b1444,unclear,,ortho,collapsed or ruined structure with debris in woods,b
+b1462,non-home,,ortho,small white-roof utility building beside road,b
+b1506,unclear,,ortho,small white-roof building on lawn with paved drive,b
+b1561,non-home,,ortho,long dark outbuilding with trailers and gravel lot,b
+b1595,non-home,,ortho,small outbuilding beside houses in yard,b
+b1662,non-home,,ortho,barn-like commercial building with trucks and gravel lot,b
+b1711,unclear,,ortho,"small structure in woods, tree cover",b
+b1776,non-home,,ortho,small grey-roof outbuilding in clearing near house,b
+b1875,unclear,,ortho,dilapidated dark-roof structure in overgrown field,b
+b1905,non-home,,oblique,small orange-roof shed or barn on hillside,b
+b1933,home,,ortho,"mobile home along gravel road, vehicles and yard clutter",b
+b1985,home,,ortho,"house with red roof, driveway, vehicle, above-ground pool",b
+b2023,non-home,,ortho,small gabled outbuildings beside paved drive,b
+b2047,unclear,,ortho,dark debris or ruin on wooded slope,b
+b2077,likely home,,ortho,"long brown-roof house or mobile home in lawn, gazebo, no vehicle",b
+b2264,no building,,ortho,"bare wooded ground beside water tank, no structure",b
+b2367,likely home,,ortho,small red-roof house-like building among older houses,b
+b2458,likely home,,ortho,"small gray-roof building in residential lot, could be garage",b
+b2521,non-home,,oblique,small shed on gravel roadside by water,b
+b2565,likely home,,ortho,"mobile home-type structure in lawn, no vehicle seen",b
+b2655,non-home,,ortho,wastewater treatment plant building,b
+b2677,non-home,,ortho,large storage tank on industrial pad,b
+b2706,home,,ortho,"house with outbuildings, vehicles and gravel drive",b
+b2723,likely home,,ortho,"small roofed building in gravel loop drive, new lot",b
+b2786,no building,,ortho,"bare disturbed mining ground, no structure",b
+b2807,no building,,ortho,"bare pad or foundation remnant, no roof",b
+b2827,unclear,,ortho,"small roofed structure in woods, hidden",b
+b2864,unclear,,ortho,small brown-roof structure in woods by road,b
+b2912,non-home,,ortho,small orange-roof shed beside greenhouses,b
+b2944,no building,,ortho,"wooded ground, no structure under ring",b
+b3011,unclear,,ortho,"dark-roof building beside house lot, garage or home",b
+b3057,home,,ortho,"mobile home-type building, vehicles, gravel drive",b
+b3100,unclear,,ortho,"small building in clearing, no residential cues",b
+b3170,unclear,,ortho,small structure in woods beside second structure,b
+b3226,unclear,,ortho,small structure on dirt road among junk and campers,b
+b3279,no building,,ortho,"open pasture edge, no structure visible",b
+b3373,likely home,,ortho,"small roofed building among houses along road, vehicles",b
+b3444,non-home,,ortho,small shed in open pasture,b
+b3516,home,,ortho,"house with dark gabled roof, cars in gravel drive",b
+b3584,unclear,,ortho,dark structure in shaded woods with small sheds,b
+b3719,no building,,ortho,"wooded ground beside track, no structure at ring",b
+b3748,unclear,,ortho,dark pad or shed in sawmill log yard,b
+b3796,likely home,,ortho,green-roof building with vehicles and outbuildings in clearing,b
+b3896,unclear,,ortho,small grey-roof structure in woods with sheds nearby,b
+b3941,unclear,,ortho,dark overgrown mound or ruin beside pond,b
+b4031,no building,,ortho,"brush-covered mound beside road, no structure",b
+b4060,non-home,,oblique,small white-roof shed on road loop island,b
+b4104,unclear,,ortho,"small structure in woods, partly hidden",b
+b4149,no building,,ortho,"grassy roadside strip, no structure",b
+b4191,non-home,,oblique,small light-roof shed beside road in lawn,b
+b4243,unclear,,ortho,small structure and vehicle beside road in woods,b
+b4325,unclear,,ortho,"small grey-roof structure in woods, rundown",b
+b4366,unclear,,ortho,small dilapidated structure in woods by railroad,b
+b4402,non-home,,ortho,small dark-roof barn or shed in pasture,b
+b4502,non-home,,ortho,small dark-roof outbuilding in lawn beside house,b
+b4593,unclear,,ortho,"small structure in yard with clutter, dark imagery",b
+b4630,unclear,,oblique,"small white gabled building in woods, shed or cabin",b
+b4675,non-home,,ortho,small rundown brown-roof shed in pasture,b
+b4709,unclear,,ortho,"small roofed structures in lawn, cabin or sheds",b
+b4768,unclear,,ortho,"small structure beside long narrow building, gravel drive",b
+b4910,non-home,,ortho,fenced compound with trailer-like utility buildings,b
+b5030,unclear,,ortho,small structure on hillside beside gravel drive,b
+b5107,unclear,,ortho,"long low building with many parked cars, use unclear",b
+b5192,unclear,,ortho,"small grey-roof structure in woods, possible utility",b
+b5242,likely home,,ortho,"dark-roof building in clearing with vehicle, near other houses",b
+b5324,home,,ortho,"farmhouse with red roof, white siding, gravel drive, yard",b
+b5492,unclear,,ortho,"small structure beside road, debris, partly hidden",b
+b5540,no building,,ortho,"lawn and brush, no structure",b
+b5586,no building,,ortho,empty brushy field with dirt tracks,b
+b5716,unclear,,ortho,"small brown-roof building by gravel drive, cabin or shed",b
+b5798,unclear,,ortho,small roofed structure hidden under trees,b
+b5944,unclear,,ortho,small dark structure in fenced yard beside parking,b
+b5992,non-home,,ortho,small brown-roof shed beside road and field,b
+b6039,non-home,,ortho,sawmill or lumber yard structures with stacked timber,b
+b6111,non-home,,ortho,small red-roof shed in lawn,b
+b6196,likely home,,ortho,"white-roof mobile-home-type building, trampoline, dirt drive",b
+b6238,home,,ortho,"house with gabled roof, driveway, vehicle, lawn",b
+b6299,no building,,ortho,"overgrown brush on slope, no structure",b
+b5,unclear,,ortho,"large green-roof building, gravel lot with cars, use unclear",b
+b99,home,,ortho,"house with orange roof, cars on gravel drive, lawn",b
+b114,non-home,,ortho,commercial flat-roof building with rooftop HVAC and tanks,b
+b121,non-home,,ortho,long metal industrial building in truck yard,b
+b127,non-home,,ortho,small utility equipment pad beside road,b
+b590,non-home,,oblique,white water storage tank,b
+b599,no building,,ortho,"open water, no structure",b
+b617,unclear,,ortho,"long metal-roof structure in woods, no drive",b
+b906,no building,,ortho,"equipment and debris on bare ground, no structure",b
+b2159,non-home,,ortho,round storage tank in woods,b
+b2770,no building,,ortho,"dark brush and wreckage in woods, no building",b
+b2776,no building,,ortho,"brushy ground beside dirt track, no structure",b
+b2782,no building,,ortho,"bare mine ground, no structure",b
+b2797,no building,,ortho,"railroad tracks and coal ground, no structure",b
+b2805,non-home,,ortho,storage tanks and equipment pad on bare ground,b
+b2839,unclear,,ortho,small red-roof structure in woods beside gravel road,b
+b3740,non-home,,ortho,long sawmill shed with log piles,b
+b4264,unclear,,ortho,"dilapidated dark-roof structure on wooded edge, barn or cabin",b
+b4340,no building,,ortho,"grassy bare ground, no structure",b
+b4348,no building,,ortho,"brushy field, no structure",b
+b4422,non-home,,ortho,long brown-roof barn in pasture,b
+b4451,unclear,,ortho,narrow roofed structure in woods beside red-roof house,b
+b4640,no building,,ortho,"grass with fence remnants, no roof",b
+b6049,home,,ortho,"mobile home, parked cars, pool and sheds in yard",b
+b6206,no building,,ortho,"open grass and brush, no structure",b
+l64,non-home,,ortho,rusty roofed sheds and trailers along gravel lot,l
+l221,likely home,,ortho,"long mobile-home-type roof on wooded slope, no vehicle seen",l
+l437,home,,ortho,"house with dark roof, gravel drive, yard",l
+l515,home,,ortho,"house with gray roof, car in drive, neighborhood",l
+l549,unclear,,ortho,tarp-covered damaged structure in cluttered yard,l
+l562,non-home,,ortho,railroad overpass bridge deck,l
+l654,unclear,,ortho,small grey-roof structure between mobile homes on drive,l
+l930,likely home,,ortho,long dark-roof building on gravel drive in woods,l
+l1142,non-home,,ortho,small maroon-roof shed in lawn,l
+l1278,unclear,,ortho,"grey metal roof in woods beside track, no vehicle",l
+l1389,unclear,,ortho,long white trailer or camper on dirt pad,l
+l1652,likely home,,ortho,"small gray-roof dwelling-like building in drive row, car nearby",l
+l1966,non-home,,ortho,small road bridge over creek,l
+l2115,no building,,ortho,"highway ramp and ditch, no building",l
+l2489,unclear,,ortho,"narrow grey roof in wooded clearing, trailer or shed",l
+l2550,non-home,,ortho,long narrow low outbuilding or trailer on lawn edge,l
+l2616,unclear,,ortho,"small dark gabled structure with deck beside house, shed or home",l
+l2826,unclear,,ortho,"thin roofed structure in woods, hidden",l
+l3162,unclear,,ortho,"small gray-roof building below barns, no residential cues",l
+l3187,non-home,,ortho,greenhouse complex building with white sheds,l
+l3372,non-home,,ortho,highway bridge deck,l
+l3457,home,,ortho,"house with teal roof, drive, vehicle, mowed yard",l
+l3652,home,,ortho,"brown-roof house among mobile homes, dirt drive",l
+l3908,home,,ortho,"house with gray roof, lawn, neighbouring homes and drive",l
+l4014,unclear,,ortho,small reddish-roof structure on wooded hillside,l
+l4297,non-home,,ortho,small road bridge over creek,l
+l4620,unclear,,ortho,small dark structure in woods beside cluttered yard,l
+l4750,unclear,,ortho,small dim structures in dense woods,l
+l4939,likely home,,ortho,"long gray-roof mobile-home-type building with garage beside, lawn",l
+l4986,non-home,,ortho,church-like building with large striped parking lot,l
+l5014,home,,ortho,"dark-roof house with vehicles, yard debris, driveway",l
+l5170,unclear,,ortho,"dark-roof structure in wooded clearing, no vehicle",l
+l5510,unclear,,ortho,"narrow gray-roof building amid garden plots, outbuilding or cabin",l
+l5641,unclear,,ortho,small structure in pasture near parked campers,l
+l5810,non-home,,ortho,small shed beside highway embankment,l
+l6061,home,,ortho,"mobile home with loop drive, vehicles, lawn",l
+l6145,unclear,,ortho,"trailer-like roof on bare dirt with debris, damaged",l
+l6180,likely home,,ortho,brown-roof house-like building with yard clutter by railroad,l
+l6274,home,,ortho,"mobile-home-type roof, vehicles, gravel drive, outbuildings",l
+b34,non-home,,ortho,white metal shed in gravel industrial yard,b
+b79,likely home,,ortho,dark-roofed mobile homes cluster with vehicles and drive,b
+b129,no building,,ortho,open field with debris and bee boxes,b
+b147,home,,ortho,single-wide mobile home with drive and car,b
+b202,home,,oblique,house with gabled roof and lawn,b
+b255,unclear,,oblique,small debris-surrounded structure beside road,b
+b307,unclear,,ortho,dark-roofed small building in shaded woods,b
+b371,no building,,ortho,bare clearing in woods,b
+b411,likely home,,oblique,small house amid clutter and vehicles on hillside,b
+b445,unclear,,ortho,small shaded structure in woods,b
+b523,unclear,,ortho,small building among trees beside road,b
+b581,non-home,,oblique,industrial mine building with light roof,b
+b589,non-home,,oblique,coal preparation tower structure,b
+b619,likely home,,ortho,gray-roofed building with dirt drive on slope,b
+b723,non-home,,ortho,gray metal industrial building in equipment yard,b
+b787,unclear,,ortho,small gray structure in woods near creek,b
+b815,home,,ortho,long mobile home with drive and vehicles,b
+b854,likely home,,ortho,brown-roofed building with parked cars and gravel lot,b
+b878,likely home,,oblique,green-roofed cabin with clutter and dirt drive,b
+b952,non-home,,oblique,old barn-like brown-roofed building in field,b
+b998,home,,ortho,red-roofed house with driveway and vehicles,b
+b1028,unclear,,ortho,small shaded outbuilding in woods,b
+b1069,likely home,,ortho,dark green-roofed house with drive and car,b
+b1111,non-home,,ortho,long metal-roofed shed in woods,b
+b1171,non-home,,oblique,small dark shed beside gravel road,b
+b1263,home,,ortho,brown-roofed house with vehicles and yard,b
+b1289,unclear,,ortho,small structure with clutter near mobile home,b
+b1310,non-home,,ortho,industrial shop with trucks and equipment yard,b
+b1331,unclear,,oblique,small whitish structure in clearing,b
+b1372,non-home,,oblique,small white hoop shelter in field,b
+b1397,unclear,,ortho,small structure among bare trees near drive,b
+b1445,non-home,,ortho,long white-roofed shed or trailer in woods,b
+b1466,non-home,,oblique,small shed or carport with dark vehicle by road,b
+b1513,no building,,ortho,brushy slope with rocks only,b
+b1563,unclear,,ortho,gray-roofed low building amid clutter and bee boxes,b
+b1596,unclear,,ortho,small brown-roofed building by gravel drive,b
+b1663,non-home,,oblique,long gray metal building with parked vehicles along road,b
+b1733,no building,,ortho,woods clearing with nothing built,b
+b1781,likely home,,ortho,red-roofed small house in woods near pool property,b
+b1879,likely home,,ortho,small red-roofed house with outbuildings beside road,b
+b1910,unclear,,ortho,small outbuilding or cabin near main house,b
+b1944,no building,,ortho,logged clearing with debris only,b
+b1991,no building,,ortho,rubble and rock in woods,b
+b2026,non-home,,oblique,small gray utility building at gravel pit,b
+b2052,unclear,,ortho,derelict structure with dark roof in woods,b
+b2138,non-home,,ortho,ballfield pavilion with red roof,b
+b2269,non-home,,ortho,small building in school bus yard,b
+b2368,likely home,,ortho,gray-roofed house on roadside with neighbouring houses,b
+b2459,home,,ortho,large mansion with paved court and pool,b
+b2526,home,,ortho,red-roofed house with lawn and outbuildings,b
+b2603,home,,ortho,long mobile home with car and paved drive,b
+b2656,non-home,,ortho,circular clarifier at wastewater treatment plant,b
+b2680,non-home,,ortho,small utility building at coal handling yard,b
+b2709,unclear,,ortho,small building beside house with vehicles; garage or dwelling,b
+b2744,unclear,,ortho,small structure hidden under trees,b
+b2787,no building,,ortho,bare quarry ground and dirt tracks,b
+b2808,no building,,ortho,grass and brush patch with no structure,b
+b2836,no building,,ortho,bare spot in woods with no structure,b
+b2880,unclear,,oblique,small dark building in woods near farm fence,b
+b2918,unclear,,ortho,small dark-roofed building among houses; garage or dwelling,b
+b2964,likely home,,ortho,small reddish-roofed building in pasture; possible dwelling,b
+b3025,unclear,,ortho,dark small structure shaded in woods,b
+b3070,unclear,,ortho,small building at edge of woods near house,b
+b3104,likely home,,ortho,brown-roofed house with vehicles on gravel lot,b
+b3171,unclear,,ortho,small cabin or shed in woods,b
+b3227,no building,,ortho,small clearing with no visible structure,b
+b3301,unclear,,ortho,elongated shaded structure by drive; mobile home or trailer,b
+b3378,no building,,ortho,large paved pad with no structure,b
+b3448,non-home,,oblique,small dark-roofed shed in pasture,b
+b3523,non-home,,oblique,small dark shed beside gravel drive,b
+b3586,likely home,,ortho,dark-roofed small house with car and drive,b
+b3722,unclear,,ortho,small structure hidden by trees and shade,b
+b3752,unclear,,ortho,shaded gray-roofed building with vehicle nearby,b
+b3816,unclear,,ortho,small metal-roofed building in woods,b
+b3902,non-home,,oblique,old church or meeting house beside cemetery,b
+b3966,non-home,,oblique,small dark-roofed park shelter among trees,b
+b4033,non-home,,oblique,small shed beside gravel road,b
+b4072,unclear,,ortho,wooded spot beside parked camper trailer,b
+b4106,unclear,,ortho,small gray-roofed structure in woods,b
+b4151,no building,,ortho,bare patch beside garden with no structure,b
+b4201,non-home,,oblique,small blue-roofed outbuilding beside house,b
+b4245,no building,,ortho,woods slope with nothing built,b
+b4345,no building,,ortho,open grass with no structure,b
+b4368,likely home,,ortho,white-roofed mobile home with junk vehicles and gravel,b
+b4409,no building,,ortho,debris on bare slope; no structure,b
+b4510,likely home,,ortho,small house with parked cars at road junction,b
+b4594,no building,,ortho,shrubs and trees only,b
+b4638,non-home,,oblique,small gray shed by road on cleared lot,b
+b4680,non-home,,oblique,gabled outbuilding beside garden plot,b
+b4710,unclear,,ortho,small brown-roofed building beside larger cabin,b
+b4815,home,,oblique,brown-roofed mobile home beside road with drive,b
+b4919,non-home,,oblique,small shed in hillside clutter,b
+b5032,likely home,,ortho,small gray-roofed building in cluttered yard with cars,b
+b5113,unclear,,ortho,small dark structure with debris in woods,b
+b5198,home,,ortho,red-roofed house with drive and vehicles,b
+b5243,unclear,,ortho,small dark structure in cemetery clearing,b
+b5332,non-home,,ortho,long brown-roofed storage building in industrial yard,b
+b5499,non-home,,ortho,gray-roofed commercial building by road,b
+b5541,non-home,,oblique,small orange-roofed shed beside large building,b
+b5599,non-home,,ortho,utility building at pump or treatment station,b
+b5722,non-home,,oblique,small gray-roofed shed in yard,b
+b5799,no building,,ortho,bare ground and debris; no structure,b
+b5955,no building,,ortho,trees and brush only,b
+b5997,non-home,,oblique,small brown-roofed barn-like building in pasture,b
+b6053,unclear,,ortho,damaged gray-roofed structure in woods with debris,b
+b6133,non-home,,ortho,small dark shed in open field,b
+b6202,likely home,,ortho,"white-roofed mobile home with car, water tank, drive",b
+b6256,no building,,ortho,rubble and brush in woods,b
+b6332,unclear,,ortho,gray-roofed building at roadside beside neighbours,b
+b22,non-home,,ortho,parked truck or trailer on mine haul road,b
+b109,non-home,,ortho,large gray metal industrial or institutional building,b
+b115,non-home,,ortho,very large metal-roofed warehouse,b
+b122,non-home,,oblique,row of storage trailers in yard,b
+b128,non-home,,oblique,long greenhouse or hoop house,b
+b591,non-home,,oblique,industrial silo and conveyor structures,b
+b600,no building,,ortho,grass clearing with rock piles only,b
+b618,unclear,,ortho,small gray-roofed structure in woods,b
+b980,likely home,,ortho,roofed building on clearing with vehicles and dirt drive,b
+b2216,no building,,ortho,mown dry grass with no structure,b
+b2771,no building,,ortho,brushy slope with no structure,b
+b2777,no building,,ortho,gravel road and rubble pad,b
+b2783,no building,,ortho,bare brushy ground with no structure,b
+b2798,no building,,ortho,bare graded pad with no structure,b
+b2806,no building,,ortho,brush and bare trees only,b
+b3122,unclear,,ortho,small shaded structure at woods edge,b
+b3749,unclear,,ortho,small structure in logged clearing with log piles,b
+b4271,unclear,,ortho,ring beside small dark shed in woods,b
+b4341,no building,,ortho,grassy clearing with no structure,b
+b4385,non-home,,oblique,small gray utility shed near power line,b
+b4423,unclear,,ortho,narrow rusty roof section hidden under trees,b
+b4625,non-home,,ortho,gray-roofed livestock shelter in fenced pasture,b
+b4778,unclear,,ortho,small light-roofed building in woods clearing,b
+b6060,no building,,ortho,trees and brush only,b
+b6207,no building,,ortho,pasture grass with no structure,b
+l75,unclear,,ortho,long dark-roofed structure in woods; shed or mobile home,l
+l268,non-home,,ortho,bridge over creek,l
+l443,unclear,,ortho,brown-roofed structure on hillside beside other outbuildings,l
+l529,non-home,,oblique,small gray-roofed commercial building by road and lot,l
+l550,likely home,,ortho,dark-roofed mobile home amid clutter along road,l
+l563,likely home,,ortho,long narrow-roofed mobile home in woods with dirt drive,l
+l741,non-home,,ortho,small gray pool house or shed beside large house,l
+l946,likely home,,ortho,long dark-roofed mobile home beside others and camper,l
+l1187,non-home,,ortho,gray-roofed commercial or institutional building with parking lot,l
+l1281,likely home,,ortho,dark-roofed mobile home with vehicles on gravel drive,l
+l1457,non-home,,ortho,bridge deck over ravine,l
+l1673,home,,ortho,white-roofed mobile home on lawn with truck and drive,l
+l1974,non-home,,ortho,highway bridge deck,l
+l2378,non-home,,ortho,small shed in yard near houses,l
+l2490,non-home,,ortho,highway bridge over railroad,l
+l2557,likely home,,ortho,gray-roofed mobile home with yard clutter near railroad,l
+l2623,likely home,,ortho,long dark-roofed mobile home on slope with dirt drive,l
+l2896,non-home,,ortho,highway bridge deck,l
+l3170,home,,ortho,gray-green-roofed house among town homes with parked cars,l
+l3226,unclear,,ortho,long narrow roof by railroad; outbuilding or mobile home,l
+l3413,non-home,,ortho,small road bridge over creek,l
+l3541,non-home,,oblique,coal tipple structure,l
+l3795,home,,oblique,gabled house with deck and lumber in town lot,l
+l3910,non-home,,ortho,highway bridge deck,l
+l4086,likely home,,ortho,"small gray-roofed house with trampoline, clutter and cars",l
+l4414,likely home,,ortho,"dark-roofed house or mobile home with deck, pool and drive",l
+l4634,likely home,,ortho,gray-roofed home on new graded lot with parked cars,l
+l4804,non-home,,ortho,long derelict warehouse roof with debris,l
+l4960,home,,ortho,apartment building with parking lot and cars,l
+l4988,home,,ortho,white-roofed mobile home in park beside playground,l
+l5016,home,,ortho,gray-roofed house with cars and drive,l
+l5189,likely home,,ortho,long white mobile home beside junk vehicles,l
+l5547,unclear,,ortho,old gray-roofed building in field; house or outbuilding,l
+l5670,home,,ortho,"gray-roofed mobile home with pool, drive and vehicle",l
+l5845,home,,ortho,mobile home with cars in gravel drive,l
+l6075,unclear,,ortho,trailer or camper by lake with cars,l
+l6146,unclear,,ortho,long trailer on bare mine pad,l
+l6181,likely home,,ortho,dark-roofed house section with construction clutter and drive,l
+l6324,non-home,,ortho,small dark-roofed shed in pasture,l
+b39,unclear,,ortho,"small white-roof structure on wooded slope, no cues",b
+b91,non-home,,oblique,"small brown outbuilding in field, no drive or vehicles",b
+b130,non-home,,ortho,small shed in junk-strewn yard,b
+b151,unclear,,ortho,structure mostly hidden by trees and shade,b
+b216,unclear,,ortho,"small gray-roof building in field near creek, no cues",b
+b274,non-home,,oblique,small outbuilding beside gravel drive,b
+b328,home,,oblique,"white-roof house or mobile home, drive, car and outbuildings",b
+b372,no building,,ortho,"empty wooded slope, no structure",b
+b414,non-home,,oblique,small shed among clutter beside longer building,b
+b469,non-home,,oblique,"small shed-like building by road, no residential cues",b
+b531,no building,,ortho,nothing visible on brushy slope,b
+b583,non-home,,ortho,industrial plant structure with clarifier tank,b
+b594,non-home,,ortho,boxy gray-roof industrial building on mine bench,b
+b632,non-home,,oblique,"small shed in yard near house, cars beside",b
+b726,unclear,,ortho,"red-roof outbuilding or small house, no drive cues",b
+b802,likely home,,ortho,"long narrow mobile home in woods, no vehicle",b
+b823,home,,ortho,mobile home with paved drive and car,b
+b855,unclear,,ortho,"large gray-roof complex, parking lot with many cars",b
+b887,likely home,,ortho,narrow trailer in cleared lot with debris,b
+b990,home,,ortho,"long mobile home, dirt drive, cars nearby",b
+b1001,likely home,,ortho,"dark-roof mobile home in woods, dirt drive, debris",b
+b1034,likely home,,ortho,rectangular building along road with yard clutter,b
+b1070,home,,ortho,"house with green roofs, vehicle, drive, lawn",b
+b1121,no building,,ortho,"swimming pool, no building",b
+b1182,non-home,,ortho,"small gray-roof shed in open pasture, no drive",b
+b1264,non-home,,ortho,small shed beside larger farm buildings,b
+b1292,unclear,,ortho,"small dark-roof structure at gravel turnaround, no cues",b
+b1317,unclear,,ortho,"multi-roof long building on gravel pad, use unclear",b
+b1346,no building,,ortho,"bare ground, no structure at ring",b
+b1375,non-home,,ortho,small gray-roof outbuilding in farm yard,b
+b1402,home,,ortho,"dark-roof house, lawn, drive",b
+b1446,unclear,,ortho,"small dark structure in woods, hidden",b
+b1469,home,,ortho,"long mobile home, gravel drive, parked vehicles",b
+b1514,no building,,ortho,"brush and trees beside highway, no structure",b
+b1573,home,,ortho,"mobile home with dirt drive, vehicles and yard items",b
+b1619,unclear,,ortho,gray rubble or collapsed structure under trees,b
+b1667,non-home,,ortho,small roadside structure by commercial building and parked cars,b
+b1737,home,,ortho,"gray-roof house with gravel drive, vehicles, neighbors",b
+b1788,non-home,,ortho,small pyramid-roof outbuilding in yard near houses,b
+b1880,no building,,ortho,"wooded slope, no structure",b
+b1916,non-home,,oblique,small utility-like building beside parking and road,b
+b1945,unclear,,ortho,"small gray-roof building in woods, no cues",b
+b1994,unclear,,ortho,small gray-roof cabin or shed in clearing,b
+b2035,non-home,,ortho,small shed amid scrap and debris pile,b
+b2060,likely home,,ortho,"light-roof elongated mobile home, gravel drive, yard",b
+b2192,non-home,,oblique,small shed behind apartments by creek,b
+b2307,non-home,,ortho,small shelter in parking lot beside creek,b
+b2370,no building,,ortho,"mowed grass, no structure",b
+b2493,no building,,ortho,"mowed grass and paths, no structure",b
+b2541,no building,,ortho,"open field, no structure",b
+b2606,non-home,,ortho,small utility-style building by road,b
+b2665,unclear,,ortho,"structure hidden by trees, possibly ruin",b
+b2689,unclear,,ortho,"gray-roof boxy building on gravel lot, use unclear",b
+b2713,unclear,,ortho,long gray-roof building among junk vehicles,b
+b2752,likely home,,ortho,white-roof building in yard with gravel drive,b
+b2788,non-home,,ortho,small utility building on bare mine bench,b
+b2818,non-home,,ortho,long industrial coal-plant building with conveyors,b
+b2841,unclear,,ortho,"long brown-roof building on gravel near mine, use unclear",b
+b2888,unclear,,ortho,"cluttered small shack in woods, no clear cues",b
+b2932,unclear,,ortho,"low gray-roof building at field edge, no cues",b
+b2981,home,,ortho,house with concrete drive and vehicles,b
+b3032,unclear,,ortho,"small brown-roof building in pasture, drive nearby",b
+b3079,likely home,,ortho,"small dark-roof house-like building in yard, sheds nearby",b
+b3105,unclear,,oblique,small cluttered structure by gravel drive and vehicle,b
+b3184,home,,ortho,"house, gravel drive, vehicles and yard items",b
+b3229,unclear,,oblique,small gray-roof cabin or shack in woods,b
+b3303,non-home,,ortho,small outbuilding in woods near beehives,b
+b3379,no building,,ortho,"bare field, no structure",b
+b3491,non-home,,ortho,small outbuilding on gravel lot beside houses and camper,b
+b3527,likely home,,ortho,"dark-roof house-like building, vehicles, yard",b
+b3602,non-home,,ortho,small gray utility shed in field by road,b
+b3727,unclear,,ortho,small building in wooded clearing near pond,b
+b3761,home,,ortho,"long mobile home, dirt drive, many vehicles",b
+b3841,unclear,,ortho,"small structure in woods, shaded",b
+b3909,unclear,,ortho,small cabin-like structure in wooded clearing,b
+b3979,non-home,,ortho,small white-roof utility building in fenced plot,b
+b4045,likely home,,ortho,"gray-roof mobile home in woods, dirt drive, no vehicle",b
+b4090,unclear,,ortho,small dark structure in woods,b
+b4114,likely home,,ortho,"dark-roof narrow mobile home in woods, dirt drive",b
+b4160,home,,oblique,"mobile home with skirting, dirt road, yard items",b
+b4215,non-home,,ortho,small dark outbuilding in garden and farm plots,b
+b4247,unclear,,ortho,"small shack with blue tarp, debris, woods",b
+b4347,no building,,ortho,"open grass field, nothing at ring",b
+b4374,no building,,ortho,"dirt track and pond, no building",b
+b4443,unclear,,ortho,small structure under trees and shade,b
+b4514,no building,,ortho,"grass and trees by creek, no structure",b
+b4607,non-home,,oblique,small shed with debris beside house,b
+b4648,unclear,,oblique,"small white structure beside road, mostly hidden by trees",b
+b4696,no building,,ortho,"shaded woods near cemetery, no structure",b
+b4726,non-home,,ortho,white pyramid-roof outbuilding near house and drive,b
+b4816,non-home,,ortho,small shed beside road and larger house,b
+b4982,non-home,,oblique,small barn-like shed in pasture,b
+b5044,unclear,,ortho,"small gabled building beside road, no clear cues",b
+b5128,unclear,,ortho,small structure in dark woods,b
+b5220,unclear,,ortho,gray-roof building in cluttered yard with sheds,b
+b5245,likely home,,ortho,"small house-like building, garden plots, brown roof",b
+b5385,unclear,,ortho,"dark and blue-roof structure in lawn, mixed cues",b
+b5500,non-home,,ortho,small commercial or industrial buildings by road,b
+b5547,likely home,,ortho,gray-roof building in yard with gardens and wood piles,b
+b5600,non-home,,ortho,"utility or water plant building with equipment, fenced",b
+b5746,no building,,oblique,"boulder in woods, no structure",b
+b5902,non-home,,ortho,white-roof building on gravel pad with rubble,b
+b5976,non-home,,oblique,small brown-roof shed beside trail,b
+b6003,likely home,,ortho,"long dark-roof mobile home in woods, no vehicle",b
+b6058,no building,,ortho,"rubble pad on old paved site, no structure",b
+b6139,non-home,,ortho,small gray-roof outbuilding in lawn near house,b
+b6214,no building,,ortho,"gravel road and brush, no structure",b
+b6267,unclear,,ortho,"gray-roof building on dirt pad, use unclear",b
+b6333,non-home,,ortho,small shed beside roadside commercial building,b
+b23,non-home,,ortho,small concrete utility or pump structure on pad,b
+b110,non-home,,ortho,green water-treatment tanks on grass,b
+b116,non-home,,ortho,large metal-roof industrial building with trucks,b
+b123,non-home,,oblique,row of storage trailers or containers,b
+b567,no building,,ortho,"bare grassy field, no structure",b
+b592,non-home,,oblique,small mine-site building on gravel road,b
+b601,no building,,ortho,"bare mine pad with rocks, no structure",b
+b642,non-home,,ortho,"large white-roof building in clearing, no residential cues",b
+b1018,no building,,ortho,"brushy slope, dark hollow only",b
+b2318,non-home,,oblique,communications tower equipment shed,b
+b2772,no building,,ortho,"grassy field beside track, no structure",b
+b2778,no building,,ortho,"bare mine slope and woods, no structure",b
+b2784,no building,,ortho,"bare cleared slope, no structure",b
+b2799,no building,,ortho,"empty bare pad, no structure",b
+b2809,non-home,,ortho,small structure on mine bench with equipment,b
+b3195,unclear,,ortho,small gray shack in woods,b
+b3755,unclear,,ortho,tiny dark structure in woods beside track,b
+b4316,unclear,,ortho,"dark structure in woods, partly hidden",b
+b4342,no building,,ortho,"grass clearing and trees, no structure",b
+b4405,unclear,,ortho,white-roof camper-like or small building on gravel pad,b
+b4424,no building,,ortho,"electrical substation yard, bare gravel at ring",b
+b4626,no building,,ortho,"bare dirt road at ring, trailers nearby",b
+b5199,unclear,,ortho,"small gray structure in woods, no cues",b
+b6062,no building,,ortho,"open brushy field, no structure",b
+b6208,no building,,ortho,"open grass field, no structure",b
+l80,unclear,,oblique,small white-roof structure or trailer beside gravel road,l
+l280,home,,ortho,"house with brown roof, paved drive, car, lawn",l
+l472,home,,ortho,town house with drive and yard,l
+l538,home,,ortho,"house with green roof, gravel drive, cars, yard",l
+l551,home,,ortho,"gray-roof house, paved drive, pool, lawn",l
+l610,non-home,,ortho,small road bridge over creek,l
+l749,non-home,,ortho,small road bridge over creek,l
+l948,non-home,,oblique,trailer-style commercial units with parked vehicles by railroad,l
+l1191,non-home,,ortho,commercial building with parking lot and vans,l
+l1299,unclear,,ortho,"small red-roof structure in woods, cabin or shed",l
+l1546,non-home,,ortho,small road bridge over creek,l
+l1676,non-home,,ortho,gas station pump canopy,l
+l1994,non-home,,ortho,large flat-roof commercial building with parking lot,l
+l2384,unclear,,ortho,small dark-roof structure on slope beside house lot,l
+l2495,non-home,,ortho,low shed or ruin with debris in yard,l
+l2561,unclear,,ortho,cluttered dark-roof structure on wooded hillside,l
+l2637,unclear,,ortho,"dark-roof building in field, barn or small house",l
+l2897,non-home,,ortho,small bridge or culvert at road junction,l
+l3174,non-home,,ortho,small square gray-roof garage-like building in town,l
+l3271,likely home,,ortho,small building among green-roof houses beside road,l
+l3441,non-home,,ortho,road bridge over creek,l
+l3543,non-home,,ortho,mine-plant clarifier equipment deck,l
+l3796,non-home,,ortho,small roadside canopy structure by commercial buildings,l
+l3928,unclear,,ortho,"metal-roof long building by drive, residential use unclear",l
+l4229,non-home,,ortho,small road bridge over creek,l
+l4445,home,,ortho,"house, gravel drive loop, trampoline, outbuildings",l
+l4635,home,,ortho,"large house, gravel drive, pool, vehicles",l
+l4805,home,,ortho,"house with dark roof, drive, vehicle",l
+l4971,home,,ortho,"house with curved drive, cars, yard",l
+l4991,likely home,,oblique,"small white mobile home, dirt drive, debris",l
+l5035,home,,ortho,house beside road with paved drive and cars,l
+l5358,likely home,,ortho,"dark-roof house-like building on slope, no vehicle",l
+l5587,likely home,,oblique,"gray-roof house cluster beside road, rear unit under ring",l
+l5675,home,,ortho,"brown-roof house, truck, yard, outbuilding",l
+l5862,non-home,,ortho,highway bridge over creek,l
+l6077,no building,,ortho,"bare pad edge with brush, no structure",l
+l6147,unclear,,ortho,small brown-roof building on slope near large house,l
+l6182,likely home,,ortho,new dark-roof house with construction equipment around,l
+l6358,home,,ortho,"red-roof house, lawn, gravel drive, cleared lot",l

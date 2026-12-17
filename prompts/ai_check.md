@@ -69,6 +69,28 @@ keys, any panels that failed to load, and the number of rows written.
 
 ---
 
+## Footprint and lidar keys (b, l)
+
+The Martin County b and l spots (`s16_review_sets.py aicheck_bl`: `batch_bl_[N].csv`, 6 batches of about 174) were
+checked by a second AI model with the instructions above, changed as follows:
+
+- **Two kinds of key** becomes:
+  1. Keys starting with `b`: an existing building footprint (40 m² or more) with no address point within 30 m.
+     Question: what is the building under the magenta ring?
+  2. Keys starting with `l`: a lidar roof (a raised flat hard surface found in the lidar) that is on no footprint
+     map and has no address point within 30 m. Question: what is under the magenta ring? Bridges, rock faces,
+     parked trailers and equipment are common here.
+- `non-home` also covers bridges; `no building` also covers rock.
+- `model_outline`: leave empty for every key.
+- Added to **Be conservative and consistent**: "A detached garage or shed beside a house is `non-home`: call the
+  structure under the ring, not its neighbour."
+- **Output**: `[out_dir]/work/aicheck/calls_bl_[N].csv`, same header. Before finishing, check with a short script
+  that every batch key has exactly one row and every call is one of the five allowed words.
+- **Report back**: the count of each call for `b` keys and for `l` keys, any panels that failed to load, and the
+  number of rows written.
+
+---
+
 ## Notes
 
 - The earlier "second reviewer" set in Martin (`review2`: 30 random `e` spots and the 53 `m` spots) used the
@@ -78,4 +100,5 @@ keys, any panels that failed to load, and the number of rows written.
   sheets of `pipeline/sample_sheets.py`) used older calls: `dwelling` / `unclear` /
   `none` for address spots, and `likely home` / `unclear` / `non-home` / `no building` for footprint spots.
   "Homes or likely homes" in the README counts `dwelling`, `home` and `likely home`.
-- `site/build_site.py` reads `work/aicheck/calls_*.csv` if present and shows each call in the site's viewer.
+- `pipeline/s17_aicheck.py` merges `calls_[N].csv` and `calls_bl_[N].csv` into `work/aicheck/calls_all.csv`;
+  `site/build_site.py` shows each call in the site's viewer and `site/exports.py` turns it into a suggested action.

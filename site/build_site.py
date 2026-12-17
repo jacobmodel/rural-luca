@@ -1,7 +1,7 @@
 # Build the static site: pack chips into sprite sheets (16 spots x 6 views per webp) and write all map data.
 # Reads the pipeline outputs under <out_dir>/data and <out_dir>/work and the review calls (if present):
 #   W/sample.csv + W/review.csv (first hand review), W/review_l.csv (lidar review), W/review2/calls.csv,
-#   W/aicheck/calls_*.csv (full AI check; used for keys with no earlier call)
+#   W/aicheck/calls_all.csv (full AI check, step aicheck: the main call wherever it exists)
 # Writes <out_dir>/site/: index.html (from site/index.html, map bounds from the config), data/*.json,
 # chips/<n>.webp, base/ (copy of the basemap sheets, if step 15 ran) and stats to W/stats.json.
 # The page prose in site/index.html and site/<name>_summary.json is written for Martin County; edit both for
@@ -118,49 +118,5 @@ st = dict(addr=dict(n=len(AD), cat=[int((cat == i).sum()) for i in range(4)]),
           bld=dict(n=len(B), noaddr=int((~(B.d_addr <= 30)).sum()), noaddr_li=int(((~(B.d_addr <= 30)) & (B.d_li <= 5)).sum()), noaddr_fe=int(((~(B.d_addr <= 30)) & (B.d_fe <= 15)).sum()), li5=int((B.d_li <= 5).sum())))
 json.dump(st, open(w(C, 'stats.json'), 'w'), indent=1); print(json.dumps(st))
 
-# downloadable lists for county review: candidates (one row per queue entry) and counts per census block
-from scipy.spatial import cKDTree
-bg = gpd.read_file(d(C, 'blocks_cmp.gpkg'))[['GEOID20', 'geometry']].to_crs(P)
-cg = gpd.GeoDataFrame(cand, geometry=gpd.points_from_xy(cand.x, cand.y), crs=P)
-cg = gpd.sjoin(cg, bg, how='left', predicate='within').drop_duplicates('key').set_index('key')
-QN = {'a': 'address point, no footprint within 30 m', 'b': 'footprint, no address point within 30 m', 'l': 'lidar roof on no map',
-      'e': 'FEMA residential structure, no address point within 30 m'}
-NORM = {'dwelling': 'home', 'none': 'no building'}
-out_rows = []
-for r in rows:
-    k, t, lon, lat = r[0], r[1], r[2], r[3]; I = r[8]; R = r[7] or {}
-    if t == 'e': fp, li, mo, fe = I.get('fpx'), I.get('lix'), I.get('ms') is not None, True
-    else:
-        fp = I.get('dfp') is not None and I['dfp'] <= 30; li = I.get('dli') is not None and I['dli'] <= 30
-        mo = I.get('dmo') is not None and I['dmo'] <= 30; fe = I.get('dfe') is not None and I['dfe'] <= 30
-    c = NORM.get(R.get('call'), R.get('call')) or 'not checked'
-    out_rows.append(dict(key=k.upper(), queue=QN[t], block_geoid20=cg.GEOID20.get(k), lat=lat, lon=lon,
-        size_m2=I.get('area'), fema_val_method=I.get('vm', ''), nearest_address_m=('0' if t == 'a' else (I.get('dad') if I.get('dad') is not None else '>100')),
-        footprint=int(bool(fp)), fema=int(bool(fe)), lidar=int(bool(li)), model=int(bool(mo)),
-        ai_call=c, ai_check=('full' if R.get('full') else 'sample') if R else '', first_call=R.get('first', ''), ai_note=R.get('note', '')))
-OD = pd.DataFrame(out_rows)
-xy = cand.set_index('key').loc[[k.lower() for k in OD.key], ['x', 'y']].values
-par = list(range(len(OD)))
-def fnd(a):
-    while par[a] != a: par[a] = par[par[a]]; a = par[a]
-    return a
-for a, b in cKDTree(xy).query_pairs(15 * C.FT): par[fnd(a)] = fnd(b)   # rows within 15 m are the same spot
-root = [fnd(a) for a in range(len(OD))]; grp = {}
-for i, rt in enumerate(root): grp.setdefault(rt, []).append(OD.key[i])
-OD['same_spot_as'] = [';'.join(x for x in grp[rt] if x != OD.key[i]) for i, rt in enumerate(root)]
-OD.sort_values(['block_geoid20', 'queue', 'key']).to_csv(f'{S}/data/candidates.csv', index=False)
-bd = pd.read_csv(w(C, 'det', 'blocks_luca_fema.csv'), dtype={'GEOID20': str})
-bd = bd.merge(bh.reset_index() if len(bh) else pd.DataFrame(columns=['GEOID20', 'eh', 'eu']), on='GEOID20', how='left').fillna({'eh': 0, 'eu': 0})
-bo = pd.DataFrame(dict(block_geoid20=bd.GEOID20, census_units_aug2026=bd.luca.astype(int), census_units_2020=bd.hu2020.astype(int), address_points=bd.nad.astype(int),
-    footprints_40m2=bd.fp40.astype(int), fema_residential=bd.fema_res.astype(int), fema_no_address=bd.e_all.astype(int), fema_no_address_confirmed=bd.e_conf.astype(int),
-    fema_no_address_ai_home=bd.eh.astype(int), fema_no_address_ai_unclear=bd.eu.astype(int)))
-bo['points_minus_units'] = bo.address_points - bo.census_units_aug2026
-bo['points_plus_ai_homes_minus_units'] = bo.points_minus_units + bo.fema_no_address_ai_home
-bo = bo[(bo.census_units_aug2026 > 0) | (bo.address_points > 0) | (bo.fema_residential > 0)].sort_values('points_plus_ai_homes_minus_units', ascending=False)
-LJ = d(C, 'luca_cmp.json')   # step luca: Census units not yet placed in a block
-ung = int(json.load(open(LJ)).get('ungeocoded', 0) or 0) if os.path.exists(LJ) else 0
-tot = {c: int(bo[c].sum()) for c in bo.columns if c != 'block_geoid20'}
-tt = dict(tot, block_geoid20='COUNTY TOTAL'); tt['census_units_aug2026'] += ung; tt['points_minus_units'] -= ung; tt['points_plus_ai_homes_minus_units'] -= ung
-rowsx = ([dict({c: '' for c in bo.columns}, block_geoid20='UNGEOCODED', census_units_aug2026=ung)] if ung else []) + [tt]
-pd.concat([bo, pd.DataFrame(rowsx)], ignore_index=True).to_csv(f'{S}/data/blocks.csv', index=False)
-print('candidates.csv', len(OD), 'rows,', len(grp), 'distinct spots; blocks.csv', len(bo), 'blocks')
+# The downloadable lists (candidates.csv, blocks.csv, the GeoPackage) and the page's bottom-line numbers are written
+# by site/exports.py (run.sh step 'exports'), which needs this step's data/cand.json and data/summary.json.

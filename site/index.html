@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Martin County oblique test</title>
-<meta name="claude:search" content="Martin County, Kentucky pilot: free footprints, FEMA structures, lidar, a building model and KyFromAbove 3-inch orthos and obliques find about 400 likely homes with no E911 address point. All 1,594 candidate spots AI-checked; compared block by block with the Census Bureau’s August 2026 housing-unit counts for 2030 LUCA. Includes downloadable candidate and block lists.">
+<meta name="claude:search" content="Martin County, Kentucky pilot for the 2030 Census LUCA review: free E911 address points, footprints, FEMA structures, lidar and KyFromAbove aerial photos, with all 2,634 candidates AI-checked, count about 6,220 likely homes against 5,162 housing units on the Census address list (MAF): about 1,060 more. Worklist of possible adds, unclear spots, E911 points to check and point moves; block panel; candidate and block lists with source IDs as CSV and GeoPackage.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
@@ -45,7 +45,7 @@ button.pri{background:var(--acc);border-color:var(--acc);color:#120d0b}
 .viewer{border-top:1px solid #2e2622;padding:14px 20px 20px;max-width:1600px;margin:0 auto}
 .vnav{margin-left:auto}
 .badge{font-size:14px;font-weight:600;padding:2px 10px;border-radius:12px;color:#120d0b}
-.vkey{margin:0 0 4px;color:#b3aaa4}.vkey i{width:14px;height:10px}.vkey i.ring{width:12px;height:12px;border-radius:50%;outline:2px solid #ff4fd8;outline-offset:-2px}
+.vkey{margin:0 0 4px;color:#b3aaa4;align-items:center}.vkey label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}.vkey input{margin:0;accent-color:var(--acc)}.vkey label:has(input:not(:checked)){opacity:.5}button.mini{min-height:32px;padding:0 10px;font-size:13px}.vkey i{width:14px;height:10px}.vkey i.ring{width:12px;height:12px;border-radius:50%;outline:2px solid #ff4fd8;outline-offset:-2px}
 .bkkey{margin:4px 0 8px;color:#b3aaa4;font-size:13px;gap:8px 12px}
 details.lay{margin-top:10px;border-top:1px solid #2e2622;padding-top:6px}
 details.lay summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
@@ -62,7 +62,7 @@ details.more{margin-top:14px}details.more summary{cursor:pointer;font-weight:600
 .view canvas{width:100%;aspect-ratio:1;display:block;background:#2a2623;border-radius:4px}
 .view div{font-size:13px;color:#b3aaa4;margin-top:3px}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:6px 0}
-dt{color:#b3aaa4}dd{margin:0}
+dt{color:#b3aaa4}dd{margin:0;overflow-wrap:anywhere}
 .note{font-size:13px;color:#b3aaa4}
 main .note{color:var(--mute)}
 section{padding:36px 0;border-bottom:1px solid var(--line)}
@@ -87,30 +87,49 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 #qlist li button{width:100%;text-align:left;border:0;border-bottom:1px solid #2e2622;border-radius:0;background:none;font-weight:400;font-size:14px;min-height:40px;display:flex;gap:8px;align-items:center}
 #qlist li button[aria-current=true]{background:#3a2a22}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.topt{margin:20px 0 4px;max-width:860px}.wlh{font-size:clamp(22px,2.6vw,28px);margin:26px 0 0}#work button{min-height:36px;font-size:14px}#gof{margin:0 0 10px}#gof label{width:100%}#goto{flex:1;font:16px "Instrument Sans",sans-serif;min-height:44px;padding:0 8px;border-radius:6px;border:1px solid #4a403a;background:#1f1916;color:#f3eeea}#bpanel{margin:10px 0;padding:10px;border:1px solid #4a403a;border-radius:6px}#bpanel dl{margin:6px 0 8px}#vinfo button.mini{margin:0 4px 2px 0}main ol{max-width:70ch;padding-left:1.3em}main ol li{margin-bottom:8px}.topt tr.grp th{text-align:left;color:var(--ink);padding-top:14px;font-size:14px}.topt tr.tot td{font-weight:600;border-top:2px solid var(--line)}.topt .rng{color:var(--mute);font-weight:400;font-size:13px}.topn{max-width:860px}
+@media(max-width:600px){.topt tr.grp{display:block}.topt tr.grp th{display:block;padding-inline-start:0}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="wrap">
-<h1 id="title">Free public data flags about 400 likely homes with no address point within 30 m in Martin County, Kentucky</h1>
-<p class="lede">A pilot testing whether free public data can find homes missing from the county’s E911 address points, and possibly from the Census Bureau’s address list, ahead of the 2030 LUCA review. Where sources disagree, each spot was AI-checked in six aerial views; check any of them on the map below.</p>
-<div class="figs" id="figs"></div>
+<h1 id="title">Free public data suggests Martin County, Kentucky’s Census address list may be missing about 1,060 homes</h1>
+<p class="lede">The Census Bureau’s address list (the Master Address File, or MAF) holds 5,162 housing units for Martin County, as counted for the 2030 LUCA review. Free public data (E911 address points, building footprints, FEMA structures, lidar and aerial photos, with every one of the 2,634 candidates AI-checked) counts about 6,220 likely homes. The table shows where the difference comes from; the worklist below it turns that into four lists to review.</p>
+<div class="scroll topt"><table class="stack" id="bridge"></table></div>
+<p class="note topn" id="bridgen"></p>
+<h2 class="wlh" id="h_w">Worklist</h2>
+<div class="scroll topt"><table class="stack" id="work"></table></div>
+<div class="dlrow"><a class="btn" href="data/martin_ky_luca_review.zip" data-dl="martin_ky_luca_review.zip" download>GeoPackage, zipped (1.2 MB)</a><a class="btn" href="data/candidates.csv" data-dl="martin_ky_candidates.csv" download>Candidates (CSV)</a><a class="btn" href="data/blocks.csv" data-dl="martin_ky_blocks.csv" download>Block counts (CSV)</a></div>
+<p class="note topn" id="dlnote">The GeoPackage has four layers in EPSG:4326 (WGS 84): candidates (points), candidate_outlines, blocks (2020 tabulation blocks with the counts above) and county_totals. Block GEOIDs are 15-digit text and join to TIGER/Line tabblock20 GEOID20. Each candidate row has its suggested action, a spot ID (rows within 15 m share one, and one row per spot is marked primary: count primary rows only), coordinates, AI call and note, and its source IDs: FEMA BUILD_ID with occupancy class, primary and secondary occupancy, outbuilding flag, height and image date; Overture building ID and footprint source; Overture address ID and National Address Database UUID; and a lidar roof ID. Street addresses are left out. The block list sums to the table above.</p>
 </header>
 
 <div class="mapband">
 <div class="mapgrid">
  <div id="map" role="region" aria-label="Map of address points, buildings and review candidates"></div>
  <aside>
+  <form id="gof" class="row" role="search"><label for="goto" class="note">Go to an ID (E42, A373) or a block GEOID</label><input id="goto" autocomplete="off" spellcheck="false"><button>Go</button></form>
+  <p class="note" id="gomsg" role="status"></p>
   <label for="qtype" class="note">Review queue</label>
   <select id="qtype">
+   <optgroup label="Worklist (one row per spot)">
+   <option value="add">Possible adds (392)</option>
+   <option value="unc">Look closer: unclear (434)</option>
+   <option value="pt">E911 points to check (308)</option>
+   <option value="mv">Move E911 points (30)</option>
+   <option value="blk" id="o_blk" hidden>Block</option>
+   </optgroup>
+   <optgroup label="By source">
    <option value="e">FEMA residential structures with no address (909)</option>
    <option value="r">Random samples, AI-checked (180)</option>
    <option value="a">Addresses with no footprint (685)</option>
    <option value="b">Buildings with no address (805)</option>
    <option value="l">Lidar roofs on no map (235)</option>
    <option value="m">Addresses with only a model building nearby (53)</option>
+   </optgroup>
   </select>
   <ul id="qlist" aria-label="Candidates"></ul>
   <p class="note" id="qinfo">Loading…</p>
+  <div id="bpanel" hidden></div>
   <details class="lay"><summary>Map layers</summary>
    <h3>Address points, coloured by what found them</h3>
    <label><input type="checkbox" id="c0" checked><span class="sw" style="background:#bdb4ad"></span>Footprint within 30 m</label>
@@ -127,8 +146,8 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
    <label><input type="radio" name="bk" value="none" checked>Off</label>
    <label><input type="radio" name="bk" value="d">Address points minus Census housing units</label>
    <label><input type="radio" name="bk" value="f">Footprints 40 m²+ minus Census housing units</label>
-   <label><input type="radio" name="bk" value="e">Address points plus FEMA structures that look like homes, minus Census units</label>
-   <div class="key bkkey" id="bkkey" hidden><span><i style="background:#ff4a1c"></i>10+ more than Census units</span><span><i style="background:#ff9a6e"></i>3–9 more</span><span><i style="background:#a9c0ff"></i>3–9 fewer</span><span><i style="background:#6f9bff"></i>10+ fewer</span></div>
+   <label><input type="radio" name="bk" value="e">Likely homes minus Census housing units (the table at the top, by block)</label>
+   <p class="note" id="bkhint" hidden>Click a block for its counts and candidates.</p><div class="key bkkey" id="bkkey" hidden><span><i style="background:#ff4a1c"></i>10+ more than Census units</span><span><i style="background:#ff9a6e"></i>3–9 more</span><span><i style="background:#a9c0ff"></i>3–9 fewer</span><span><i style="background:#6f9bff"></i>10+ fewer</span></div>
    <h3>Basemap</h3>
    <label><input type="checkbox" id="bm" checked>Aerial photo (KyFromAbove, 2023)</label>
   </details>
@@ -137,7 +156,7 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 </div>
 <div class="viewer" id="viewer" aria-live="polite">
  <div class="vhead"><b id="vtitle">Pick a candidate</b><span id="vbadge" class="badge" hidden></span><div class="row vnav"><button id="prev">Previous</button><button class="pri" id="next">Next</button></div></div>
- <div class="key vkey"><span><i class="ring"></i>The spot</span><span><i style="background:#ffe600"></i>Footprint</span><span><i style="background:#41d3e6"></i>FEMA structure</span><span><i style="background:#ff3030;border-radius:50%"></i>Address point</span><span><i style="background:#ff8a00"></i>Lidar roof</span><span><i style="background:#3dff6e"></i>Model building</span></div>
+ <div class="key vkey" id="vtog" role="group" aria-label="Show in the views"><label><input type="checkbox" id="v_spot" checked><i class="ring"></i>The spot</label><label><input type="checkbox" id="v_fp" checked><i style="background:#ffe600"></i>Footprint</label><label><input type="checkbox" id="v_fe" checked><i style="background:#41d3e6"></i>FEMA structure</label><label><input type="checkbox" id="v_ad" checked><i style="background:#ff3030;border-radius:50%"></i>Address point</label><label><input type="checkbox" id="v_li" checked><i style="background:#ff8a00"></i>Lidar roof</label><label><input type="checkbox" id="v_mo" checked><i style="background:#3dff6e"></i>Model building</label><button type="button" id="v_all" class="mini">Hide all</button></div>
  <p class="note" id="vsub">Each view is 60 m across. Obliques show outlines at ground level, so a roof outline sits at the building’s base.</p>
  <div class="views" id="views"></div>
  <dl id="vinfo"></dl>
@@ -150,7 +169,7 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 <div id="s_e">
 <p>The reverse check: FEMA residential structures with no address point within 30 m. There are 909, and they are where the address lists could be missing homes. FEMA’s “residential” is a class for the whole parcel, not a sign of a dwelling, so garages and sheds are in it too. At each one the footprints, the lidar roofs and the ortho model were checked for a building on the spot (within 3 m).</p>
 <p><b>All 909 were AI-checked in the six views. 405 look like homes</b> (192 homes, 213 likely homes), 307 are unclear, 90 are other buildings and 107 have no building. The unclear ones are mostly small buildings in woods that could be a cabin or a shed, and campers. The other buildings are garages, barns, sheds, greenhouses, a sawmill, prison and industrial buildings; the empty spots are bare pads, rubble, woods and two transmission towers.</p>
-<p><b>Agreement between sources is the best guide.</b> 185 of the 265 that the footprints, the lidar and the model all see are homes (70%), against 17 of the 158 that none sees (11%). 101 of the 254 confirmed structures in no footprint dataset are homes. “Home” here means a building that looks habitable, whether or not anyone lives there, which is the Census housing-unit test; one structure can hold more than one unit. So the 909 hold between 405 homes (if no unclear one is a home) and 712 (if all are). The “FEMA residential structures with no address” queue lists all 909, homes first.</p>
+<p><b>Agreement between sources is the best guide.</b> 185 of the 265 that the footprints, the lidar and the model all see are homes (70%), against 17 of the 158 that none sees (11%). 101 of the 254 confirmed structures in no footprint dataset are homes. “Home” here means a building that looks habitable, whether or not anyone lives there, which is the Census housing-unit test; one structure can hold more than one unit. So the 909 hold between 405 homes (if no unclear one is a home) and 712 (if all are). Of the 405, 28 have an E911 point nearby that probably belongs to them (point moves, not adds) and 15 are a second FEMA point on the same building, leaving <b>362 possible adds</b>. The “FEMA residential structures with no address” queue lists all 909, homes first.</p>
 <details class="more"><summary>Which sources see each structure</summary>
 <div class="scroll"><table class="stack"><thead><tr><th>FEMA residential, no address within 30 m</th><th class="n">Model sees a building</th><th class="n">Model doesn’t</th></tr></thead><tbody>
 <tr><td>Footprint and lidar roof</td><td class="n">265</td><td class="n">39</td></tr>
@@ -169,11 +188,10 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 <p>The Census Bureau’s address list (the Master Address File), as counted for 2030 LUCA in August 2026, holds 5,162 housing units in Martin County, up from 4,792 at the 2020 Census. 154 of them are “ungeocoded”: not yet placed in a block. The file also counts 5 group quarters and 1 transitory location, left out here. Only counts are public; the address-level list goes to registered LUCA participants under Title 13 confidentiality.</p>
 <div class="bars" id="lbars"></div>
 <p class="note">These count different things: housing units, address points, buildings and structures.</p>
-<div class="dlrow"><a class="btn" href="data/candidates.csv" data-dl="martin_ky_candidates.csv" download>Download candidates (CSV, 2,634 rows)</a><a class="btn" href="data/blocks.csv" data-dl="martin_ky_blocks.csv" download>Download block counts (CSV)</a></div>
-<p class="note">The 2,634 candidate rows cover about 2,050 distinct spots, because one building can be in several queues; <code>same_spot_as</code> links rows within 15 m. They are sorted by 2020 census block, with coordinates usable as a map spot, the sources that see each one, the nearest address point, and its AI call. Block counts put the largest gaps first and end with the ungeocoded units and a county total that matches the figures here; 23 blocks have no Census units but 60 address points between them. Both will need reshaping to the 2030 LUCA format.</p>
+<p class="note">The candidate and block lists, and a GeoPackage with both, are in the downloads at the top.</p>
 <p>Countywide the address database has 940 more points than the Census list has housing units. The excess shows up in all four census tracts (+186, +299, +502 and +107, before the 154 unplaced units are assigned) and in 9 of the 10 block groups, so it is not one area. Block by block, a gap of 1 or 2 is often just a point on the wrong side of a block line (188 of the 335 blocks with any points or units differ by 2 or less); 93 blocks with 5 or more extra points (and 7 with 5 or more fewer) are worth a look. <button type="button" id="showbk">Show on map</button></p>
 <p>Address points and housing units differ in both directions. Some points are businesses, churches, institutions or empty land: of the 685 points with no footprint, the AI check found no building at 274 and something other than a home at 34. One block holding a large institution has 31 points but 3 housing units. The other way, an apartment building or mobile-home park can have one point but many units, as in a block with 155 Census units and 38 points. So the 940 is a gap between two lists, not a count of missing homes.</p>
-<p><b>The FEMA structures that look like homes add to the gap.</b> 390 of the 405 are in blocks where address points already equal or exceed the Census count, so they are the likeliest to be missing from the Census list too; only 12 could be taken up by blocks where the Census count is higher. Counting the same way on both sides (address points less the 308 the AI check found are not homes, plus the 405 FEMA structures that look like homes), the excess over the Census count is <b>about 1,040</b>, with the 307 unclear calls left out; on raw points it is 1,345. About 35 of those homes have an address point with no home within 100 m. That point is probably the home’s own, placed at the road, so for these the fix is moving the E911 point, not a new address. All of this can only be confirmed against the address-level list LUCA participants receive, and some may be among the 154 units the Census Bureau has not yet placed in a block.</p>
+<p><b>Counting the same way on both sides gives the table at the top.</b> Address points less the 276 the AI check found have no home, plus the 392 homes with no address point, is 6,218 likely homes: 1,056 more than the Census list (1,210 more in the blocks, less the 154 units not yet placed in one). 375 of the 392 adds are in blocks where address points already equal or exceed the Census count, so they are the likeliest to be missing from the Census list too. 30 more homes have an E911 point up to 100 m away that probably belongs to them; those are point moves, not adds. The 434 unclear spots are left out.</p>
 <p>These AI calls are leads for review, not evidence. Before submitting an add, a county would normally confirm each one with its own records (E911 assignment, assessor or parcel data, building permits, utility hookups, or a site visit), and the Census Bureau checks submitted adds itself.</p>
 
 </div>
@@ -185,7 +203,7 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 <div id="s_a">
 <p>Nine in ten address points have a mapped footprint within 30 m. The other 685 (11%) are where homes could be missing from the building maps. FEMA’s structures cover 359 of them, and lidar finds a roof at 18 more. <b>308 have nothing nearby.</b></p>
 <p>All 685 were AI-checked in the six views. <b>311 have a home within 30 m</b>, 66 are unclear, and 308 have no home: 274 with no building at all (empty land, roads, a cemetery) and 34 with something else, such as a business. Where FEMA has a structure within 30 m, 277 of 359 are homes; where nothing is within 30 m, only 21 of 308 are, and 234 sit on no building at all. In an earlier random 40, three homes (A09, A15, A36) were in no building dataset at all, but each is plain in the 3-inch ortho and the obliques.</p>
-<p>The opposite gap is larger. 805 buildings of 40 m² and up have no address point within 30 m. A random 30 of them gave 11 likely homes, 9 unclear, 5 garages or barns, and 5 footprints where nothing stands today.</p>
+<p>The opposite gap is larger. 805 buildings of 40 m² and up have no address point within 30 m. All were AI-checked: <b>139 look like homes</b> (51 homes, 88 likely homes), 238 are unclear, 272 are other buildings and 156 are footprints where nothing stands today. Most of the 139 are also FEMA structures, so the table counts them once, under FEMA; 16 are not and add to the count.</p>
 </div>
 </section>
 <section>
@@ -193,12 +211,12 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 <div id="s_r">
 <div class="scroll wide"><table class="stack"><thead><tr><th>Review queue</th><th class="n">In queue</th><th class="n">AI-checked</th><th class="n">Home</th><th class="n">Unclear</th><th class="n">Not a home</th></tr></thead><tbody>
 <tr><td>Addresses with no footprint</td><td class="n">685</td><td class="n">685</td><td class="n">311</td><td class="n">66</td><td class="n">308</td></tr>
-<tr><td>Buildings with no address (40 m² and up)</td><td class="n">805</td><td class="n">30</td><td class="n">11</td><td class="n">9</td><td class="n">10</td></tr>
-<tr><td>Lidar roofs on no map (40 m² and up)</td><td class="n">235</td><td class="n">30</td><td class="n">13</td><td class="n">4</td><td class="n">13</td></tr>
+<tr><td>Buildings with no address (40 m² and up)</td><td class="n">805</td><td class="n">805</td><td class="n">139</td><td class="n">238</td><td class="n">428</td></tr>
+<tr><td>Lidar roofs on no map (40 m² and up)</td><td class="n">235</td><td class="n">235</td><td class="n">95</td><td class="n">49</td><td class="n">91</td></tr>
 <tr><td>FEMA residential structures with no address</td><td class="n">909</td><td class="n">909</td><td class="n">405</td><td class="n">307</td><td class="n">197</td></tr>
 <tr><td>Addresses with only a model building nearby (part of the first row)</td><td class="n">53</td><td class="n">53</td><td class="n">13</td><td class="n">16</td><td class="n">24</td></tr>
 </tbody></table></div>
-<p class="note">Every call is an AI check from the six views; nobody visited. The address and FEMA queues were checked in full, the others are random samples of 30. “Home” includes “likely home”.</p>
+<p class="note">Every call is an AI check from the six views; nobody visited. All queues were checked in full; the building and lidar queues by a second AI model with the same rules. “Home” includes “likely home”. A building can be in more than one queue, so the rows overlap: 2,634 rows are 2,057 spots, 789 of them homes.</p>
 <div class="cols" style="margin-top:18px">
 <div>
 <h3>NAIP is not enough; the 3-inch leaf-off ortho mostly is</h3>
@@ -208,8 +226,8 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 </div>
 <div>
 <h3>What lidar adds above the footprints</h3>
-<p>KyFromAbove’s 2024 lidar gave 6,463 roofs. 5,545 sit on a mapped footprint and 918 don’t. Of those 918, 597 are within 30 m of an address point (mostly garages and sheds at known homes), and 235 of 40 m² and up have no address nearby. <b>13 of 30 AI-checked were homes, and 8 of the 13 are in no footprint, no FEMA record and have no address point within 100 m.</b></p>
-<p>Five of the six non-buildings were bridges. Dropping roofs on a mapped road removes 67 of the 235 and five of those six, for the loss of one home: 12 of the remaining 23 checked were homes. The lidar misses about a quarter of footprints (4,824 of 6,335 have a roof within 5 m), mostly small or tree-covered buildings, so it adds to the footprints rather than replacing them.</p>
+<p>KyFromAbove’s 2024 lidar gave 6,463 roofs. 5,545 sit on a mapped footprint and 918 don’t. Of those 918, 597 are within 30 m of an address point (mostly garages and sheds at known homes), and 235 of 40 m² and up have no address nearby. <b>The AI check found 95 homes among them, but 55 of those are across the Tug Fork in West Virginia or just over another county line</b> (the lidar search followed roads a little past the county). Of the rest, 26 are also a footprint or FEMA structure, and <b>14 are homes no other source has</b>.</p>
+<p>Most non-homes on a mapped road are bridges: of the 67 roofs on a road, 48 are not homes. The road roofs also hold 17 homes, so dropping them all would lose some. The lidar misses about a quarter of footprints (4,824 of 6,335 have a roof within 5 m), mostly small or tree-covered buildings, so it adds to the footprints rather than replacing them.</p>
 </div>
 </div>
 </div>
@@ -243,6 +261,17 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 
 
 <section>
+<h2 id="h_sub">From this file to a LUCA submission</h2>
+<p>These are leads, not a submission. The steps a county or state usually takes from here:</p>
+<ol>
+<li><b>Register for LUCA and get the Census address list.</b> Only registered participants receive the address-level list, under Title 13 confidentiality. Keep it apart from these public files until the two are matched.</li>
+<li><b>Match the leads to the Census list, block by block</b> (<code>block_geoid20</code>). A possible add is new only if the Census list has no unit at that structure. Match by location, and by address where your own E911 file has one. Count primary rows only: rows sharing a <code>spot_id</code> are one building.</li>
+<li><b>Confirm with local records.</b> E911 assignments, assessor or parcel data, building permits and utility hookups, with a site visit where they disagree. Also pull permits issued after spring 2023, when the photos were flown, for homes built since.</li>
+<li><b>Work the other lists.</b> An E911 point with no home is a possible delete only where the Census list has a unit there. Point moves are corrections to where a unit sits, not adds. Unclear spots need a closer look before either.</li>
+<li><b>Fill in the submission.</b> Put confirmed adds, deletes and corrections into the 2030 LUCA format when the Census Bureau publishes it, keeping <code>source_id</code> so each submitted unit traces back to its lead. The Census Bureau checks every submitted add itself.</li>
+</ol>
+</section>
+<section>
 <h2>How this was measured</h2>
 <div class="cols" id="s_m">
 <div>
@@ -252,7 +281,7 @@ footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
 <div>
 <p><b>Image views.</b> Each spot is cut 60 m across from NAIP 2024 (Planetary Computer), the KyFromAbove 3-inch ortho (spring 2023) and, for each of the forward, backward, left and right cameras, the KyFromAbove oblique frame that sees the spot nearest its centre. Map layers are projected into the obliques with each frame’s published camera position and angles and the frame’s ground-height grid.</p>
 <p><b>Building model.</b> GeoAI’s pretrained building model for US imagery (Mask R-CNN, building_footprints_usa), run on the CPU over a 512 × 512 image centred on each spot, from the ortho resampled to 30 cm. Settings were picked on the AI-checked addresses, 80 random footprints and 60 points at least 100 m from any building, address or roof. Overlapping outlines from neighbouring images are merged.</p>
-<p><b>Limits.</b> Imagery is from 2023 and lidar from 2024, so newer placements and removals are missed. Review calls are AI checks (Claude, from the six images, by fixed rules); nobody visited. Samples of 30 give rough rates, not precise ones. On 83 spots checked twice by separate runs, the two agreed on home or not at 67; the full check was stricter, moving 8 “likely home” calls to “unclear”. Claude’s first calls on a random 40 addresses matched it at 35 of 40. No call has yet been checked on the ground or against county records. Homes within 30 m of an existing address point count as found, so a second mobile home or unit on the same lot is not flagged; these hidden units are a common source of homes missing from address lists.</p>
+<p><b>Limits.</b> Imagery is from 2023 and lidar from 2024, so newer placements and removals are missed. Review calls are AI checks (Claude, from the six images, by fixed rules); nobody visited. The building and lidar queues were checked by a second AI model; on the 60 of them checked earlier it agreed on home or not at 46, and was more cautious (11 of the 14 changes moved a home call to unclear or not a home). On 83 spots checked twice by separate runs, the two agreed on home or not at 67; the full check was stricter, moving 8 “likely home” calls to “unclear”. Claude’s first calls on a random 40 addresses matched it at 35 of 40. No call has yet been checked on the ground or against county records. Homes within 30 m of an existing address point count as found, so a second mobile home or unit on the same lot is not flagged; these hidden units are a common source of homes missing from address lists.</p>
 <p><b>Dates.</b> Census address list: August 2026 count file, on 2020 tabulation blocks. Address points: Overture November 2026 release (the county’s own date unknown). FEMA USA Structures: image dates to 2024. Orthos and obliques: spring 2023. Lidar: 2024. NAIP: 2024.</p>
 </div>
 </div>
@@ -297,14 +326,17 @@ const tog=(id,l)=>{const e=$(id);const f=()=>e.checked?l.addTo(map):map.removeLa
 // shared feature arrays (lon/lat) for drawing on the image views
 let FP=[],FE=[],AD=[],LI=[],MO=[],C=[],byKey={},S={};
 const ring=a=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i]/1e6,a[i+1]/1e6]);return r};
-Promise.all([get('data/summary.json'),get('data/addr.json'),get('data/fp.json'),get('data/fema.json'),get('data/lidar.json'),get('data/cand.json'),get('data/blocks.json'),get('data/county.json'),get('data/model.json')]).then(([sm,ad,fp,fe,li,ca,bk,co,mo])=>{
- S=sm;text();
+const H0=decodeURIComponent(location.hash||'');
+Promise.all([get('data/summary.json'),get('data/addr.json'),get('data/fp.json'),get('data/fema.json'),get('data/lidar.json'),get('data/cand.json'),get('data/blocks.json'),get('data/county.json'),get('data/model.json'),get('data/xinfo.json'),get('data/bdetail.json')]).then(([sm,ad,fp,fe,li,ca,bk,co,mo,xi,bdd])=>{
+ S=sm;X=xi;BD=bdd;text();
  L.geoJSON(co,{style:{color:'#f3eeea',weight:1.5,fill:false,dashArray:'6 4'},interactive:false}).addTo(map);
  // blocks
  const bkc=v=>v>=10?'#ff4a1c':v>=3?'#ff9a6e':v<=-10?'#6f9bff':v<=-3?'#a9c0ff':'#00000000';
- const bl={};const bv=(k,p)=>k=='d'?p.nad-p.luca:k=='f'?p.fp-p.luca:p.nad+p.eh-p.luca;
- for(const k of['d','f','e'])bl[k]=L.geoJSON(bk,{renderer:cv,style:f=>({color:'#f3eeea',weight:.6,opacity:.6,fillColor:bkc(bv(k,f.properties)),fillOpacity:.45}),onEachFeature:(f,l)=>{const p=f.properties;l.bindTooltip(`Block ${esc(p.g)}<br>Census housing units (Aug 2026) ${n(p.luca)} · 2020 ${n(p.hu)}<br>Address points ${n(p.nad)} · footprints 40 m²+ ${n(p.fp)}<br>FEMA residential ${n(p.fe)}; with no address point and looking like homes ${n(p.eh)} (unclear ${n(p.eu)})`)}});
- const fb=()=>{const v=document.querySelector('input[name=bk]:checked').value;for(const k in bl)(k==v?bl[k].addTo(map):map.removeLayer(bl[k]));$('bkkey').hidden=v=='none'};
+ bk.features.forEach(f=>BF[f.properties.g]=f);
+ const bl={};const bv=(k,p)=>k=='d'?p.nad-p.luca:k=='f'?p.fp-p.luca:(BD[p.g]?BD[p.g].net:p.nad-p.luca);
+ for(const k of['d','f','e'])bl[k]=L.geoJSON(bk,{renderer:cv,style:f=>({color:'#f3eeea',weight:.6,opacity:.6,fillColor:bkc(bv(k,f.properties)),fillOpacity:.45}),onEachFeature:(f,l)=>{const p=f.properties,d=BD[p.g];l.bindTooltip(`Block ${esc(p.g)}<br>Census housing units (Aug 2026) ${n(p.luca)} · 2020 ${n(p.hu)}<br>Address points ${n(p.nad)} · footprints 40 m²+ ${n(p.fp)}${d?`<br>Likely homes ${n(d.pts-d.nh+d.add)} (${sg(d.net)} against Census) · unclear ${n(d.unc)}`:''}<br>Click for its counts and candidates`);l.on('click',()=>showBlock(p.g,false))}});
+ const fb=()=>{const v=document.querySelector('input[name=bk]:checked').value;for(const k in bl)(k==v?bl[k].addTo(map):map.removeLayer(bl[k]));$('bkkey').hidden=$('bkhint').hidden=v=='none'};
+ setBk=v=>{const r=document.querySelector(`input[name=bk][value=${v}]`);if(!r.checked){r.checked=true;fb()}};
  document.querySelectorAll('input[name=bk]').forEach(r=>r.addEventListener('change',fb));
  $('showbk').addEventListener('click',()=>{const r=document.querySelector('input[name=bk][value=d]');r.checked=true;fb();document.querySelector('details.lay').open=true;$('map').scrollIntoView({behavior:'smooth',block:'start'})});
  // footprints, FEMA, lidar
@@ -324,32 +356,77 @@ Promise.all([get('data/summary.json'),get('data/addr.json'),get('data/fp.json'),
  // candidates
  C=ca;ca.forEach(c=>byKey[c[0]]=c);
  gca=L.layerGroup();zt('l_ca',gca,13);
+ for(const o of $('qtype').options)if(o.value!='blk')o.textContent=o.textContent.replace(/\([\d,]+\)$/,'('+n(C.filter(QF(o.value)).length)+')');
  $('qtype').addEventListener('change',queue);queue();
+ if(H0)go(H0);
  $('load').textContent='';
 }).catch(e=>{$('load').textContent='Some layers failed to load: '+e.message});
-let gca,Q=[],qi=-1,hl=null;
+let gca,Q=[],qi=-1,hl=null,bhl=null,X={},BD={},BF={},BK=new Set(),curB=null,setBk=()=>{};
 const typ=c=>c[1];
+const XA=k=>(X[k]||[])[2]||'';const XB=k=>(X[k]||[])[1]||'';
+const sg=v=>(v>0?'+':v<0?'−':'')+n(Math.abs(v));
+const WL={add:'Possible add',unc:'Look closer',pt:'Check E911 point',mv:'Move E911 point'};
+const AO=['Possible add','Move E911 point','Look closer','Check E911 point','No MAF action','Same building','Outside'];
+const ao=c=>{const a=XA(c[0]);const i=AO.findIndex(p=>a.startsWith(p));return i<0?9:i};
+const QF=v=>v=='r'?c=>c[7]&&(!c[7].full||c[7].samp):v=='m'?c=>typ(c)=='a'&&c[8].mo:WL[v]?c=>XA(c[0]).startsWith(WL[v]):v=='blk'?c=>BK.has(c[0]):c=>typ(c)==v;
 function queue(){
- const v=$('qtype').value;Q=C.filter(c=>v=='r'?(c[7]&&(!c[7].full||c[7].samp)):v=='m'?(typ(c)=='a'&&c[8].mo):typ(c)==v);
+ const v=$('qtype').value;Q=C.filter(QF(v));
  const es=c=>(c[8].fpx?0:2)+((c[8].lix||c[8].ms!=null)?1:0);
  const cr=c=>{const k=c[7]&&c[7].call;return k=='home'||k=='dwelling'?0:k=='likely home'?1:k=='unclear'?2:3};
- if(v=='e')Q.sort((a,b)=>cr(a)-cr(b)||es(b)-es(a));
+ const ky=c=>+c[0].slice(1);
+ if(WL[v])Q.sort((a,b)=>XB(a[0]).localeCompare(XB(b[0]))||cr(a)-cr(b)||typ(a).localeCompare(typ(b))||ky(a)-ky(b));
+ else if(v=='blk')Q.sort((a,b)=>ao(a)-ao(b)||cr(a)-cr(b)||typ(a).localeCompare(typ(b))||ky(a)-ky(b));
+ else if(v=='e')Q.sort((a,b)=>cr(a)-cr(b)||es(b)-es(a));
  else if(v=='a'||v=='m')Q.sort((a,b)=>cr(a)-cr(b));
  else if(v!='r')Q.sort((a,b)=>((b[7]?2:0)-(b[8].road?1:0))-((a[7]?2:0)-(a[8].road?1:0)));
  gca.clearLayers();Q.forEach(c=>gca.addLayer(L.circleMarker([c[3],c[2]],{renderer:cv,radius:9,color:'#ff4fd8',weight:2,fill:true,fillOpacity:0}).on('click',()=>open(c[0],true))));
- $('qlist').innerHTML=Q.map((c,i)=>`<li><button data-i="${i}"><span class="sw" style="background:${VD(c[7])?VD(c[7])[1]:'#4a403a'}"></span>${esc(label(c))}</button></li>`).join('');
- $('qinfo').textContent=`${n(Q.length)} candidates${v=='r'?'':v=='e'?'; homes first, then unclear, then not homes; within each, those with no footprint first':v=='a'?'; homes first, then unclear, then not homes':v=='m'?'; the model found a building within 30 m but no footprint, lidar roof or FEMA structure is there':'; AI-checked ones first'}${v=='l'?', roofs on a mapped road (mostly bridges) last':''}.`;qi=-1;
+ $('qlist').innerHTML=Q.map((c,i)=>`<li><button data-i="${i}"><span class="sw" style="background:${VD(c[7])?VD(c[7])[1]:'#4a403a'}"></span>${esc(WL[v]||v=='blk'?wlabel(c,v):label(c))}</button></li>`).join('');
+ $('qinfo').textContent=WL[v]||v=='blk'?QI(v):`${n(Q.length)} candidates${v=='r'?'':v=='e'?'; homes first, then unclear, then not homes; within each, those with no footprint first':v=='a'?'; homes first, then unclear, then not homes':v=='m'?'; the model found a building within 30 m but no footprint, lidar roof or FEMA structure is there':'; AI-checked ones first'}${v=='l'?', roofs on a mapped road (mostly bridges) last':''}.`;qi=-1;
  if(Q.length)open(Q[0][0],false);
 }
 $('qlist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(Q[+b.dataset.i][0],true)});
+const bn=g=>g?'block '+g.slice(-4):'outside the county';
+const wlabel=(c,v)=>{const a=XA(c[0]);return `${c[0].toUpperCase()} · ${v=='blk'?a.split(':')[0]+' · ':''}${VD(c[7])?VD(c[7])[0]:'not checked'}${v=='blk'?'':' · '+bn(XB(c[0]))}${c[8].area?' · '+c[8].area+' m²':''}`};
+const QI=v=>v=='blk'?`${n(Q.length)} candidates in block ${curB}: possible adds first, then point moves, unclear, E911 points to check, and no action.`:
+ `${n(Q.length)} ${{add:'possible adds: homes with no E911 point within 30 m',unc:'spots the AI check called unclear',pt:'E911 points with no home at them',mv:'homes whose E911 point sits up to 100 m away'}[v]}. Sorted by census block (the last four digits are shown), homes first within each.`;
+// block panel: counts from the same per-block table as the summary, and the block's candidates as a queue
+function showBlock(g,fly){
+ const d=BD[g],f=BF[g];if(!d&&!f)return false;curB=g;BK=new Set(d?d.k.map(x=>x[0].toLowerCase()):[]);
+ const p=f?f.properties:{};const row=(a,b)=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`;
+ $('bpanel').hidden=false;
+ $('bpanel').innerHTML=`<b>Block ${esc(g)}</b> <button type="button" class="mini" data-copy="${esc(g)}">Copy GEOID</button><dl>${d?row('Census housing units (Aug 2026)',n(d.maf))+row('Address points',n(d.pts))+row('Points with no home',n(d.nh))+row('Possible adds',n(d.add))+row('Likely homes',n(d.pts-d.nh+d.add))+row('Likely homes minus Census',sg(d.net))+row('Unclear spots',n(d.unc)):row('Census housing units (Aug 2026)',n(p.luca))+row('Candidates','none')}</dl>${BK.size?`<button type="button" id="bkq">Review its ${n(BK.size)} candidates</button>`:''} <button type="button" class="mini" id="bkx">Close</button>`;
+ if(bhl)map.removeLayer(bhl);if(f){bhl=L.geoJSON(f,{style:{color:'#ff4fd8',weight:3,fill:false},interactive:false}).addTo(map);if(fly)map.fitBounds(bhl.getBounds(),{maxZoom:17})}
+ const o=$('o_blk');o.textContent=`Block ${g.slice(-4)} (${n(BK.size)})`;
+ if($('qtype').value=='blk')queue();
+ setHash('block='+g);return true;
+}
+$('bpanel').addEventListener('click',e=>{if(e.target.id=='bkq'){const o=$('o_blk');o.hidden=false;$('qtype').value='blk';queue()}else if(e.target.id=='bkx'){$('bpanel').hidden=true;if(bhl)map.removeLayer(bhl);bhl=null}});
+const setHash=h=>{try{history.replaceState(null,'','#'+h)}catch(e){}};
+// go to a candidate (E42, A373, spot SE42) or a block GEOID; switches to the candidate's own queue if needed
+function go(s){
+ s=String(s||'').trim().replace(/^#/,'').replace(/\s+/g,'');if(!s)return false;
+ let m=s.match(/^(?:block=)?(\d{15})$/i);
+ if(m){if(!showBlock(m[1],true))return false;setBk('e');$('map').scrollIntoView({behavior:'smooth',block:'start'});return true}
+ m=s.match(/^S?([abel]\d+)$/i);const k=m&&m[1].toLowerCase();const c=k&&byKey[k];if(!c)return false;
+ if(!Q.includes(c)){$('qtype').value=typ(c);queue()}
+ open(k,true);$('map').scrollIntoView({behavior:'smooth',block:'start'});return true;
+}
+$('gof').addEventListener('submit',e=>{e.preventDefault();const v=$('goto').value;$('gomsg').textContent=go(v)?'':`No candidate or block “${v}”. Try an ID like E42 or A373, or a 15-digit block GEOID.`});
+async function copyText(t,btn){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e2){}a.remove()}
+ const o=btn.textContent;btn.textContent=ok?'Copied':'Copy failed';setTimeout(()=>btn.textContent=o,1400)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy],[data-blk],[data-k],[data-q]');if(!b)return;
+ if(b.dataset.copy!=null)copyText(b.dataset.copy,b);
+ else if(b.dataset.blk){setBk('e');showBlock(b.dataset.blk,true);$('map').scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(b.dataset.k)go(b.dataset.k);
+ else if(b.dataset.q){$('qtype').value=b.dataset.q;queue();$('map').scrollIntoView({behavior:'smooth',block:'start'})}});
 const label=c=>typ(c)=='e'?`${c[0].toUpperCase()} · ${VD(c[7])?VD(c[7])[0]+' · ':''}${c[8].area} m² · ${[c[8].fpx&&'footprint',c[8].lix&&'lidar',c[8].ms!=null&&'model'].filter(Boolean).join(', ')||'nothing else sees it'}`:`${c[0].toUpperCase()} · ${VD(c[7])?VD(c[7])[0]:'not AI-checked'}${c[8].area?' · '+c[8].area+' m²':''}${c[8].mo?' · model only':''}`;
 $('next').addEventListener('click',()=>{if(Q.length)open(Q[(qi+1)%Q.length][0],true)});
 $('prev').addEventListener('click',()=>{if(Q.length)open(Q[(qi-1+Q.length)%Q.length][0],true)});
-function open(k,fly){
+function open(k,fly){curK=k;
  const c=byKey[k];if(!c)return;qi=Q.indexOf(c);
  document.querySelectorAll('#qlist button').forEach(b=>b.setAttribute('aria-current',+b.dataset.i==qi));
  const cur=document.querySelector('#qlist button[aria-current=true]');if(cur)cur.scrollIntoView({block:'nearest'});
- if(fly)map.setView([c[3],c[2]],Math.max(map.getZoom(),17));
+ if(fly){map.setView([c[3],c[2]],Math.max(map.getZoom(),17));setHash(k.toUpperCase())}
  const I=c[8],R=c[7];
  if(hl)map.removeLayer(hl);hl=L.circleMarker([c[3],c[2]],{radius:28,color:'#fff',weight:2,fill:false,interactive:false}).addTo(map);
  const vd=VD(R);$('vbadge').hidden=!vd;if(vd){$('vbadge').textContent=vd[0];$('vbadge').style.background=vd[1]}
@@ -364,7 +441,16 @@ function open(k,fly){
  if(I.src&&t!='e')rows.unshift(['Footprint source',I.src]);
  if(I.road)rows.push(['On a mapped road','yes: most of these are bridges']);
  if(R)rows.unshift(['AI check',VD(R)[0]+(R.call=='likely home'||R.call=='home'||R.call=='dwelling'?'':' ('+(R.call=='none'?'no building':R.call)+')')+(R.note?': '+R.note:'')+(R.first&&R.first!=R.call?' (an earlier check said: '+R.first+')':'')]);
- $('vinfo').innerHTML=rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+ const x=X[k]||[];const kb=s=>`<button type="button" class="mini" data-k="${esc(s.toLowerCase())}">${esc(s)}</button>`;
+ const refs=[...new Set((x[2]||'').replace(/E911/g,'').match(/\b[ABEL]\d+\b/g)||[])];
+ if(x[2])rows.unshift(['Suggested action',esc(x[2])+(refs.length?' '+refs.map(kb).join(''):''),1]);
+ const ll=`${c[3]}, ${c[2]}`;rows.push(['Spot (lat, lon, WGS 84)',`${esc(ll)} <button type="button" class="mini" data-copy="${esc(ll)}">Copy</button>`,1]);
+ rows.push(['Census block (2020)',x[1]?`${esc(x[1])} <button type="button" class="mini" data-blk="${esc(x[1])}">Show block</button>`:'outside Martin County',1]);
+ if(x[0])rows.push(['Spot ID',x[0]+(x[5]?' (primary row)':' (not primary: count the primary row)')]);
+ if(x[3])rows.push(['Source ID',x[3]]);
+ if(x[6])rows.push(['FEMA primary occupancy',x[6]]);
+ if(x[4])rows.push(['Same building',x[4].split(';').map(kb).join(''),1]);
+ $('vinfo').innerHTML=rows.map(([a,b,h])=>`<dt>${esc(a)}</dt><dd>${h?b:esc(b)}</dd>`).join('');
  const V=c[6];
  $('views').innerHTML=VO.map(v=>`<div class="view"><canvas width="256" height="256" id="cv_${v}"></canvas><div>${esc(VN[v])}${V[v]&&V[v][1]?', looking '+esc(V[v][1])+(VO.filter(w=>V[w]&&V[w][1]===V[v][1]).length>1?' ('+{Fwd:'forward',Bwd:'backward',Left:'left',Right:'right'}[v]+' camera)':''):''}${V[v]?'':' · no image'}</div></div>`).join('');
  const im=new Image();im.onload=()=>VO.forEach((v,j)=>{if(V[v])draw($('cv_'+v),im,j,c,V[v][0])});im.src=`chips/${c[4]}.webp`;
@@ -376,17 +462,42 @@ function draw(cn,im,j,c,a){
  const poly=(r,col,w)=>{x.beginPath();r.forEach((p,i)=>{const q=P(p[0],p[1]);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.closePath();x.strokeStyle=col;x.lineWidth=w;x.stroke()};
  const dot=(lon,lat,col,r)=>{const q=P(lon,lat);x.beginPath();x.arc(q[0],q[1],r,0,7);x.fillStyle=col;x.fill()};
  x.lineJoin='round';
- if($('l_fp').checked)near(FP,f=>f.r[0],c,.002).forEach(f=>poly(f.r,'#ffe600',1.5));
- if($('l_li').checked)near(LI,f=>f.r[0],c,.002).forEach(f=>poly(f.r,'#ff8a00',2));
- if($('l_mo').checked)near(MO,f=>f.r[0],c,.002).forEach(f=>poly(f.r,'#3dff6e',2));
- if($('l_fe').checked)near(FE,f=>f,c,.002).forEach(f=>dot(f[0],f[1],'#41d3e6',3.5));
- near(AD,f=>f,c,.002).forEach(f=>dot(f[0],f[1],'#ff3030',3.5));
- const q=P(c[2],c[3]);x.beginPath();x.arc(q[0],q[1],14,0,7);x.strokeStyle='#ff4fd8';x.lineWidth=2.5;x.stroke();
+ if($('v_fp').checked)near(FP,f=>f.r[0],c,.002).forEach(f=>poly(f.r,'#ffe600',1.5));
+ if($('v_li').checked)near(LI,f=>f.r[0],c,.002).forEach(f=>poly(f.r,'#ff8a00',2));
+ if($('v_mo').checked)near(MO,f=>f.r[0],c,.002).forEach(f=>poly(f.r,'#3dff6e',2));
+ if($('v_fe').checked)near(FE,f=>f,c,.002).forEach(f=>dot(f[0],f[1],'#41d3e6',3.5));
+ if($('v_ad').checked)near(AD,f=>f,c,.002).forEach(f=>dot(f[0],f[1],'#ff3030',3.5));
+ if(!$('v_spot').checked)return;const q=P(c[2],c[3]);x.beginPath();x.arc(q[0],q[1],14,0,7);x.strokeStyle='#ff4fd8';x.lineWidth=2.5;x.stroke();
 }
-['l_fp','l_li','l_fe','l_mo'].forEach(id=>$(id).addEventListener('change',()=>{if(qi>=0)open(Q[qi][0],false)}));
+// view overlays have their own switches, separate from the map layers
+const VT=['v_spot','v_fp','v_fe','v_ad','v_li','v_mo'];const vre=()=>{if(curK)open(curK,false)};
+VT.forEach(id=>$(id).addEventListener('change',()=>{$('v_all').textContent=VT.some(i=>$(i).checked)?'Hide all':'Show all';vre()}));
+$('v_all').addEventListener('click',()=>{const on=!VT.some(i=>$(i).checked);VT.forEach(i=>$(i).checked=on);$('v_all').textContent=on?'Hide all':'Show all';vre()});
+let curK=null;
 // text sections are filled from summary.json so every number comes from the data
 function text(){
- $('figs').innerHTML=(S.figs||[]).map(f=>`<div class="fig"><div class="big${f.acc?' acc':''}">${esc(f.v)}</div><div>${esc(f.t)}</div></div>`).join('');
+ const b=S.bridge;
+ if(b){
+  const tr=(a,v,h,cl)=>`<tr${cl?` class="${cl}"`:''}><td>${a}</td><td class="n">${v}</td><td>${h}</td></tr>`,gr=t=>`<tr class="grp"><th colspan="3">${t}</th></tr>`;
+  $('bridge').innerHTML=`<thead><tr><th>Potential change to the MAF</th><th class="n">Housing units</th><th>How it was found</th></tr></thead><tbody>`+
+   tr('Census address list (MAF), August 2026',n(b.maf),`Census count file; ${n(b.ungeocoded)} not yet placed in a block`)+gr('Likely homes in free public data')+
+   tr('Homes at E911 address points',n(b.homes_at_points),`${n(b.points)} points less ${n(b.points_no_home)} the AI check found have no home`)+
+   tr('Homes with no address point: FEMA structures',n(b.adds_fema),'AI-checked home or likely home')+
+   tr('Homes with no address point: other building footprints',n(b.adds_footprint),'Not a FEMA structure; AI-checked')+
+   tr('Homes with no address point: lidar roofs',n(b.adds_lidar),'In no footprint or FEMA record; AI-checked')+
+   tr('Likely homes',n(b.likely_homes),'')+
+   tr('Likely homes minus the MAF',`<b>${sg(b.net)}</b>`,`About ${b.net_pct}% more than the MAF`,'tot')+gr('Possible deletes and corrections')+
+   tr('Blocks where the MAF has more units than likely homes',n(b.maf_higher_units),`In ${n(b.maf_higher_blocks)} blocks: deletes, or apartments and parks with one point for many units`)+
+   tr('Homes whose E911 point sits off the house',n(b.misplaced),`${n(b.misplaced_points)} points up to 100 m away: map-spot corrections, not adds`)+'</tbody>';
+  $('bridgen').textContent=`A net count, not a list: which units the MAF already holds can only be checked against the Title 13 address list LUCA participants receive. Left out, so the true figure could be higher: ${n(b.unclear)} spots the AI check called unclear, second homes sharing one address point, and buildings with several units. ${n(b.outside)} candidates just outside the county are left out too. Nothing here has been checked on the ground. Every line is the sum of the block list’s columns, plus the ${n(b.ungeocoded)} unplaced units in the MAF.`;
+  const wr=(q,t,v,h)=>`<tr><td><button type="button" data-q="${q}">${t}</button></td><td class="n">${n(v)}</td><td>${h}</td></tr>`;
+  $('work').innerHTML=`<thead><tr><th>List (opens in the map)</th><th class="n">Spots</th><th>What to do</th></tr></thead><tbody>`+
+   wr('add','Possible adds',b.adds,'Homes with no E911 point within 30 m. Check each against the Census list and your own records; add it if it is a home the list lacks.')+
+   wr('unc','Look closer',b.unclear,'The AI check could not tell: mostly small buildings under trees (cabin or shed?) and campers. Check parcel records or visit.')+
+   wr('pt','E911 points to check',b.points_no_home+b.misplaced_points,`${n(b.nobuilding)} points on no building and ${n(b.nonhome)} on something other than a home: possible deletes if the Census list has a unit there. ${n(b.misplaced_points)} more probably belong to a home nearby.`)+
+   wr('mv','Move E911 points',b.misplaced,`Homes whose E911 point sits up to 100 m away (${n(b.misplaced_points)} points). Fix where the unit sits rather than adding one.`)+'</tbody>';
+ }
+ if($('figs'))$('figs').innerHTML=(S.figs||[]).map(f=>`<div class="fig"><div class="big${f.acc?' acc':''}">${esc(f.v)}</div><div>${esc(f.t)}</div></div>`).join('');
  const LB=[['2020 Census housing units',4792],['Census address list, housing units (Aug 2026)',5162],['Address points (National Address Database)',6102],['Footprints 40 m² and up',6334],['FEMA residential structures',7152]];
  $('lbars').innerHTML=LB.map(([t,v],i)=>`<div><div class="lbl"><span>${t}</span><span>${n(v)}</span></div><div class="bar"><div style="width:${v/7152*100}%;background:${i==1?'var(--acc)':'#bdb4ad'}"></div></div></div>`).join('');
  $('bars').innerHTML=(S.bars||[]).map(b=>{const t=b.c.reduce((a,v)=>a+v,0);return `<div><div class="lbl"><span>${esc(b.t)}</span><span>${n(t)}</span></div><div class="bar">${b.c.map((v,i)=>v==0?"":`<div title="${esc(AT[i])}: ${n(v)}" style="width:${v/t*100}%;background:${AC[i]}"></div>`).join('')}</div></div>`}).join('');
@@ -394,10 +505,10 @@ function text(){
 }
 </script>
 <script>
-// CSV downloads: inside the Claude viewer, plain links can't save files, so use the downloads capability when it is offered
+// Downloads (CSV and zipped GeoPackage): inside the Claude viewer, plain links can't save files, so use the downloads capability when it is offered
 (async()=>{const links=[...document.querySelectorAll('a[data-dl]')];const cu=window.claude&&window.claude.use;if(!links.length||!cu)return;
  const dl=await window.claude.use('downloads');if(!dl)return;const txt={};
- const get=a=>txt[a.dataset.dl]||(txt[a.dataset.dl]=fetch(a.getAttribute('href')).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}));
+ const get=a=>txt[a.dataset.dl]||(txt[a.dataset.dl]=fetch(a.getAttribute('href')).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}));
  links.forEach(a=>{get(a).catch(()=>{});a.addEventListener('click',async e=>{e.preventDefault();
   try{await dl.save({filename:a.dataset.dl,data:await get(a)})}catch(err){if(err&&err.code!=='declined'){a.insertAdjacentText('afterend',' (download unavailable here)')}}})});
 })();

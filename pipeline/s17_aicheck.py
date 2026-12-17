@@ -1,6 +1,7 @@
-# Merge the full AI check (queues a and e) and summarise it by source agreement and census block.
-# Input:  W/aicheck/calls_*.csv (one per batch, from prompts/ai_check.md) or W/aicheck/calls_all.csv
-#         (for Martin, copy data/martin_ky/aicheck_calls.csv there).
+# Merge the full AI check (queues a and e, then b and l) and summarise it by source agreement and census block.
+# Input:  W/aicheck/calls_<i>.csv (a/e batches) or W/aicheck/calls_all.csv, plus W/aicheck/calls_bl_<i>.csv (b/l batches)
+#         or W/aicheck/calls_bl.csv, all from prompts/ai_check.md. For Martin, copy data/martin_ky/aicheck_calls.csv
+#         to calls_all.csv and data/martin_ky/aicheck_bl_calls.csv to calls_bl.csv.
 # Output: W/aicheck/calls_all.csv, a_calls.csv, e_calls.csv, block_homes.csv (GEOID20, eh = FEMA no-address
 #         structures called home or likely home, eu = called unclear). build_site.py reads calls_all and block_homes.
 import os, sys, glob, json
@@ -9,10 +10,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rlconfig import load, d, w
 
 C = load(); P = C.proj_crs; A_DIR = w(C, 'aicheck'); os.makedirs(A_DIR, exist_ok=True)
-fs = sorted(glob.glob(os.path.join(A_DIR, 'calls_[0-9]*.csv')))
-CA = pd.concat([pd.read_csv(f) for f in fs]) if fs else pd.read_csv(os.path.join(A_DIR, 'calls_all.csv'))
-CA = CA.drop_duplicates('key')
-K = pd.read_csv(os.path.join(A_DIR, 'keys_all.csv')) if os.path.exists(os.path.join(A_DIR, 'keys_all.csv')) else None
+fs = sorted(glob.glob(os.path.join(A_DIR, 'calls_[0-9]*.csv'))) or [os.path.join(A_DIR, 'calls_all.csv')]
+fs += sorted(glob.glob(os.path.join(A_DIR, 'calls_bl_[0-9]*.csv'))) or glob.glob(os.path.join(A_DIR, 'calls_bl.csv'))
+CA = pd.concat([pd.read_csv(f)[['key', 'call', 'model_outline', 'best_view', 'note']] for f in fs if os.path.exists(f)])
+CA = CA.drop_duplicates('key', keep='last')
+print('calls by queue:', CA.groupby(CA.key.str[0]).call.value_counts().unstack(fill_value=0).to_dict('index'))
+KF = [f for f in ('keys_all.csv', 'keys_bl.csv') if os.path.exists(os.path.join(A_DIR, f))]
+K = pd.concat([pd.read_csv(os.path.join(A_DIR, f)) for f in KF]) if KF else None
 if K is not None:
     miss = sorted(set(K.key) - set(CA.key))
     print('calls', len(CA), 'missing', len(miss), miss[:10])

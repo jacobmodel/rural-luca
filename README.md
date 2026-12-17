@@ -75,7 +75,24 @@ site can draw footprints, FEMA, lidar and model outlines on top.
 Review panels show the six views with all overlays. A vision-capable model reviews them using the instructions
 in `prompts/ai_check.md`. The calls are: home, likely home, unclear, non-home, or no building. Address spots also
 get a call on whether the nearest model outline is a real building. The rules are conservative: "home" needs
-clear residential cues.
+clear residential cues. In Martin every candidate was checked: queues a and e by one model, b and l by a second
+AI model with the same views and rules.
+
+### From calls to a worklist
+
+`site/exports.py` (step `exports`) turns the calls into one suggested action per candidate:
+
+- Candidates in queues e, b and l within 15 m of each other are one spot (`spot_id`). One row per spot is
+  `primary` (FEMA before footprint before lidar); the others say "Same building as …".
+- A home with no address point is a **possible add**; an unclear spot is **look closer**.
+- An address point with no home within 30 m is an **E911 point to check**: a possible delete if the Census list
+  has a unit there. If a possible add is within 100 m, the point probably belongs to it, and that home becomes a
+  **point move** instead of an add.
+- Candidates outside the county's 2020 blocks (lidar roofs and footprints just over a county or state line) are
+  marked and left out.
+
+Each block then gets: homes at address points (points less those with no home), plus possible adds, minus the
+Census units. The county figure is the sum over blocks less the Census units not yet placed in a block.
 
 ### LUCA comparison
 
@@ -94,22 +111,24 @@ a point on the wrong side of a block line.
   building by a footprint, lidar roof or the model.
 - **Model.** The model finds a building within 30 m of 347 of the 685 addresses with no footprint. For 53 of
   them, only the model sees a building.
-- **AI check.** Every spot in queues a and e was AI-checked (1,594 spots, `data/martin_ky/aicheck_calls.csv`);
-  queues b and l were sampled.
+- **AI check.** Every spot in all four queues was AI-checked: 1,594 a and e spots
+  (`data/martin_ky/aicheck_calls.csv`) and 1,040 b and l spots (`data/martin_ky/aicheck_bl_calls.csv`).
 
   | Queue | Checked | Home or likely home | Unclear | Not a home |
   |---|---|---|---|---|
   | a: address, no footprint | 685 of 685 | 311 | 66 | 308 (274 no building, 34 other) |
   | e: FEMA residential, no address | 909 of 909 | 405 | 307 | 197 (107 no building, 90 other) |
   | m: address, model-only building (part of a) | 53 of 53 | 13 | 16 | 24 |
-  | b: footprint, no address | 30 of 805 | 11 | 9 | 10 |
-  | l: lidar roof, no footprint or address | 30 of 235 | 13 | 4 | 13 |
+  | b: footprint, no address | 805 of 805 | 139 | 238 | 428 (156 no building, 272 other) |
+  | l: lidar roof, no footprint or address | 235 of 235 | 95 | 49 | 91 (2 no building, 89 other) |
 
   In queue e, agreement between sources is the best guide: 185 of the 265 structures that the footprints, lidar
   and model all see are homes (70%), against 17 of the 158 that none sees (11%). In queue a, 277 of the 359
   addresses with a FEMA structure nearby have a home, against 21 of the 308 with nothing within 30 m.
-  Two separate AI runs on 83 spots agreed on home or not at 67; the full check was the stricter. No call has been
-  checked on the ground or against county records.
+  Most b homes are also FEMA structures, and 55 of the 95 l homes are across the Tug Fork or another county line,
+  so b and l add few homes of their own (16 and 14). Two separate AI runs on 83 a and e spots agreed on home or not
+  at 67; on 60 b and l spots the second model agreed with an earlier check at 46 and was more cautious. No call has
+  been checked on the ground or against county records.
 
 - **Counts.**
 
@@ -120,16 +139,30 @@ a point on the wrong side of a block line.
   | FEMA residential structures | 7,152 |
   | 2020 Census housing units | 4,792 |
 
-- **Census gap.** Countywide there are 940 more address points than Census housing units, in all four tracts
-  and 9 of 10 block groups. Counting both lists the same way (less the 308 address points with no home, plus
-  the 405 FEMA structures that look like homes) the gap is about 1,040, with the 307 unclear calls left out.
-  390 of the 405 are in blocks where address points already equal or exceed the Census count. About 35 of them
-  have an address point with no home within 100 m, probably their own point placed at the road. This is a
-  gap between two lists, not a count of missing housing units; only the Title 13 address list LUCA
-  participants receive can confirm it.
-- **Downloads.** The site writes `candidates.csv` (2,634 queue rows covering about 2,050 distinct spots, with
-  block, coordinates, sources, nearest address and AI call) and `blocks.csv` (counts per block, largest gaps
-  first, with the ungeocoded units and a county total).
+- **Census gap.** On raw counts there are 940 more address points than Census housing units, in all four tracts
+  and 9 of 10 block groups. Counted the same way on both sides, block by block:
+
+  | | Housing units |
+  |---|---|
+  | Census address list (MAF), August 2026 | 5,162 (154 not yet placed in a block) |
+  | Homes at address points: 6,102 points less 276 with no home (243 on no building, 33 on something else) | 5,826 |
+  | Possible adds: homes with no address point (362 FEMA structures, 16 other footprints, 14 lidar roofs) | 392 |
+  | Likely homes | 6,218 |
+  | **Likely homes minus the MAF** | **+1,056 (about 20%)** |
+  | Blocks where the MAF is higher than likely homes | 292 units in 49 blocks |
+  | Homes whose address point sits up to 100 m away (point moves, not adds) | 30 (32 points) |
+
+  434 unclear spots are left out, as are second homes sharing one address point and buildings with several
+  units. 375 of the 392 adds are in blocks where address points already equal or exceed the Census count. This is
+  a gap between two lists, not a count of missing housing units; only the Title 13 address list LUCA participants
+  receive can confirm it.
+- **Downloads.** The `exports` step writes `candidates.csv` (2,634 queue rows, 2,057 spots: suggested action,
+  `spot_id` and `primary`, block GEOID as text, coordinates, AI call and note, and source IDs: FEMA `BUILD_ID` with
+  occupancy and image date, Overture building and address IDs, NAD UUID, a lidar roof ID), `blocks.csv` (348
+  blocks with any count; its columns sum to the table above) and `<name>_luca_review.zip`, a GeoPackage in
+  EPSG:4326 with candidates, their outlines, blocks and county totals. No street addresses are written. The page
+  turns the same numbers into a worklist (possible adds, look closer, E911 points to check, point moves), a
+  clickable block layer and a "go to an ID or block" box.
 
 The result files are in `data/martin_ky/`, described in `data/martin_ky/README.md`.
 
@@ -190,11 +223,14 @@ so a stopped run can be restarted.
 | `review` | `s16_review_sets.py`, `review_panels.py` | Review samples, AI-check batches and panels |
 | `aicheck` | `s17_aicheck.py` | Merges the AI-check batches; homes per census block for the site |
 | `site` | `site/build_site.py` | Sprite sheets and map data; writes `out/<name>/site/` |
+| `review_bl` | `s16_review_sets.py aicheck_bl`, `review_panels.py` | AI-check batches and panels for queues b and l (after `site`) |
+| `exports` | `site/exports.py` | Suggested actions, spots, block counts; `candidates.csv`, `blocks.csv`, GeoPackage zip |
 
 The checks themselves are not automated. Give each batch of panels to a vision-capable model with
-`prompts/ai_check.md` and save its CSV to `work/aicheck/calls_<N>.csv`. Then run the `aicheck` and `site` steps
-again. To rebuild the Martin site without redoing the check, copy `data/martin_ky/aicheck_calls.csv` to
-`work/aicheck/calls_all.csv`.
+`prompts/ai_check.md` and save its CSV to `work/aicheck/calls_<N>.csv` (b and l batches: `calls_bl_<N>.csv`).
+Then run the `aicheck`, `site` and `exports` steps again. To rebuild the Martin site without redoing the check,
+copy `data/martin_ky/aicheck_calls.csv` to `work/aicheck/calls_all.csv` and `data/martin_ky/aicheck_bl_calls.csv`
+to `work/aicheck/calls_bl.csv`.
 
 Other tools:
 
@@ -265,7 +301,7 @@ Under `out/<name>/`:
   per-tile lidar JSONL, `addr_scored.gpkg`, `bldg40_scored.gpkg`, `blocks_cmp.gpkg`, `luca_cmp.json`);
 - `work/`: scored layers, queues (`cand_*.csv`), model output (`det/`), chips, review sets and panels, AI-check
   batches and calls, the basemap and `stats.json`;
-- `site/`: the static site.
+- `site/`: the static site, with the downloads in `site/data/`.
 
 Image chips, panels, sprite sheets and basemap tiles are made again from the sources, not stored in the
 repository. `SOURCES.md` says how.
@@ -293,8 +329,8 @@ SOURCES.md                  every data source, with URLs, vintages and licences
 - **An address point is not a home.** NAD includes addresses for empty lots, utilities and duplicates.
 - **LUCA counts are units in the Census address list, by block.** They are not structures. The comparison is
   only meaningful in aggregate.
-- **The AI check has not been compared with field visits or county records** in Martin. Queues a and e were
-  checked in full; the b and l samples are small (30 spots) and their rates are rough. About a third of queue e
+- **The AI check has not been compared with field visits or county records** in Martin. Every queue was
+  checked in full, b and l by a second model that was more cautious than the first. About a third of queue e
   is "unclear", mostly small buildings in woods that could be a cabin or a shed.
 - **Second units on one lot are missed.** A home within 30 m of an existing address point counts as found, so a
   second mobile home or unit sharing an address is not flagged.
@@ -318,8 +354,8 @@ The pilot's thresholds were kept exactly. These are the ones that might need cha
 - **Two address counts.** The block counts include every address point in the download box (6,102). The queues
   use only points inside the county polygon (6,098).
 - **Excess over LUCA** (`s07`, `s14`) sums only the blocks where a source beats LUCA. Blocks where LUCA is higher
-  are ignored, so it is larger than the net difference (1,390 against 1,094 in Martin's blocks). The site and
-  `blocks.csv` use the net difference and give the ungeocoded units and a county total.
+  are ignored, so it is larger than the net difference (1,390 against 1,094 in Martin's blocks). The site,
+  `blocks.csv` and the summary table use the net difference per block, less the ungeocoded units.
 - **The road filter** only flags roofs. It uses a 4 m buffer around road centrelines, and the road classes
   include `track`, `service` and `unknown`. It can catch homes right beside a road and miss wide bridges.
 - **Lidar sizes.** Roofs of 30 m² and up are kept, but queue l needs 40 m². The roof rule also drops anything
