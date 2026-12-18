@@ -15,7 +15,7 @@ await p.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true
 // worklist queues, the go-to box and the block panel
 for(const v of ['add','unc','pt','mv']){await p.selectOption('#qtype',v);await p.waitForTimeout(300);res[v]=await p.$$eval('#qlist li',l=>l.length);}
 res.bridge=await p.$$eval('#bridge tr',t=>t.length);
-// possible adds in review order (after s18_adds.py rank): the first label starts "1. ", the viewer shows the score
+// possible adds in review order (after step rank or tags): the first label starts "1. ", the viewer shows the score
 await p.selectOption('#qtype','add');await p.waitForTimeout(300);res.addFirst=await p.textContent('#qlist li');
 await p.click('#qlist li');await p.waitForTimeout(3000);res.addInfo=(await p.textContent('#vinfo')).match(/Review priority.{0,80}/)?.[0]||'(no review order)';
 await p.fill('#goto','e42');await p.click('#gof button');await p.waitForTimeout(800);res.goto=await p.textContent('#vtitle');

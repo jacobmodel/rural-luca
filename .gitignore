@@ -8,6 +8,8 @@ out/
 *.tiff
 *.laz
 *.las
+# statewide downloads shared by every county (indexes, listings, TIGER blocks)
+cache/
 # model weights
 models/
 *.pth
