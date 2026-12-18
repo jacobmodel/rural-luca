@@ -84,12 +84,11 @@ def load(county=None, out_dir=None):
     table = counties(raw['state_fips'])
     if 'fips' not in raw: raw['fips'] = fips_of(raw.get('county_fips') or county, table)
     C = _wrap(raw); C.CONFIG = path
-    _derive(C, table[C.fips])
-    if out_dir: C.OUT = os.path.abspath(out_dir)
+    _derive(C, table[C.fips], out_dir)
     return C
 
 
-def _derive(C, row):
+def _derive(C, row, out_dir=None):
     C.county_fips = C.fips[2:]
     C.setdefault('county_name', row['name'])
     short = C.county_name.removesuffix(' County')
@@ -102,7 +101,7 @@ def _derive(C, row):
     C.FT = geo.UNITS_PER_M[C.proj_unit]
     C.M_PER_UNIT = 1 / C.FT
     out = C.out_dir.format(name=C.name)
-    C.OUT = out if os.path.isabs(out) else os.path.join(ROOT, out)
+    C.OUT = os.path.abspath(out_dir) if out_dir else out if os.path.isabs(out) else os.path.join(ROOT, out)
     C.CACHE = C.cache_dir if os.path.isabs(C.cache_dir) else os.path.join(ROOT, C.cache_dir)
     C.census.luca_dir = C.census.luca_dir.format(state_fips=C.state_fips)
     C.census.luca_url = C.census.luca_url or C.census.luca_dir + geo.luca_file(C.fips)
