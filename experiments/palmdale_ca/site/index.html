@@ -181,14 +181,16 @@ button:focus-visible,.card:focus-visible{outline:3px solid #0a5cff;outline-offse
   <p id="est"></p>
 
   <h2>The county's own imagery</h2>
-  <p>The map and the first view of each unit use the county's 2023 4-inch orthophoto (LARIAC7), from the county's public aerial basemap. The AI calls were made on NAIP at 60 cm, which blurs a guest house into a shed, plus lidar. A second AI pass on the 4-inch photo then marked which building is the possible missing unit: buildings on the parcel with no address point were numbered, and the check picked the extra dwelling or pinned one with no outline (often a trailer or mobile home). Of 374 adds it saw the dwelling on 283, was unsure on 80 and saw none on 11; those 11 carry a caution. Re-running the check on the 4-inch photo, and on LARIAC's four-way obliques, would settle most of the "possible" and "check" calls, as the 3-inch obliques did in the Martin County, Kentucky pilot.</p>
+  <p>The map and the first view of each unit use the county's 2023 4-inch orthophoto (LARIAC7), from the county's public aerial basemap.</p>
+  <p id="recheck"></p>
+  <p>LARIAC's four-way obliques would settle more of the remaining "possible" and "check" calls, as the 3-inch obliques did in the Martin County, Kentucky pilot.</p>
 
   <h2>Limits</h2>
   <ul class="small" style="font-size:15px;max-width:70ch">
     <li>County records are not the Census list. A unit missing from the county's address points may already be on the Census list through the Postal Service; that is why only units in blocks where the Census count does not exceed the county's are counted. Exact LUCA adds need the Census address list itself, which LUCA participants receive.</li>
     <li>Rule B covers 3,315 parcels; 400 were checked at random, so its share of the estimate is the roughest part.</li>
     <li>ADU and new-home permits come from LA County's EPIC-LA (unincorporated land) and from the state housing reports (HCD Annual Progress Report, Table A2) for both the city and the county, 2018–2025.</li>
-    <li>The AI calls are made from 60 cm photos and lidar, often with low confidence. They rank and filter the work; a reviewer decides.</li>
+    <li>The AI calls are made from aerial photos and lidar, some with low confidence. They rank and filter the work; a reviewer decides.</li>
     <li>County permits cover unincorporated areas only; Palmdale city permits were not used.</li>
     <li>Street addresses are left off this page on purpose; each parcel's location and Assessor number are in the county data.</li>
   </ul>
@@ -254,7 +256,7 @@ function candbox(p){const v=VEC[p.key];if(!v)return'';
  miss.push('no address point');if((p.asr_units||0)<(p.dwellings||1))miss.push(p.asr_units?`the Assessor lists ${p.asr_units} unit${p.asr_units==1?'':'s'} for ${p.dwellings} dwellings`:'no Assessor unit');
  if(!C.length&&pin)miss.push('not in any building record');
  const sen=`${n>1?`${n} marked. `:''}${have.length?`Has ${have.join(' and ')}; `:'In no building record; '}${miss.join(', ')}.`;
- const seen=ai.seen==='yes'?`2023 photo: ${esc(ai.why||'')}`:ai.seen==='no'?`<b>Caution:</b> the sharper 2023 photo shows no extra dwelling. ${esc(ai.why||'')}`:ai.seen==='unsure'?`2023 photo unclear: ${esc(ai.why||'')}`:'Marked by rule: buildings on the parcel with no address point.';
+ const seen=v.src==='check'?`Marked by the 4-inch photo check.`:'Marked by rule: buildings on the parcel with no address point.';
  const ck=YN('n','Address point','none on it')+YN((p.asr_units||0)<(p.dwellings||1)?'n':'y','Assessor unit',`${p.asr_units||0} on the parcel, ${p.dwellings??'?'} dwelling${p.dwellings==1?'':'s'} seen`)+
   YN(any(b=>b.t==='outline')?'y':'n','Building outline, 2020',any(b=>b.t==='lidar')?'built after 2020?':'')+YN(any(b=>b.f)?'y':'n','FEMA residential structure')+
   YN(any(b=>b.t==='lidar')?'y':'u','New roof since 2020',any(b=>b.t==='lidar')?'in 2023 lidar, not in the 2020 outlines':'no: already in the 2020 outlines')+YN(pm.length?'y':(p.in_city?'u':'n'),'ADU or new-home permit',pm.length?esc(pmt.join('; ')):p.in_city?'none in the city\'s state reports':'none found');
@@ -275,7 +277,7 @@ function go(i,fly=true){
   <dt>Flagged by</dt><dd>${leads}</dd>
   ${p.census_le_county===false?'<dt>Census</dt><dd>Block count already above county records: may be listed</dd>':''}
   ${p.flag?`<dt>Note</dt><dd>${esc(p.flag)}: verify by hand</dd>`:''}</dl>
-  <div class="note">First check (60 cm NAIP and lidar): ${esc(p.note)}</div>
+  <div class="note">${esc(p.note)}</div>${p.note1?`<p class="small">Earlier check on 60 cm NAIP: ${esc(p.action1==='add'?(p.lived1>=4?'likely add':'possible add'):p.action1||'')}. ${esc(p.note1)}</p>`:''}
   <p class="small"><a href="https://lacounty.maps.arcgis.com/apps/mapviewer/index.html?webmap=34224d8a27c142cf825c4187185c33fe&amp;center=${p.lon},${p.lat}&amp;level=19" target="_blank" rel="noopener">Open this spot in the county's map</a> (opens on the county's site)</p>`;
   if(fly&&map)map.flyTo([p.clat??p.lat,p.clon??p.lon],Math.max(map.getZoom(),13.5),{duration:.5});
   if(map){if(go.ring)go.ring.remove();go.ring=L.circleMarker([p.clat??p.lat,p.clon??p.lon],{radius:13,color:'#fff',weight:3,fill:false}).addTo(map)}
@@ -396,10 +398,13 @@ function methods(){
   const RD={A:'it has a building (house-size structure, 60 m² outline or new lidar roof) but no address point and no Assessor unit',B:'it has more house-size structures than known units (homes and mobile homes only)',C:'it has a finaled or issued ADU or new-home permit without a matching address point (unincorporated only)',D:'it has a 2023 lidar roof of 50 m²+ not in the 2020 outlines, and already has a known unit'};
   $('rules').innerHTML=['A','B','C','D'].map(l=>`<tr><td><b>${l}</b></td><td>${RD[l]}</td><td class="n">${fmt(BL[l].parcels)}</td><td class="n">${fmt(BL[l].checked)}</td></tr>`).join('');
   $('lnew').textContent=fmt(S.lidar_new);
-  $('chk').textContent=`All parcels flagged by A, C and D were checked, with a random 400 of the ${fmt(BL.B.parcels)} flagged by B: ${fmt(S.n_checked)} parcels in all. Six AI agents looked at three views of each (photo, photo with records drawn on, lidar height) and counted the dwellings on the parcel, then compared that with its known units. Six large sites called as 8 to 95 extra units (apartment complexes, mobile home parks, a lot of modular boxes) were moved to "check": their units are probably listed already. Two possible deletes on a school and a water park were dropped. The extra units called adds, by type:`;
+  $('chk').textContent=`All parcels flagged by A, C and D were checked, with a random 400 of the ${fmt(BL.B.parcels)} flagged by B: ${fmt(S.n_checked)} parcels in all. AI agents looked at each parcel on the county's 4-inch photo with its buildings numbered, beside the May 2024 NAIP photo and the lidar height, counted the dwellings on the parcel, compared that with its known units and marked the extra dwelling. ${fmt(P.filter(p=>p.flag).length)} large sites called as 5 or more extra units (apartment complexes, mobile home parks) were moved to "check": their units are probably listed already. The extra units called adds, by type:`;
   const T=S.types,tm=Math.max(...Object.values(T));
   $('typerows').innerHTML=Object.entries(T).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row"><span>${esc(k)}</span><span class="t"><span style="width:${100*v/tm}%"></span></span><em>${fmt(v)}</em></div>`).join('');
-  const h=S.head;
+  const h=S.head,M=S.moves||{},nm={likely:'likely add',possible:'possible add',check:'check','no action':'no action'};let tot=0,ch=0;const fl={};
+  for(const t2 in M)for(const t1 in M[t2]){const n=M[t2][t1]||0;tot+=n;if(t1!==t2){ch+=n;fl[t1+'>'+t2]=n}}
+  const top=Object.entries(fl).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,n])=>{const[a,b]=k.split('>');return`${fmt(n)} from ${nm[a]} to ${nm[b]}`}).join(', ');
+  if(S.head1)$('recheck').textContent=`The first AI check used NAIP at 60 cm, which blurs a guest house into a shed. Every checked parcel was then checked again on the 4-inch photo, which changed the call on ${fmt(ch)} of ${fmt(tot)} parcels (largest moves: ${top}). The headline went from about ${fmt(S.head1.likely)} likely and ${fmt(S.head1.possible)} possible missing homes to about ${fmt(h.likely)} and ${fmt(h.possible)}. The check also marks which building is the extra dwelling, or pins one with no outline (often a trailer or mobile home).`;
   $('est').textContent=`Checked parcels called adds hold ${fmt(S.est_raw.likely)} likely and ${fmt(S.est_raw.possible)} possible extra units. Each sampled B-only parcel stands for about 8 parcels in its area (city or unincorporated), so the sample scales to about ${fmt(S.est.likely)} likely and ${fmt(S.est.possible)} possible. Keeping only units in blocks where the Census count is at or below the county's count (where the Census list cannot already hold them) leaves about ${fmt(h.likely)} likely and ${fmt(h.possible)} possible. About ${fmt(S.juris.uninc.likely/S.est.likely*100)}% of the likely units are in unincorporated areas.`;
 }
 

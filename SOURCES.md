@@ -29,6 +29,12 @@ never downloaded whole: they are read in windows from cloud-optimised files.
 | 13 | KyFromAbove Phase 3 DEM | `indexes`, `buildable` (optional) |
 | 14 | ESA WorldCover 2021 | `buildable` (optional) |
 | 15 | Census 2020 gazetteer (counties) | `configs/ky_counties.csv` |
+| 16 | LA County eGIS: address points, building outlines 2020, parcels, EPIC-LA permits | Palmdale pilot `fetch.py` |
+| 17 | LA County 2023 orthophoto (LARIAC7), from the county's public aerial basemap | Palmdale pilot `county_views.py`, `county_base.py` |
+| 18 | USGS 3DEP lidar, CA_LosAngeles_1_B23 (EPT) | Palmdale pilot `lidar_ept.py`, `ndsm.py` |
+| 19 | California HCD Housing Element APR, Table A2 | Palmdale pilot `apr.py` |
+| 20 | LA County DRP unincorporated planning areas | Palmdale pilot `area.py` |
+| 21 | TIGER/Line 2020 places, California | Palmdale pilot `area.py` |
 
 ## 1. Overture Maps
 
@@ -196,6 +202,53 @@ never downloaded whole: they are read in windows from cloud-optimised files.
   Kentucky rows only, saved as `configs/ky_counties.csv` (FIPS, name, land area, interior point). It gives each
   county's name, UTM zone and the size of the box used by `plan --check-remote`.
 - **Licence:** public domain. Credit US Census Bureau.
+
+## 16. LA County eGIS layers (Palmdale pilot)
+
+- **Publisher:** County of Los Angeles, eGIS.
+- **Location:** ArcGIS Online feature services under
+  `https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services`: `eGIS_Addressing_ADDRESS_POINTSv2` (CAMS
+  address points), `Countywide_Building_Outlines_(2020)` (layers 0 and 1), `LA_County_Parcels_(Public)` and
+  `EPIC-LA_Case_History_view` (unincorporated building permits). Street-name fields are not requested.
+- **Licence:** LA County eGIS Terms of Use. Credit County of Los Angeles.
+
+## 17. LA County 2023 orthophoto (LARIAC7, Palmdale pilot)
+
+- **Publisher:** County of Los Angeles (LARIAC program), served through the county's public aerial basemap web map
+  (ArcGIS item `34224d8a27c142cf825c4187185c33fe`, "for use as a basemap for mapping applications").
+- **Location:** WMTS tiles at `https://svc.pictometry.com/Image/BCC27E3E-766E-CE0B-7D11-AA4760AC43ED/wmts/PICT-LARIAC7--KCrSFBeqgG/default/GoogleMapsCompatible/{z}/{x}/{y}.png`
+  (`LARIAC_URL` overrides it). Tiles load anonymously, with no referrer.
+- **Vintage:** 2023, 4-inch.
+- **Licence:** LA County eGIS Terms of Use. Credit County of Los Angeles, LARIAC.
+
+## 18. USGS 3DEP lidar, CA_LosAngeles_1_B23 (Palmdale pilot)
+
+- **Publisher:** US Geological Survey.
+- **Location:** `https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_LosAngeles_1_B23/ept.json`, read in
+  windows with PDAL.
+- **Vintage:** 2023.
+- **Licence:** US public domain. Credit USGS 3DEP.
+
+## 19. California HCD Housing Element Annual Progress Report, Table A2 (Palmdale pilot)
+
+- **Publisher:** California Department of Housing and Community Development.
+- **Location:** data.ca.gov CKAN `datastore_search`, resource `fe505d9b-8c36-42ba-ba30-08bc4f34e022`, filtered to
+  `JURIS_NAME` PALMDALE and LOS ANGELES COUNTY. Street-address fields are not kept.
+- **Licence:** as stated on data.ca.gov for the dataset. Credit California HCD.
+
+## 20. LA County DRP unincorporated planning areas (Palmdale pilot)
+
+- **Publisher:** County of Los Angeles, Department of Regional Planning.
+- **Location:** `UNINCORPORATED_Areas_by_DRP_Planning_Area` feature service (same ArcGIS host as 16).
+- **Licence:** LA County eGIS Terms of Use.
+
+## 21. TIGER/Line 2020 places, California (Palmdale pilot)
+
+- **Publisher:** US Census Bureau. File `tl_2020_06_place.zip`, saved as `$R/dl/place06.zip`.
+- **Licence:** US public domain.
+
+**USDOT NAD in California.** NAD (2) holds no address points in California, so the Palmdale pilot has no NAD
+layer; county address points (16) stand in for it.
 
 ## Imagery that is not stored in the repo
 
