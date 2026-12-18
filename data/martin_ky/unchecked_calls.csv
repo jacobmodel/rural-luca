@@ -1,0 +1,401 @@
+key,call,extra_homes,units,same_building_dots,best_view,note
+u0,home,0,1,0,ortho,brick-red roof house with driveway
+u1,home,0,1,0,ortho,large house with pool and paved drive
+u2,likely home,0,1,0,oblique,small building in woods with vehicle beside
+u3,home,0,1,0,ortho,house beside another house; paved lot
+u4,unclear,0,,0,ortho,dark-roofed structure beside concrete pad; use unclear
+u5,home,0,8,2,oblique,apartment building with parking lot
+u6,home,0,1,0,ortho,house on curved paved drive
+u7,unclear,0,,0,ortho,derelict structure hidden in woods
+u8,no building,0,,0,ortho,"empty grass field, outline only"
+u9,likely home,0,1,0,oblique,long trailer in woods with vehicle
+u10,home,0,1,0,oblique,mobile home beside road with vehicle
+u11,unclear,0,,0,ortho,ring in woods; building about 25 m away hidden
+u12,home,0,1,0,ortho,small house in town lot
+u13,home,0,1,0,ortho,gray-roofed house with yard and drive
+u14,likely home,0,1,0,oblique,trailer by road in cluttered lot
+u15,likely home,0,1,0,ortho,dark-roofed cabin-like house in woods
+u16,no building,0,,0,ortho,open field; only camper and sheds farther off
+u17,home,0,1,0,ortho,small house in yard
+u18,likely home,0,2,0,ortho,apartment-style buildings with parking and playground
+u19,home,0,1,0,ortho,large brown-roof house with drive
+u20,home,0,1,0,ortho,long brown-roof house with vehicles and yard
+u21,no building,0,,0,ortho,"open grass hillside, no structure"
+u22,home,0,1,0,ortho,long dark-roof house with paved drive
+u23,no building,0,,0,ortho,bare yard and drive; sheds and houses farther off
+u24,likely home,0,1,0,oblique,mobile home in woods on dirt drive
+u25,likely home,0,1,0,oblique,trailer in woods with vehicles and clutter
+u26,no building,0,,0,ortho,"cleared dirt lot, building gone"
+u27,unclear,0,,0,ortho,tiny shed-like structure beside larger commercial building
+u28,likely home,0,1,0,oblique,trailer in woods with debris and dirt track
+u29,home,0,1,1,ortho,house on hillside; ring on edge of it
+u30,home,0,1,0,ortho,red-roof house with paved drive
+u31,home,0,1,0,ortho,large gray-roof house with outbuilding and yard
+u32,home,0,1,1,ortho,long red-roof house with pool and drive
+u33,home,0,1,0,oblique,mobile home with cars and yard
+u34,home,0,1,0,ortho,mobile home with gravel lot and vehicles
+u35,home,0,1,0,ortho,house in woods on looping drive
+u36,likely home,0,1,0,oblique,small structure by yard; house to north has own point
+u37,likely home,0,1,0,ortho,mobile home in roadside row
+u38,unclear,0,,0,ortho,overgrown ruin or shed in brush
+u39,no building,0,,0,ortho,wooded slope with no clear structure
+u40,home,0,1,0,ortho,house with paved drive and yard
+u41,likely home,0,1,0,oblique,trailer in woods with vehicles and clutter
+u42,home,0,1,0,ortho,house on slope with drive and vehicles
+u43,likely home,0,1,0,ortho,long dark-roof mobile home on slope
+u44,likely home,0,1,0,ortho,narrow trailer in woods beside road
+u45,home,0,1,0,oblique,mobile home with clutter and trampoline
+u46,home,0,1,0,ortho,long house with vehicles and gravel drive
+u47,no building,0,,0,ortho,"grass lot; burned collapsed ruin beside, no intact building"
+u48,home,0,1,0,ortho,mobile home in trailer park
+u49,home,0,1,0,ortho,house in woods above road
+u50,no building,0,,0,ortho,"wooded roadside, no structure under ring"
+u51,home,0,1,0,ortho,mobile home with gravel drive; ring on driveway
+u52,home,0,1,0,ortho,brown-roof house with drive and yard
+u53,home,0,1,0,ortho,small house in woods with satellite dish
+u54,home,0,1,0,ortho,long mobile home with truck and sheds
+u55,unclear,0,,0,ortho,small cabin or shed-like building beside hillside
+u56,home,0,1,0,ortho,house with paved drive in trees
+u57,no building,0,,0,ortho,open yard and woods; only tanks and sheds nearby
+u58,home,0,1,1,ortho,green-roof house; ring on yard beside it
+u59,likely home,0,1,0,ortho,narrow trailer in woods on looping drive
+u60,likely home,0,1,0,ortho,mobile home on slope with junk around
+u61,home,0,1,0,ortho,green-roof house with yard and vehicles
+u62,home,0,1,0,ortho,house beside road with vehicle
+u63,likely home,0,1,0,ortho,ring on drive end; house about 25 m south
+u64,likely home,0,1,1,oblique,ring on lane; house south has its own point
+u65,home,0,1,0,ortho,long dark-roof house with driveway
+u66,home,0,1,0,oblique,mobile home with camper and vehicles; ring in woods beside
+u67,unclear,0,,0,ortho,large flat bare roof or slab beside gravel
+u68,unclear,0,,0,ortho,mixed-roof long building with parked cars on gravel
+u69,home,0,1,0,ortho,long dark-roof house with outbuildings
+u70,likely home,0,1,0,ortho,"trailer beside road in woods, no vehicle"
+u71,home,0,1,0,ortho,house in row with yard and fence
+u72,home,0,1,0,oblique,mobile home with cars and clutter
+u73,home,0,1,0,oblique,white-roof house with yard and tanks
+u74,likely home,0,1,0,ortho,"mobile home in row, no vehicle seen"
+u75,home,0,1,0,ortho,house with lane and yard
+u76,likely home,0,1,0,ortho,long mobile home beside road
+u77,no building,0,,1,ortho,ring in brush; only collapsed ruin 30 m away
+u78,home,0,1,0,ortho,house with drive and mowed yard
+u79,home,0,1,0,oblique,trailer in cluttered wooded yard with vehicles
+u80,home,0,1,0,ortho,brown-roof house with yard beside cemetery
+u81,likely home,0,1,0,ortho,low dark-roof building with parked cars; ring in woods
+u82,likely home,0,1,0,ortho,dark-roof house shaded by trees in woods
+u83,home,0,1,0,ortho,multi-gable house with paved drive and vehicles
+u84,home,0,1,0,ortho,house with drive on hillside lot
+u85,no building,0,,0,ortho,"rubble patch on slope, no intact building"
+u86,likely home,0,1,0,ortho,long trailer in woods; ring at small shed end
+u87,home,0,1,0,ortho,house in woods with white vehicle
+u88,home,0,1,0,ortho,house on gravel drive on hillside
+u89,unclear,0,,0,ortho,"silver-roof building in loop drive, may be shed or cabin"
+u90,home,0,1,0,ortho,house with tarped roof and drive
+u91,unclear,0,,0,ortho,long rusty-roof structure on steep slope
+u92,home,0,1,0,ortho,house with paved drive and pool
+u93,likely home,0,1,0,oblique,"trailer in woods, no vehicle; ring just north"
+u94,home,1,1,0,ortho,house with trucks and dirt yard; second house south without point
+u95,likely home,0,1,0,ortho,small gray-roof house beside road
+u96,home,0,1,0,ortho,red-roof house with vehicles and drive
+u97,home,0,1,0,ortho,house with gravel yard and vehicles
+u98,home,0,1,0,ortho,mobile home beside road with vehicles
+u99,home,0,1,0,ortho,"house with trampoline, cars and drive"
+u100,home,0,1,0,ortho,house beside road with driveway and neighbor house
+u101,home,0,1,0,ortho,mobile home with vehicles and gravel drive
+u102,unclear,0,,0,ortho,large gray-roof long building with campers; could be shop or home
+u103,home,0,1,0,ortho,gray-roof house with dirt driveway and yard
+u104,no building,0,,0,ortho,"foundation or rubble in woods, no roof"
+u105,likely home,0,1,0,ortho,small dark-roof house beside road partly shaded
+u106,home,0,1,0,oblique,"house with lawn, trampoline and drive"
+u107,home,0,1,0,oblique,mobile home in park with vehicles
+u108,home,0,1,0,oblique,dark-roof house beside road and driveway
+u109,likely home,0,1,0,oblique,long mobile home in trailer park beside paved road
+u110,home,0,1,0,ortho,small house with drive and neighbors
+u111,no building,0,,0,ortho,"open field, no structure near ring"
+u112,unclear,0,,0,ortho,small dark structure under trees in woods
+u113,home,0,1,0,ortho,long mobile home with vehicles and drive
+u114,home,0,1,0,ortho,gray-roof house on slope with driveway
+u115,home,0,1,0,ortho,house beside road with parking and outbuildings
+u116,home,0,1,0,oblique,mobile home among cluttered trailers with vehicles
+u117,no building,0,,0,ortho,empty lawn under footprint
+u118,home,0,1,0,ortho,town house with yard among neighboring houses
+u119,home,0,1,0,oblique,"gray-roof house on lawn, point off to side"
+u120,unclear,0,,0,ortho,narrow dark structure in dense woods
+u121,unclear,0,,0,ortho,gray-roof building with additions near park and parking
+u122,home,0,8,0,ortho,apartment building with parking lot
+u123,likely home,0,1,0,ortho,small house with tarps and clutter beside gravel road
+u124,home,0,1,0,ortho,gray-roof house with trampoline and yard
+u125,home,0,1,0,ortho,dark-roof house with cluttered yard
+u126,no building,0,,0,ortho,wooded slope with road and debris only
+u127,likely home,0,1,0,ortho,small house in woods partly hidden
+u128,home,0,1,0,ortho,large new house with paved drive
+u129,unclear,0,,0,ortho,dilapidated small structure in woods
+u130,home,0,1,0,oblique,small orange-roof house at road junction
+u131,home,0,1,0,oblique,dark-roof house with yard and trees
+u132,likely home,0,1,0,oblique,"point off the house; small house beside, no own dot"
+u133,home,0,1,0,ortho,gray-roof house with yard and neighbors
+u134,home,0,1,0,ortho,long mobile home with drive in woods
+u135,home,0,1,0,ortho,orange-roof house with outbuildings and drive
+u136,home,0,1,0,ortho,gray-roof house with yard among neighbors
+u137,home,0,1,0,ortho,house with yard and outbuildings
+u138,home,0,1,0,ortho,long metal-roof house with drive and clutter
+u139,likely home,0,1,0,oblique,point off the house; small light-roof house in woods by road
+u140,home,0,1,0,ortho,dark-roof house with yard and garden
+u141,likely home,0,1,0,ortho,point off the house; small outbuilding at drive beside houses
+u142,home,0,1,0,ortho,point off the house; house across lawn has no own dot
+u143,likely home,0,1,0,ortho,"small white building with gravel, partly shaded"
+u144,home,0,1,0,ortho,large white-roof house with additions and parked cars
+u145,home,0,1,0,ortho,"house with hot tub, paved drive and cars"
+u146,home,0,1,0,ortho,dark-roof house on hillside with driveway
+u147,home,0,1,0,ortho,dark-roof house with yard and drive
+u148,likely home,0,1,0,ortho,small green-roof house or cabin on dirt drive
+u149,likely home,0,1,0,oblique,"long mobile home beside road, no vehicle visible"
+u150,likely home,0,1,0,ortho,mobile home in woods with yard debris
+u151,unclear,0,,0,ortho,small tan-roof structure with tub and debris on slope
+u152,likely home,0,1,0,ortho,point off the house; red-roof house up lane has no own dot
+u153,likely home,0,1,0,ortho,small gray building in field with gravel drive
+u154,likely home,0,1,0,oblique,"gabled white building with gravel lot, house or small church"
+u155,home,0,1,0,ortho,red-roof house beside road with outbuilding
+u156,home,0,1,0,ortho,house in shade with deck and yard
+u157,home,0,1,0,ortho,"brown-roof house with pool, paved drive and yard"
+u158,likely home,0,1,0,oblique,small green-roof house or cabin among trees
+u159,no building,0,,0,ortho,"wooded spot under footprint, no structure visible"
+u160,likely home,0,1,0,ortho,small shed; house beside it has no other point
+u161,home,0,1,0,ortho,mobile home beside road with drive
+u162,likely home,0,1,0,ortho,small brown-roof house among commercial lots
+u163,unclear,0,,0,ortho,"long white-roof structure in field, mobile home or storage"
+u164,home,0,1,0,ortho,"house with decks, tanks and yard beside road"
+u165,home,0,1,0,ortho,brown-roof house beside gravel drive with vehicle
+u166,home,0,1,0,ortho,gray-roof house with patio and yard
+u167,non-home,0,,0,ortho,metal-roof shop in storage yard with equipment
+u168,likely home,0,1,0,ortho,white-roof mobile home in woods beside gravel road
+u169,unclear,0,,0,ortho,small dark rustic structure in woods
+u170,home,0,1,0,ortho,"mobile home with trucks, clutter and gravel drive"
+u171,home,0,1,0,ortho,"house with additions, yard and drive"
+u172,unclear,0,,0,ortho,"small tan-roof structure in woods, cabin or shed"
+u173,home,0,1,0,ortho,gray-roof house with outbuildings and yard
+u174,home,0,1,0,ortho,house or mobile home on lawn with walkway and cars
+u175,home,0,1,0,ortho,gray-roof house beside road with drive and lawn
+u176,home,0,1,0,ortho,"large house with wings, paved drive and yard"
+u177,home,0,1,0,ortho,point off the house; house down drive has no own dot
+u178,likely home,0,1,0,ortho,mobile home in woods with clutter beside neighbor trailer
+u179,unclear,0,,0,ortho,"small gray-roof structure in field, cabin or shed"
+u180,home,0,1,0,ortho,house in subdivision with neighbors
+u181,likely home,0,1,0,ortho,long dark-roof building by road with white addition
+u182,home,0,1,0,ortho,blue-roof house with vehicles and yard
+u183,home,0,1,0,ortho,small house with yard and gravel drive
+u184,unclear,0,,0,oblique,dilapidated tarped roof in woods
+u185,unclear,0,,0,ortho,"small shaded building in woods, details hidden"
+u186,likely home,0,1,0,ortho,long gray-roof building with parking among small houses
+u187,home,0,1,0,ortho,mobile home in park with neighbors and cars
+u188,unclear,0,,0,ortho,white trailer in vehicle salvage yard
+u189,no building,0,,0,ortho,"wooded ring; collapsed ruin to south, no building at ring"
+u190,likely home,0,1,0,ortho,mobile home beside gravel drive with yard debris
+u191,home,0,1,0,ortho,white-roof house on slope with driveway
+u192,home,0,1,0,ortho,brown-roof mobile home in row with drive and yard
+u193,likely home,0,1,0,ortho,point off the house; long mobile home beside road
+u194,home,0,1,0,ortho,gray-roof house beside road with drive
+u195,likely home,0,1,0,ortho,cluster of small cluttered buildings in yard with vehicles
+u196,likely home,0,1,0,ortho,mobile home beside gravel road with debris
+u197,likely home,0,1,0,ortho,narrow mobile home in woods near gravel drive
+u198,home,0,1,0,ortho,point off the house; mobile home with cluttered yard and vehicles
+u199,home,0,1,0,ortho,"house with pool, yard and driveway"
+u200,home,0,1,0,ortho,"house with pool, cars and gravel drive"
+u201,home,0,1,0,oblique,"house with white siding in shade, yard"
+u202,home,0,1,0,ortho,new house with pool and paved drive
+u203,home,0,1,0,oblique,"house with red roof, driveway and yard"
+u204,home,0,1,0,ortho,house with yard and parked cars
+u205,home,0,1,0,oblique,"house with red roofs, drive and yard"
+u206,likely home,0,1,0,ortho,"large dark-roofed house under trees, drive"
+u207,likely home,0,1,0,oblique,"long dwelling or mobile home, yard, shaded"
+u208,home,0,1,0,oblique,small gable house with dirt drive
+u209,likely home,0,1,0,ortho,house beside road; ring in woods behind
+u210,home,0,1,0,ortho,long house with drive and outbuildings; point off the house
+u211,home,0,1,0,ortho,house with yard and gravel drive
+u212,likely home,0,1,0,ortho,"house on wooded hillside, partly shaded"
+u213,home,0,1,0,ortho,mobile home beside road with vehicles and debris
+u214,home,0,1,0,oblique,red-roof house with yard and drive
+u215,unclear,0,,0,oblique,small roof in shaded woods; ring in trees
+u216,home,0,1,0,oblique,mobile home on ridge with vehicles and drive
+u217,home,0,1,0,ortho,house north of ring on gravel yard; point off the house
+u218,home,0,1,0,oblique,house in trees beside road with drive
+u219,home,0,1,0,ortho,brick-roof house beside road with yard
+u220,home,0,1,0,oblique,brown-roof house with yard; point off the house
+u221,home,0,1,0,ortho,house in shade with drive and yard
+u222,home,0,1,0,ortho,town house with gray roof and yard
+u223,home,0,1,0,ortho,"house with truck, gravel drive and yard"
+u224,unclear,0,,0,oblique,"small structure in leafless woods, possible cabin or shed"
+u225,home,0,1,0,oblique,small white-sided house with car and drive
+u226,home,0,1,0,oblique,mobile home on ridge with drive and clutter
+u227,likely home,0,1,0,ortho,small house with drive in mowed lawn
+u228,home,0,1,0,oblique,town house with red-roofed neighbors and yard
+u229,no building,0,,0,ortho,"building gone, bare pad under outline"
+u230,home,0,1,0,ortho,mobile home in park on pad with road and neighbors
+u231,non-home,0,,0,ortho,hip-roof building with large striped parking lot
+u232,home,0,1,0,ortho,ranch house with yard and gravel drive
+u233,home,0,1,0,oblique,house in subdivision with yard and drive
+u234,unclear,0,,0,oblique,small dark-roofed structure by road in woods
+u235,unclear,0,,0,ortho,"large green-roofed building, no clear residential cues"
+u236,home,0,1,0,ortho,large house with pool and paved drive
+u237,likely home,0,1,0,ortho,ring in cemetery; house south has no other point
+u238,likely home,0,1,0,ortho,empty lot under outline; house beside has no point; point off the house
+u239,home,0,1,0,ortho,"long mobile home with additions, drive and sheds"
+u240,no building,0,,0,ortho,empty lot under outline; shed nearby only
+u241,home,0,1,0,ortho,"house with brown roof, drive and yard clutter"
+u242,home,0,1,0,ortho,ring in yard; house NW has no other point; point off the house
+u243,unclear,0,,0,oblique,"small structure in dense woods, hidden"
+u244,home,0,1,0,ortho,"house with drive, yard and nearby outbuildings"
+u245,no building,0,,0,ortho,"grassy clearing, nothing built; houses far with own points"
+u246,non-home,0,,0,ortho,"industrial yard with shop building, trucks and equipment"
+u247,unclear,0,,0,ortho,"footprint over parked vehicles; small building east, type unclear"
+u248,home,0,1,0,oblique,red-roofed house in dense cluster with yard
+u249,home,0,1,0,ortho,house in trees with drive; ring in yard
+u250,no building,0,,0,ortho,"bare slope beside cemetery, nothing built under outline"
+u251,home,1,1,0,ortho,dark-roofed house with drive; narrow mobile home east
+u252,home,0,1,0,ortho,house with yard and drive in subdivision
+u253,home,0,1,0,ortho,"house with garages, pool and lawn"
+u254,likely home,0,1,0,ortho,"long mobile home in wooded shade, no clear vehicle"
+u255,home,0,1,0,ortho,"house with trampoline, drive and yard"
+u256,home,0,1,0,oblique,house with yard and drive among trees
+u257,home,0,1,0,ortho,brown-roof house by road with paved drive
+u258,home,0,1,0,ortho,small house with outbuildings and yard
+u259,unclear,0,,0,none,ring in dense woods; nearby cabins have own points
+u260,home,0,1,0,ortho,house with gravel drive and mowed lawn
+u261,non-home,0,,0,ortho,small building and sheds in cemetery grounds
+u262,home,0,1,0,ortho,house with cars and yard; ring beside it
+u263,likely home,0,1,0,ortho,mobile home on wooded lot beside road
+u264,home,0,1,0,ortho,house with paved drive and yard clutter
+u265,no building,0,,0,ortho,"ring in woods, nothing built; mobile home NW has own point"
+u266,likely home,0,1,0,ortho,"mobile home beside ring with clutter, no vehicle"
+u267,home,0,1,0,oblique,white house with metal roof beside road
+u268,home,0,1,0,ortho,house in cluster with yard and outbuildings
+u269,home,0,1,0,ortho,large house with pool and yard
+u270,unclear,0,,0,oblique,small shaded structure on gravel pad in woods
+u271,home,0,1,0,ortho,small house with car and mowed yard beside road
+u272,home,0,1,0,ortho,house on hillside with vehicles and yard clutter
+u273,home,0,1,0,ortho,"ranch house with long roof, drive and lawn"
+u274,likely home,0,1,0,ortho,"long mobile home with green roof by road, no vehicle"
+u275,home,0,1,0,ortho,row house on town street with parked cars
+u276,home,0,1,0,oblique,mobile home with vehicles and yard clutter
+u277,no building,0,,0,ortho,"bare graded dirt lot, no structures under outlines"
+u278,home,0,1,0,ortho,"house with outbuilding, drive and yard"
+u279,home,0,1,0,ortho,"long mobile home with drive, trampoline and yard"
+u280,home,0,1,0,ortho,"house with cars, yard and drive"
+u281,likely home,0,1,0,ortho,long narrow mobile home in shade with outbuilding
+u282,unclear,0,,0,oblique,"tiny outbuilding in lawn, possible shed; house away has own point"
+u283,home,0,1,0,ortho,"house with outbuildings, gravel drive and lawn"
+u284,likely home,0,1,0,ortho,small house in woods with clutter and tarps
+u285,likely home,1,1,0,ortho,ring on gravel drive; houses nearby lack points; point off the house
+u286,home,0,1,0,ortho,white metal-roof house with drive beside road
+u287,no building,0,,0,ortho,ring on gravel road; nearby structures have own points
+u288,home,0,1,0,ortho,house in cluster with drive and yard
+u289,likely home,0,1,0,ortho,ring in woods; house SE has no point; point off the house
+u290,unclear,0,,0,ortho,small dark outbuilding between two houses with own points
+u291,home,0,1,0,ortho,house in subdivision with drive and yard
+u292,likely home,0,1,0,oblique,house in deep shade beside road
+u293,likely home,0,1,0,ortho,"patchwork-roofed building with tarps, vehicles and dirt drive"
+u294,home,0,1,0,ortho,gray-roof house with cars and lawn
+u295,home,0,1,0,ortho,mobile home in park with gravel lane and vehicles
+u296,likely home,0,1,0,ortho,long narrow dwelling in shade at lane end
+u297,home,0,1,0,oblique,house with lawn and paved drive
+u298,home,0,1,0,ortho,large red-roof house with drive and lawn
+u299,unclear,0,,0,ortho,small gray-roof building among campers and cars; type unclear
+u300,home,0,1,0,ortho,large brick house with driveway and yard
+u301,likely home,0,1,0,oblique,small mobile home in park among others
+u302,home,0,1,0,oblique,house with pool and driveway on hillside
+u303,likely home,0,1,0,oblique,small worn house in trees beside road
+u304,home,0,1,0,oblique,mobile home in park with gravel drive
+u305,likely home,0,1,0,oblique,long mobile home with drive; point off beside it
+u306,home,0,1,0,ortho,house with driveway and cars
+u307,unclear,0,,0,ortho,"multiple roofs at hillside work site, unclear use"
+u308,home,0,1,0,oblique,large house with outbuildings and drive
+u309,likely home,0,1,0,oblique,small house among sheds in trees
+u310,likely home,0,1,0,oblique,mobile home with clutter and vehicles on gravel yard
+u311,unclear,0,,0,oblique,small shed-like structure at end of drive
+u312,home,0,1,0,ortho,large dark-roofed house with dormers and gravel drive
+u313,home,0,1,0,ortho,"house with yard, vehicles and outbuilding"
+u314,home,0,1,0,ortho,farmhouse with white roof and outbuildings
+u315,no building,0,,0,ortho,"building gone, scattered debris in clearing"
+u316,home,0,1,0,oblique,house with attached sections and shed by road
+u317,likely home,0,1,0,ortho,shaded house beside road with parked cars
+u318,home,0,1,0,ortho,modern house with paved drive and landscaping
+u319,home,0,1,0,oblique,farmhouse with gray roof and addition
+u320,non-home,0,,0,ortho,"commercial gravel yard with trailers and trucks, low shed"
+u321,home,0,1,0,ortho,large house with gravel drive and lawn
+u322,home,0,1,0,ortho,"house with pool, solar panels and driveway"
+u323,home,0,1,0,oblique,gray-roofed house in neighborhood with yard
+u324,likely home,0,1,0,oblique,"long shaded mobile home, no visible vehicle"
+u325,home,0,1,0,ortho,town house with street and neighboring houses
+u326,no building,0,,0,ortho,"only forest at ring, nearest houses have own points"
+u327,non-home,0,,0,oblique,point on lawn; large flat-roofed public-type building near
+u328,home,0,1,0,ortho,house with yard and outbuilding in neighborhood
+u329,unclear,0,,0,ortho,"long shaded structure in trees, possibly derelict trailer"
+u330,likely home,0,1,0,ortho,red-roofed small house on gravel yard with vehicles
+u331,unclear,0,,0,ortho,"small structure hidden in trees, possibly derelict"
+u332,home,0,6,1,oblique,two-story apartment building in complex with parking
+u333,unclear,0,,0,ortho,"small shaded outbuildings in woods, use unclear"
+u334,likely home,0,1,0,ortho,shaded house in trees with parked vehicles and boats
+u335,home,0,1,0,ortho,"house with red roof, lawn and outbuildings"
+u336,unclear,0,,0,oblique,long light-roofed shed or trailer beside dirt road
+u337,likely home,0,1,0,ortho,mobile home beside ring; point off the home
+u338,likely home,0,1,0,oblique,small shaded house with cars in mobile home area
+u339,home,0,1,0,ortho,long mobile home with vehicles and drive
+u340,likely home,0,1,0,oblique,cluttered small house with vehicles along dirt drive
+u341,home,0,1,0,ortho,long mobile home with additions and gravel drive
+u342,likely home,0,1,0,oblique,"mobile home beside ring, no visible vehicle"
+u343,home,0,1,0,ortho,house in dense neighborhood with fenced yard
+u344,no building,0,,0,ortho,"building gone, bare pads and rubble under outline"
+u345,likely home,0,1,0,oblique,white-roofed small house with gravel drive in trees
+u346,home,0,1,0,ortho,red-roofed house with sheds and gravel yard
+u347,likely home,0,1,0,oblique,small gray-roofed building with parked cars beside it
+u348,home,0,8,0,oblique,brick apartment building with parking lot
+u349,home,0,1,0,ortho,"white-roofed house with drive, vehicles and road"
+u350,home,0,1,0,ortho,"small house beside similar house, road and parked vehicles"
+u351,likely home,0,1,0,oblique,long mobile home on slope with clutter and gravel drive
+u352,home,0,1,0,oblique,gray-roofed house with drive and outbuildings
+u353,home,0,1,0,oblique,gray-roofed house with yard and drive
+u354,home,0,1,0,ortho,mobile home with vehicles and gravel drive
+u355,home,0,1,0,ortho,mobile home with trucks and gravel drive
+u356,no building,0,,0,ortho,"burned ruin and rubble, building gone"
+u357,home,0,1,0,ortho,house in wooded lot with vehicle at drive
+u358,likely home,0,1,0,ortho,cluttered small house among trees with outbuildings
+u359,home,0,1,0,oblique,small house with gravel drive and yard by road
+u360,home,0,1,0,ortho,long house with paved drive and yard
+u361,likely home,0,1,0,oblique,mobile home in cluttered yard with dirt drive
+u362,home,0,2,1,ortho,"house with parking lot, possibly duplex"
+u363,home,0,1,0,ortho,"house with green roof, outbuildings and vehicles"
+u364,non-home,0,,0,ortho,long low multi-roof building with large gravel lot
+u365,home,0,1,0,ortho,mobile home with gravel drive and vehicle
+u366,home,0,1,0,ortho,point off the house; house with drive loop in yard
+u367,no building,0,,0,ortho,"point in open field, neighboring houses have own points"
+u368,likely home,0,1,0,oblique,small dark house in trees with dirt drive
+u369,home,0,1,0,oblique,house in shade with shed and paved drive
+u370,no building,0,,0,ortho,"point in open yard, nearby houses have own points"
+u371,likely home,0,1,0,ortho,long gray mobile home at end of gravel drive
+u372,unclear,0,,0,ortho,"cluttered small structures in woods, use unclear"
+u373,home,0,1,0,ortho,small house with drive and neighboring mobile homes
+u374,likely home,0,1,0,ortho,"small house in leafless woods, no vehicle seen"
+u375,home,0,1,0,ortho,"gray-roofed house with yard, trampoline and drive"
+u376,unclear,0,,0,ortho,narrow shed-like structure on wooded slope with debris
+u377,home,0,1,0,oblique,white-roofed house with cars and gravel drive by road
+u378,no building,0,,0,ortho,"building gone, rows of outlines on bare cleared ground"
+u379,unclear,0,,0,oblique,small gray-roofed structure in trees beside road
+u380,home,0,1,0,oblique,"mobile home with light roof, vehicles and yard by road"
+u381,likely home,0,1,0,ortho,long green-roofed building beside road with paved lot
+u382,unclear,0,,0,ortho,long flat-roofed building in junk-filled gravel yard
+u383,unclear,0,,0,ortho,"shaded dark-roofed building by road, use unclear"
+u384,home,0,1,0,ortho,"long ranch house with gray roof, drive and sheds"
+u385,no building,0,,0,ortho,"building gone, outlines on bare grass only"
+u386,likely home,0,1,0,oblique,small house in woods below ring; point off the house
+u387,home,0,1,0,oblique,"house with parked cars, camper and yard on hillside"
+u388,no building,0,,0,ortho,"outline on lawn and garden plot, no building"
+u389,home,0,1,0,oblique,house with white vehicle and yard in village
+u390,likely home,1,1,0,ortho,point off the house; cluttered yard with two dotless houses
+u391,home,0,1,0,ortho,large house with paved drive and lawn
+u392,home,0,1,0,ortho,mobile home with many vehicles along road
+u393,unclear,0,,0,ortho,small cabin or shed on wooded slope
+u394,unclear,0,,0,ortho,small white-walled structure beside road among mobile homes
+u395,home,0,1,0,ortho,mobile home with yard debris and gravel drive
+u396,unclear,0,,0,ortho,junk-filled small outbuilding; dark-roofed building north may be house
+u397,home,0,1,0,ortho,red-roofed house with gravel drive and lawn
+u398,likely home,0,1,0,ortho,point off the house; dark-roofed house with cars to west
+u399,home,0,1,0,ortho,mobile home in row beside road with tank and drive

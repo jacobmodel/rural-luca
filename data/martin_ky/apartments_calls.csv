@@ -1,0 +1,133 @@
+key,call,units,floors,unit_cues,confidence,best_view,note
+w0,house,1,1,,,ortho,single dark-roof house with yard
+w2,house,1,1,,,ortho,single house with red roof
+w4,house,1,2,,,ortho,large single house with pool nearby
+w6,house,1,1,,,ortho,small house in wooded hollow
+w8,house,1,2,,,ortho,single house in woods
+w10,house,1,1,,,ortho,single dark-roof house by road
+w12,house,1,1,,,ortho,single house with above-ground pool
+w14,non-home,,1,,,ortho,flat-roof commercial building with lot
+w16,house,1,2,,,ortho,single house with driveway
+w18,house,1,1,,,ortho,single house on residential street
+w20,house,1,1,,,ortho,single house by road
+w22,unclear,,2,,,oblique,attached downtown row; storefront or rowhouses unclear
+w24,non-home,,2,,,oblique,narrow downtown commercial building by parking lot
+w26,non-home,,2,,,oblique,blue-roof commercial building with parking lot
+w28,unclear,,2,,,ortho,large downtown flat-roof block; multiple uses likely
+w30,unclear,,2,,,ortho,gray-roof building beside parking; use unclear
+w32,unclear,,2,,,oblique,hip-roof building among commercial buildings; use unclear
+w34,non-home,,1,,,ortho,huge flat industrial roof
+w36,house,1,1,,,ortho,single elongated house in woods
+w38,unclear,,1,,,ortho,small dark-roof building beside parking; use unclear
+w40,non-home,,1,,,ortho,flat white-roof commercial building with parking
+w42,non-home,,1,,,oblique,long one-story strip; storage or motel-like
+w44,non-home,,1,,,ortho,small flat-roof utility building by parking
+w46,non-home,,1,,,ortho,long flat warehouse roof
+w48,house,1,1,,,ortho,small single house on street
+w50,apartment,6,2,"~6 townhouse bays, 2 floors",medium,oblique,garden-style townhouse row with shared parking
+w52,apartment,8,2,"4 door bays, 2 floors",low,oblique,2-story brick complex building with shared parking
+w54,apartment,6,2,"3 bays, 2 floors",low,oblique,2-story apartment block in complex with parking
+w56,apartment,6,2,"est. 3 bays, 2 floors",low,oblique,shaded building in apartment complex by parking
+w58,apartment,6,2,"~3 bays, 2 floors",low,oblique,townhouse-style row in complex near mobile homes
+w60,house,1,1,,,ortho,single mobile home or house
+w62,house,1,1,,,ortho,single small house with outbuildings
+w64,house,1,2,,,ortho,single house on hillside
+w66,house,1,1,,,ortho,single mobile home with light roof
+w68,unclear,,1,,,ortho,white-roof rectangle no yard features; mobile home or farm building
+w70,house,1,1,,,ortho,single house with long driveway
+w72,house,1,1,,,ortho,single small house
+w74,house,1,1,,,ortho,single house with red porch roof
+w76,house,1,1,,,ortho,single house with driveway
+w78,unclear,,1,,,ortho,large red multi-ridge roof in field; house or farm building
+w80,house,1,1,,,ortho,single house among trees
+w82,unclear,,1,,,ortho,flat-roof building by lot; use unclear
+w84,apartment,6,2,"3 bays, 2 floors",low,oblique,L-shaped 2-story townhouse block in complex
+w86,house,1,1,,,ortho,single dwelling with cluttered yard
+w88,apartment,8,2,"4 gabled bays, 2 floors",low,oblique,2-story townhouse-style building with shared parking
+w90,apartment,8,2,"~4 bays, 2 floors",low,oblique,long 2-story row with front doors and lot
+w92,no building,,,,,ortho,cleared gravel pad where building was demolished
+w94,apartment,8,2,"~4 bays, 2 floors",low,oblique,long 2-story row facing parking lot
+w96,apartment,8,2,"~4 bays, 2 floors",low,oblique,long 2-story row with parking lot
+w98,apartment,8,2,"~4 bays, 2 floors",low,oblique,long 2-story row with parking lot
+w100,apartment,8,2,"~4 bays, 2 floors",low,oblique,long 2-story row with parking lot
+w102,apartment,8,2,"~4 bays, 2 floors",low,oblique,long 2-story row with parking lot
+w104,apartment,6,2,"~3 bays, 2 floors",low,oblique,2-story townhouse block in repeated complex
+w106,apartment,6,2,"~3 bays, 2 floors",low,oblique,2-story townhouse block in repeated complex
+w108,apartment,6,2,"~3 bays, 2 floors",low,oblique,2-story townhouse block in repeated complex
+w110,apartment,6,2,"~3 bays, 2 floors",low,oblique,2-story townhouse block in repeated complex
+w112,apartment,8,2,"~4 bays, 2 floors",low,oblique,long 2-story row along parking
+w114,non-home,,1,,,ortho,small utility building at airstrip or park lot
+w116,apartment,8,2,"~4 bays, 2 floors",low,oblique,long 2-story row beside parking
+w118,house,1,1,,,ortho,single small house or mobile home on hillside
+w120,apartment,10,2,"~5 bays, 2 floors, balconies",low,oblique,long 2-story row with balconies and parking
+w122,apartment,6,2,"~3 bays, 2 floors",low,oblique,2-story brick building in complex with lot
+w124,apartment,8,2,"~4 bays, 2 floors",low,oblique,long 2-story row in complex
+w126,house,1,1,,,ortho,single narrow house in field
+w128,house,1,1,,,ortho,single house on wooded lot
+w130,house,1,2,,,ortho,single house with driveway
+w1,house,1,1,,,ortho,white-roof mobile home beside trailers
+w3,house,1,1,,,ortho,small dwelling in dark woods
+w5,house,1,,,,ortho,small house by road
+w7,house,1,,,,ortho,single house hip roof
+w9,house,1,,,,ortho,"single house, gable roof"
+w11,house,1,,,,ortho,large house with pool
+w13,unclear,,3,,,ortho,"large institutional green-roof building, many windows, big lot"
+w15,house,1,1,,,ortho,small house beside commercial building
+w17,non-home,,1,,,oblique,"motel-style row of doors, parking in front"
+w19,house,1,,,,ortho,single house
+w21,unclear,,2,,,ortho,"attached downtown row buildings, units uncertain"
+w23,unclear,,3,,,oblique,"narrow 3-story brick downtown building, use unclear"
+w25,non-home,,1,,,ortho,"small hip-roof building with parking lot, bank or office"
+w27,house,1,,,,ortho,small house at road
+w29,non-home,,2,,,ortho,flat-roof downtown commercial block with parking
+w31,house,1,,,,ortho,single house on slope
+w33,unclear,,1,,,ortho,"cluster of dark-roof buildings with parking, use unclear"
+w35,house,1,,,,ortho,single house with lawn
+w37,non-home,,1,,,ortho,large hip-roof building with big parking lot
+w39,unclear,,3,,,oblique,"flat-roof brick multi-story, office or apartments unclear"
+w41,non-home,,1,,,ortho,self-storage unit rows
+w43,non-home,,1,,,ortho,small structures in gravel industrial yard
+w45,house,1,1,,,ortho,long white-roof mobile home or trailer
+w47,non-home,,1,,,ortho,large white-roof warehouse
+w49,apartment,8,2,"2 floors, long row, about 4 bays",low,oblique,two-story townhouse row with parking
+w51,apartment,4,2,"2 floors, 2 bays each",medium,oblique,small two-story apartment block in complex
+w53,apartment,8,2,"2 floors, long row, 4 bays",low,oblique,two-story apartment row
+w55,apartment,8,2,"2 floors, long row, 4 bays",low,oblique,two-story apartment row
+w57,apartment,4,2,"2 floors, 2 bays",medium,oblique,small two-story apartment building
+w59,house,1,1,,,ortho,single home in mobile home park
+w61,house,1,,,,ortho,single home among small houses
+w63,apartment,16,2,"2-3 floors, long, about 8 bays",low,oblique,long multi-story apartment with big lot
+w65,house,1,1,,,ortho,mobile home on lot
+w67,house,1,,,,ortho,long single dwelling with pool nearby
+w69,house,1,1,,,ortho,long mobile home type dwelling
+w71,house,1,1,,,ortho,mobile home with red roof
+w73,house,1,,,,ortho,single house in field
+w75,house,1,,,,ortho,single house
+w77,non-home,,1,,,ortho,barn or farm shed with white roof
+w79,house,1,,,,ortho,large house with pool and drive
+w81,apartment,6,2,"2 floors, 3 bays",medium,oblique,two-story townhouse cluster
+w83,non-home,,1,,,ortho,large flat white-roof school or commercial
+w85,no building,,,,,ortho,"bare gravel strips, buildings gone"
+w87,unclear,,,,,ortho,"worn roof in trees, dwelling or outbuilding unclear"
+w89,apartment,12,2,"2 floors, long row, about 6 bays",low,oblique,long two-story apartment row
+w91,house,1,,,,ortho,small house in trees
+w93,apartment,12,2,"2 floors, long row, about 6 bays",low,oblique,long two-story apartment row
+w95,house,1,,,,ortho,small dwellings in yard
+w97,apartment,6,2,"2 floors, 3 bays",medium,oblique,two-story townhouse row
+w99,apartment,8,2,"2 floors, 4 bays",low,oblique,two-story apartment row
+w101,apartment,8,2,"2 floors, 4 bays",low,oblique,two-story apartment row
+w103,apartment,6,2,"2 floors, 3 bays",medium,oblique,two-story townhouse row
+w105,apartment,6,2,"2 floors, 3 bays",medium,oblique,two-story townhouse row
+w107,apartment,10,2,"2 floors, long row, 5 bays",low,oblique,long two-story apartment row
+w109,apartment,12,2,"2 floors, long row, 6 bays",low,oblique,"long two-story apartment row, big lot"
+w111,apartment,6,2,"2 floors, 3 bays",medium,oblique,two-story townhouse row
+w113,apartment,6,2,"2 floors, 3 bays",medium,oblique,two-story townhouse row
+w115,unclear,,1,,,oblique,"long low building with parking, motel or apartments unclear"
+w117,apartment,6,2,"2 floors, 3 bays",medium,oblique,two-story townhouse row
+w119,house,1,1,,,ortho,mobile home in wooded junk yard
+w121,apartment,8,2,"2 floors, 4 bays",low,oblique,two-story apartment row with lot
+w123,apartment,6,2,"2 floors, 3 bays",low,oblique,two-story apartment row
+w125,apartment,6,2,"2 floors, 3 bays",low,oblique,two-story apartment row
+w127,no building,,,,,ortho,only parked cars on grass
+w129,house,1,,,,ortho,single house
+w131,house,1,,,,ortho,small house with tarp roof

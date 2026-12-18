@@ -18,10 +18,10 @@ rerun later steps without the earlier ones. The AI-check calls need no copying: 
 `configs/martin_ky.json` copies them into place before a run, so `python -m rural_luca run 21159 --from review`
 rebuilds the worklist from the shipped calls.
 
-The seed map also names calls from the later checks that are not in this folder yet: `tags_calls.csv` and
-`loc_calls.csv` (LUCA tagger and its location pass, step `tags`), `unchecked_sample.csv` and
-`unchecked_calls.csv` (step `estimate`), `apartments_calls.csv` (step `single_unit`) and `sweep_sample.csv`
-(step `sweep`). Until they are added, those steps write new batches and wait for a new check.
+The later checks are here too: `tags_calls.csv` (384 rows) and `loc_calls.csv` (113 rows), the LUCA tagger and
+its location pass (step `tags`); `unchecked_sample.csv` and `unchecked_calls.csv` (400 rows, step `estimate`);
+`apartments_calls.csv` (132 large buildings, step `single_unit`); and `sweep_sample.csv` (the 500 ortho tiles of
+step `sweep`). Each is the pilot's batches joined in batch order.
 
 | File | Pipeline path | What it is |
 |---|---|---|

@@ -70,8 +70,10 @@ Results of the pilot run (December 2026), the first county run end to end. The m
 review rank, occupancy score, type, cues and concern), `blocks.csv` (348
   blocks with any count; its columns sum to the table above) and `<name>_luca_review.zip`, a GeoPackage in
   EPSG:4326 with candidates, their outlines, blocks and county totals. No street addresses are written. The page
-  turns the same numbers into a worklist (possible adds, look closer, E911 points to check, point moves), a
-  clickable block layer, a "go to an ID or block" box, and views that open full-screen with zoom.
+  has a Results tab (headline figures, where the leads came from, the map with tag filters, a strip of unit
+  cards to step through with the arrow keys, one large aerial view with five smaller ones that opens full-screen
+  with zoom, definitions and a brief method) and a Methods tab (short findings, removes, steps to a LUCA
+  submission). A "go to an ID or block" box and a clickable block layer sit beside the map.
 
 The result files are in `data/martin_ky/`, described in `data/martin_ky/README.md`. To rebuild the site from
 them, see the README ("Martin County").

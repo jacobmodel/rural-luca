@@ -97,8 +97,10 @@ python -m pytest tests                           # unit tests, about a second, n
   optional ones (`rank`, `tags`, `estimate`, `single_unit`) are skipped with a note. Give each batch in
   `out/<name>/work/aicheck/` to an AI agent with the matching `PROMPT_<set>.md`, then run again. Steps that
   finish a check refresh the exports.
-- **The site.** Serve it with `python -m http.server -d out/<name>/site`. The page prose in `site/index.html`
-  and the headline figures (`site.summary_json`) are written for Martin County.
+- **The site.** Serve it with `python -m http.server -d out/<name>/site`; `node site/test.js` checks it. The page
+  prose in `site/index.html` and the headline figures (`site.summary_json`) are written for Martin County. The
+  wider location views (`data/loc.json`, `loc/`) and the "home gone" views (`data/gone.json`, `gone/`) are
+  optional: the pipeline does not make them yet, and the page works without them.
 - **Network.** Every source is read anonymously. Proxy and CA bundle come from the environment (`HTTPS_PROXY`;
   `CURL_CA_BUNDLE`, `SSL_CERT_FILE` or `REQUESTS_CA_BUNDLE`).
 
