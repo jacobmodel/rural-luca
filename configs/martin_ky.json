@@ -14,6 +14,10 @@
   "obliques": {
     "eo_gpkgs": ["https://kyfromabove.s3.us-west-2.amazonaws.com/imagery/obliques/Phase3/FlightInformationData_GPKG/KY_KYAPED_2023_Season1_3IN_ImageFrameEO.gpkg"]
   },
+  "lidar": {
+    "_comment": "The pilot merged the worker files in this (filesystem) order; it fixes the l keys of the shipped files.",
+    "file_order": ["lidar_w6.jsonl", "lidar_w2.jsonl", "lidar_w3.jsonl", "lidar_w0.jsonl", "lidar_w1.jsonl", "lidar_w9.jsonl", "lidar_w7.jsonl", "lidar_w8.jsonl", "lidar_w4.jsonl", "lidar_w5.jsonl", "lidar_f3.jsonl", "lidar_f4.jsonl", "lidar_f2.jsonl", "lidar_f5.jsonl", "lidar_f1.jsonl", "lidar_f0.jsonl"]
+  },
   "unchecked": {
     "_comment": "recheck: the pilot's recheck of 100 sampled points by a second AI model; facts for the page, not derived in code.",
     "recheck": {

@@ -13,12 +13,21 @@ ROAD_CLASSES = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'reside
                 'living_street', 'track', 'unknown']
 
 
+def worker_files(C):
+    """The lidar worker files in a fixed order: lidar.file_order if set (files not listed follow), else the main
+    run's files then the fill run's, by worker number. The order sets the roof row numbers, so the l keys."""
+    import os, re
+    n = lambda f: (os.path.basename(f)[6] != 'w', int(re.search(r'(\d+)\.jsonl$', f).group(1)))
+    found = sorted(glob.glob(C.d('lidar_w*.jsonl')) + glob.glob(C.d('lidar_f*.jsonl')), key=n)
+    first = [C.d(f) for f in C.lidar.get('file_order') or [] if os.path.exists(C.d(f))]
+    return first + [f for f in found if f not in first]
+
+
 def roofs(C):
     """Every roof from the lidar worker files, as a GeoDataFrame in proj_crs (area m2, h m)."""
     import geopandas as gpd
     from shapely.geometry import shape
-    R_ = [(shape(b['g']), b['a'], b['h']) for f in glob.glob(C.d('lidar_w*.jsonl')) + glob.glob(C.d('lidar_f*.jsonl'))
-          for l in open(f) for b in json.loads(l)['b']]
+    R_ = [(shape(b['g']), b['a'], b['h']) for f in worker_files(C) for l in open(f) for b in json.loads(l)['b']]
     return gpd.GeoDataFrame(dict(area=[r[1] for r in R_], h=[r[2] for r in R_]), geometry=[r[0] for r in R_], crs=C.proj_crs)
 
 
