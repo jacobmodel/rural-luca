@@ -14,7 +14,14 @@ Conventions:
 - No imagery is stored. See `../../SOURCES.md`, "Imagery that is not stored in the repo".
 
 Pipeline path = where the file sits under `out/martin_ky/` when the pipeline makes it. Copy files there to
-rerun later steps without the earlier ones.
+rerun later steps without the earlier ones. The AI-check calls need no copying: the `seed` map in
+`configs/martin_ky.json` copies them into place before a run, so `python -m rural_luca run 21159 --from review`
+rebuilds the worklist from the shipped calls.
+
+The seed map also names calls from the later checks that are not in this folder yet: `tags_calls.csv` and
+`loc_calls.csv` (LUCA tagger and its location pass, step `tags`), `unchecked_sample.csv` and
+`unchecked_calls.csv` (step `estimate`), `apartments_calls.csv` (step `single_unit`) and `sweep_sample.csv`
+(step `sweep`). Until they are added, those steps write new batches and wait for a new check.
 
 | File | Pipeline path | What it is |
 |---|---|---|
@@ -34,7 +41,7 @@ rerun later steps without the earlier ones.
 | `sample.csv`, `review.csv` | `work/` | First check: 40 a + 30 b spots and their calls |
 | `review_l.csv`, `review_l_keys.json` | `work/review_l.csv`, `work/lrev/keys.json` | Lidar check: 30 l spots |
 | `review2_keys.csv`, `review2_calls.csv` | `work/review2/keys.csv`, `work/review2/calls.csv` | Second check: 30 e + 53 m spots |
-| `stats.json` | `work/stats.json` | Counts written by the site build |
+| `stats.json` | `work/stats.json` | Counts written by step `site` |
 | `aicheck_keys.csv`, `aicheck_calls.csv` | `work/aicheck/keys_all.csv`, `work/aicheck/calls_all.csv` | Full AI check: all 909 e + 685 a spots |
 | `aicheck_bl_keys.csv`, `aicheck_bl_calls.csv` | `work/aicheck/keys_bl.csv`, `work/aicheck/calls_bl.csv` | Full AI check: all 805 b + 235 l spots |
 | `aicheck_p_keys.csv`, `aicheck_p_calls.csv` | `work/aicheck/keys_p.csv`, `work/aicheck/calls_p.csv` | Full AI check: all 589 p spots |
@@ -73,7 +80,7 @@ Overture footprints of 40 m² or more that touch the county.
 Queue b = `d_addr` > 30 or empty: 805 polygons.
 
 ### `lidar_scored.gpkg` (6,463 polygons, EPSG:32617)
-Roofs found in the KyFromAbove Phase 3 point cloud (rule in `pipeline/s08_lidar.py`).
+Roofs found in the KyFromAbove Phase 3 point cloud (rule in `rural_luca/lidar_worker.py`; scored by step `merge`).
 - `area`: m² (count of 1 m cells). `h`: median of the cells' maximum height above ground, m.
 - `d_fp`: distance to the nearest footprint (cap 50 m). `d_ad`: to the nearest address point. `d_fe`: to the
   nearest FEMA structure.
@@ -155,7 +162,7 @@ Queue m has no file of its own: it is the a keys with `mo` = true in `a_model.cs
 - a rows: `d_fp`, `d_fe`, `fe_kind` as in `addr_scored2`. b rows: `area`, `src`, `fe`, `d_addr` as in
   `bldg_scored2`.
 
-`review.csv`: calls made by the AI session that ran the pilot, from contact sheets (`pipeline/sample_sheets.py`).
+`review.csv`: calls made by the AI session that ran the pilot, from contact sheets (`experiments/martin_ky_pilot/sample_sheets.py`).
 - `call`: a spots `dwelling` (17), `unclear` (7) or `none` (16, no home within 30 m); b spots `likely home` (11),
   `unclear` (9), `non-home` (5) or `no building` (5).
 - `naip`, `ortho`, `oblique` (filled for the 17 dwellings and a few other a spots): how well each view showed
@@ -180,7 +187,7 @@ Homes or likely homes: e 15/30, m 20/53.
 ## Other
 
 ### `stats.json`
-Counts from the site build: `addr.n` and `addr.cat` (address points by what is within 30 m: footprint; else FEMA;
+Counts written by step `site`: `addr.n` and `addr.cat` (address points by what is within 30 m: footprint; else FEMA;
 else lidar-only roof; else nothing), `cand` (spots with chips per queue), `model_only`, `model_bldg` (model
 buildings not on a footprint), `review` (spots with a call), `lidar` (roofs: total, on a footprint, lidar-only,
 lidar-only within 30 m of an address), `bld` (footprints 40 m²+: total, no address, of those with a lidar roof
@@ -229,7 +236,7 @@ Copy it to `work/aicheck/calls_bl.csv` and run the `aicheck`, `site` and `export
 88 likely home, 238 unclear, 272 non-home, 156 no building; l 55 home, 40 likely home, 49 unclear, 89 non-home,
 2 no building. On the 60 b and l spots an earlier check had called, the two agreed on home or not at 46; this check
 was more cautious (11 of the 14 changes moved a home call to unclear or non-home). 94 of the l spots and 4 of the
-b spots fall outside the county's 2020 blocks (across the Tug Fork or another county line); `exports.py` marks them
+b spots fall outside the county's 2020 blocks (across the Tug Fork or another county line); step `exports` marks them
 "Outside Martin County" and leaves them out of the counts.
 
 ### `aicheck_p_keys.csv` and `aicheck_p_calls.csv` (full AI check of address points at non-residential buildings)
@@ -259,7 +266,7 @@ whose nearest FEMA structure within 30 m is residential were not checked.
 
 The 384 possible adds (homes or likely homes with no address point within 30 m: 354 FEMA structures, 16 other
 footprints, 14 lidar roofs; `adds_keys.csv` has `key`, `x`, `y` in the config's projected CRS) were cut again at
-768 px for 60 m (`s11_chips.py hires`) and scored by a second AI model with the occupancy section of
+768 px for 60 m (step `adds`) and scored by a second AI model with the occupancy section of
 `prompts/ai_check.md`, in 8 batches. `adds_calls.csv` is the 8 batches merged: `key`, `score` (5 lived in, clearly;
 4 lived in, probably; 3 a home, use unclear; 2 doubtful; 1 not a home), `type`, `cues`, `concern`.
 `adds_overrides.csv` corrects 5 calls made before the prompt had its "new since 2023" rule: e246, e292, e419, e506
