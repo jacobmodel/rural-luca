@@ -1,21 +1,21 @@
 # AI check: reviewer instructions
 
-These are the instructions given to the AI checker (a vision-capable model that can open image files) for each
-batch of review panels. The same wording was used for the Martin County check. Panels come from
-`pipeline/review_panels.py`; key lists and batches from `pipeline/s16_review_sets.py`. Replace the bracketed
-parts. Run one checker per batch so each sees about 200 panels.
+These are the instructions given to the AI checker (an AI agent that can open image files) for each batch of
+review panels. The same wording was used for the Martin County check. Step `review` writes the key lists, batches
+and panels, and renders this file with the county's paths as `work/aicheck/PROMPT_ai_check.md`; `<N>` stays for
+the batch number. Run one checker per batch so each sees about 200 panels.
 
 ---
 
-You are AI-checking aerial-image review panels for a housing study in [County, State]: decide, from imagery only,
-what is at each spot. Local files only; no web access needed. Your batch is number [N].
+You are AI-checking aerial-image review panels for a housing study in {{title}}: decide, from imagery only,
+what is at each spot. Local files only; no web access needed. Your batch is number <N>.
 
 **Files**
-- Keys for your batch: `[out_dir]/work/aicheck/batch_[N].csv` (columns `key,label`; about 200 rows).
-- Panels: `[out_dir]/work/aicheck/panels/<key>.jpg`. Open every panel in your batch; do not guess from names or labels.
+- Keys for your batch: `{{aicheck}}/batch_<N>.csv` (columns `key,label`; about 200 rows).
+- Panels: `{{aicheck}}/panels/<key>.jpg`. Open every panel in your batch; do not guess from names or labels.
 
 **What a panel shows.** Each panel is one row of six views of the same spot, each 60 m across:
-- NAIP [year] (summer, 60 cm, often blurry and leafy);
+- NAIP {{naip_year}} (summer, 60 cm, often blurry and leafy);
 - the 3-inch leaf-off ortho (the sharpest top-down view);
 - four 3-inch oblique photos (forward, backward, left, right) that show walls, doors, porches, skirting and vehicles.
 
@@ -60,7 +60,7 @@ No street addresses or personal details.
 - Structures that could equally be a cabin or a shed, and campers or RVs, go to `unclear`.
 - Don't let the panel's label push you toward "home".
 
-**Output.** Write `[out_dir]/work/aicheck/calls_[N].csv` with header `key,call,model_outline,best_view,note`,
+**Output.** Write `{{aicheck}}/calls_<N>.csv` with header `key,call,model_outline,best_view,note`,
 one row per key in your batch file. Quote notes that contain commas. Append as you go, at least every 10 panels,
 so progress isn't lost. If the file already exists when you start, skip keys already in it.
 
@@ -71,8 +71,8 @@ keys, any panels that failed to load, and the number of rows written.
 
 ## Footprint and lidar keys (b, l)
 
-The Martin County b and l spots (`s16_review_sets.py aicheck_bl`: `batch_bl_[N].csv`, 6 batches of about 174) were
-checked by a second AI model with the instructions above, changed as follows:
+The b and l spots (`batch_bl_<N>.csv`, {{batches_bl}} batches; in Martin 6 of about 174) were checked by a second AI
+model with the instructions above, changed as follows:
 
 - **Two kinds of key** becomes:
   1. Keys starting with `b`: an existing building footprint (40 m² or more) with no address point within 30 m.
@@ -84,7 +84,7 @@ checked by a second AI model with the instructions above, changed as follows:
 - `model_outline`: leave empty for every key.
 - Added to **Be conservative and consistent**: "A detached garage or shed beside a house is `non-home`: call the
   structure under the ring, not its neighbour."
-- **Output**: `[out_dir]/work/aicheck/calls_bl_[N].csv`, same header. Before finishing, check with a short script
+- **Output**: `{{aicheck}}/calls_bl_<N>.csv`, same header. Before finishing, check with a short script
   that every batch key has exactly one row and every call is one of the five allowed words.
 - **Report back**: the count of each call for `b` keys and for `l` keys, any panels that failed to load, and the
   number of rows written.
@@ -93,9 +93,9 @@ checked by a second AI model with the instructions above, changed as follows:
 
 ## Address points at a non-residential or unclassified building (p)
 
-Queue p (`s16_review_sets.py aicheck_p`: `batch_p_[N].csv`, 4 batches) holds address points that have a footprint
+Queue p (`batch_p_<N>.csv`, {{batches_p}} batches) holds address points that have a footprint
 within 30 m but whose nearest FEMA structure is not Residential, or have no FEMA structure within 30 m. Without a
-check, the count would take each of them as a home. The Martin batches were checked by a second AI model with the
+check, the count would take each of them as a home. The batches were checked by a second AI model with the
 instructions above, changed as follows. The panel label does not say the FEMA class, on purpose.
 
 - **Question**: what is the building this address belongs to? Usually the building nearest the ring. Points are
@@ -109,13 +109,13 @@ instructions above, changed as follows. The panel label does not say the FEMA cl
   non-home building (a school, a mine site), call `non-home`. A detached garage or shed belongs to its house: if the
   ring is on the garage and the house is the address's main building, call `home`.
 - `model_outline`: leave empty. Notes: no street addresses, business names or personal details.
-- **Output**: `[out_dir]/work/aicheck/calls_p_[N].csv`, same header and checks as the b/l batches.
+- **Output**: `{{aicheck}}/calls_p_<N>.csv`, same header and checks as the b/l batches.
 
 ## Review order for the possible adds (occupancy score)
 
-`s18_adds.py` makes this set after the exports step: the possible adds (homes or likely homes with no address
-point within 30 m) re-cut at full detail (`s11_chips.py hires`, 768 px for 60 m), one 4x2 panel each in
-`work/aicheck/adds_panels/<key>.jpg`, split into `adds_batch_[N].csv` (8 batches). The question changes: not "is
+Step `adds` makes this set after the exports step: the possible adds (homes or likely homes with no address
+point within 30 m) re-cut at full detail (768 px for 60 m), one 4x2 panel each in
+`{{aicheck}}/adds_panels/<key>.jpg`, split into `adds_batch_<N>.csv`. The question changes: not "is
 this a home?" but **how likely is it that this building is a home someone is living in?** Some possible adds are
 barns, garages, workshops or sheds that the first check, working from 256-px views, got wrong. In Martin the
 batches were scored by a second AI model with these instructions.
@@ -151,20 +151,21 @@ Use these cues for type:
   the house.
 
 - **New since the flights**: if the ortho and obliques show no building at the ring but the newer NAIP shows one,
-  it was placed after those flights. Score it 3 with type `new since 2023` (Martin's flight year; use yours):
+  it was placed after those flights. Score it 3 with type `new since {{ortho_year}}`:
   NAIP is too coarse to judge use.
 
 Be decisive. Use 3 only when you really cannot tell. Do not let the earlier "home" call push the score up.
 
 ### Output
 
-`[out_dir]/work/aicheck/adds_calls_[N].csv` with header `key,score,type,cues,concern`: `key` as in the batch file
+`{{aicheck}}/adds_calls_<N>.csv` with header `key,score,type,cues,concern`: `key` as in the batch file
 (lower case); `score` 1 to 5; `type` one of `house`, `mobile home`, `cabin`, `apartment`, `camper`, `barn`,
-`garage`, `workshop`, `shed`, `commercial`, `farm building`, `new since 2023`, `other`, `no building`; `cues` the
+`garage`, `workshop`, `shed`, `commercial`, `farm building`, `new since {{ortho_year}}`, `other`, `no building`; `cues` the
 evidence for the score in 15 words or fewer; `concern` what could make the score wrong, 10 words or fewer, or empty.
 No street addresses, names, licence plates or other personal details. Quote fields that contain commas.
-Hand corrections go in `adds_overrides.csv` (same columns, only the rows you change). Then `s18_adds.py rank` writes
-`ranked_adds.csv` and the exports step adds the review order to the site and the worklists.
+Hand corrections go in `adds_overrides.csv` (same columns, only the rows you change). Then step `rank` writes
+`ranked_adds.csv` and refreshes the exports with the review order. The LUCA tagger (`prompts/luca_tags.md`, step
+`tags`) is the final tagging step for the same panels; where it has run, its tags replace this order.
 
 ---
 
@@ -174,8 +175,8 @@ Hand corrections go in `adds_overrides.csv` (same columns, only the rows you cha
   same calls. For `m` keys the question was whether there is a home within about 30 m and whether the green
   outline nearest the ring is a real building. Its calls are in `data/martin_ky/review2_calls.csv`.
 - The first check (`review.csv`, 70 spots, done by the AI session that ran the pilot, from the contact
-  sheets of `pipeline/sample_sheets.py`) used older calls: `dwelling` / `unclear` /
+  sheets of the pilot's sample sheets, now in `experiments/martin_ky_pilot/`) used older calls: `dwelling` / `unclear` /
   `none` for address spots, and `likely home` / `unclear` / `non-home` / `no building` for footprint spots.
   "Homes or likely homes" in the README counts `dwelling`, `home` and `likely home`.
-- `pipeline/s17_aicheck.py` merges `calls_[N].csv`, `calls_bl_[N].csv` and `calls_p_[N].csv` into `work/aicheck/calls_all.csv`;
-  `site/build_site.py` shows each call in the site's viewer and `site/exports.py` turns it into a suggested action.
+- Step `aicheck` merges `calls_<N>.csv`, `calls_bl_<N>.csv` and `calls_p_<N>.csv` into `work/aicheck/calls_all.csv`;
+  step `site` shows each call in the site's viewer and step `exports` turns it into a suggested action.

@@ -1,0 +1,156 @@
+{
+  "_comment": "Defaults for any Kentucky county. A county file (configs/<name>.json) overrides any key; null means 'derive it' (see rural_luca/config.py). Distances in metres unless a key says otherwise; proj_crs units are US survey feet.",
+
+  "state_fips": "21",
+  "state_abbr": "ky",
+  "state_name": "Kentucky",
+  "overture_region": "US-KY",
+  "out_dir": "out/{name}",
+  "cache_dir": "cache",
+  "workers": 6,
+
+  "_comment_bbox": "lon/lat. bbox: download box for Overture buildings, addresses and roads (null: the county outline's bounds plus bbox_pad_deg). county_search_bbox: box used to find the county polygon in Overture divisions (all of Kentucky).",
+  "bbox": null,
+  "bbox_pad_deg": 0.03,
+  "county_search_bbox": [-89.7, 36.4, -81.8, 39.3],
+
+  "_comment_crs": "metric_crs: all distances (null: the NAD83 UTM zone of the county's interior point; far-western counties are in zone 16). proj_crs: the CRS of the KyFromAbove lidar, ortho and oblique data.",
+  "metric_crs": null,
+  "proj_crs": "EPSG:3089",
+  "proj_unit": "us_survey_ft",
+
+  "overture": {
+    "bucket": "overturemaps-us-west-2",
+    "s3_region": "us-west-2",
+    "release": "2026-11-18.0"
+  },
+
+  "fema": {
+    "query_url": "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0/query",
+    "out_fields": "BUILD_ID,OCC_CLS,PRIM_OCC,SEC_OCC,OUTBLDG,HEIGHT,SQMETERS,PROD_DATE,SOURCE,IMAGE_NAME,IMAGE_DATE,VAL_METHOD,POP_MEDIAN,CENSUSCODE",
+    "page": 2000
+  },
+
+  "census": {
+    "_comment": "luca_url null: <luca_dir>Census_Address_Block_Counts_2<state><county>00000.txt (the naming rule for county governments).",
+    "luca_dir": "https://www2.census.gov/geo/pvs/luca/{state_fips}/",
+    "luca_url": null,
+    "tiger_blocks_url": "https://www2.census.gov/geo/tiger/TIGER2020/TABBLOCK20/tl_2020_{state_fips}_tabblock20.zip"
+  },
+
+  "naip": {
+    "stac_api": "https://planetarycomputer.microsoft.com/api/stac/v1",
+    "collection": "naip",
+    "year": "2024",
+    "state": "ky",
+    "search_bbox": null
+  },
+
+  "zone": {
+    "_comment": "Search zone = within road_buffer_m of a drivable road or addr_buffer_m of an address point, clipped to the county. Lidar is only processed inside it.",
+    "road_buffer_m": 100,
+    "addr_buffer_m": 100,
+    "exclude_road_classes": ["footway", "path", "steps", "cycleway", "pedestrian", "bridleway"]
+  },
+
+  "lidar": {
+    "_comment": "KyFromAbove Phase 3 COPC, 5,000 ft tiles named N{row0-j:03d}E{i-col0:03d} with i = x // grid, j = y // grid in EPSG:3089 feet. Work tiles and padding in proj_crs units. stall_minutes: restart a worker whose output has not grown for this long.",
+    "source": "kyfromabove_phase3",
+    "copc_url": "https://kyfromabove.s3.us-west-2.amazonaws.com/elevation/PointCloud/Phase3/N{:03d}E{:03d}_LAS_Phase3.copc.laz",
+    "tile_index_url": "https://s3.us-west-2.amazonaws.com/kyfromabove/elevation/PointCloud/TileGrids/kyfromabove_phase3_pointcloud_5k_grid.gpkg",
+    "tile_index_layer": "phase3_pointcloud_tile_index",
+    "grid": 5000,
+    "name_row0": 872,
+    "name_col0": 755,
+    "work_tile": 1250,
+    "pad": 100,
+    "workers": 10,
+    "fill_workers": 6,
+    "restarts": 30,
+    "stall_minutes": 6
+  },
+
+  "dem": {
+    "_comment": "KyFromAbove Phase 3 DEM COGs, same 5,000 ft grid as the lidar. File names carry the year, which varies, so the keys are listed from S3 (cached) rather than guessed.",
+    "bucket": "kyfromabove",
+    "s3_region": "us-west-2",
+    "prefix": "elevation/DEM/Phase3/",
+    "base_url": "https://kyfromabove.s3.us-west-2.amazonaws.com/"
+  },
+
+  "ortho": {
+    "_comment": "KyFromAbove Phase 3 3-inch ortho COG tile index (statewide, cached). Its geometries are web mercator; its declared CRS is overridden. tile_plan_lat null: the county's interior latitude.",
+    "source": "kyfromabove_phase3",
+    "tile_index_url": "https://s3.us-west-2.amazonaws.com/kyfromabove/imagery/orthos/Phase3/TileGrid/kyfromabove_phase3_aerial_5k_grid.gpkg",
+    "index_crs_override": "EPSG:3857",
+    "basemap_overview_levels": {"12": 5, "14": 5, "15": 4, "16": 3, "17": 2},
+    "basemap_threads": 3,
+    "tile_plan_lat": null
+  },
+
+  "obliques": {
+    "_comment": "KyFromAbove Phase 3 oblique frames (<base_url><ID>.tif), DEM sidecars (<base_url><ID>.json) and exterior orientation. eo_gpkgs null: every season (listed from S3) whose frame boundary covers at least eo_min_cover of the county. Distances in proj_crs units.",
+    "enabled": true,
+    "base_url": "https://kyfromabove.s3.us-west-2.amazonaws.com/imagery/obliques/Phase3/",
+    "flight_info_prefix": "imagery/obliques/Phase3/FlightInformationData_GPKG/",
+    "eo_gpkgs": null,
+    "eo_min_cover": 0.01,
+    "eo_bbox_pad": 10000,
+    "frame_search": 12000,
+    "z_guess": 800.0,
+    "dem_sidecar_flipped": true
+  },
+
+  "model": {
+    "weights": "models/building_footprints_usa.pth",
+    "weights_url": "https://huggingface.co/giswqs/geoai/resolve/main/building_footprints_usa.pth",
+    "source": "ortho",
+    "res_m": 0.3,
+    "threads": 4,
+    "torch_threads": 1
+  },
+
+  "review": {
+    "_comment": "Number of batches per AI-check set (one checker per batch).",
+    "batches": {"ae": 8, "bl": 6, "p": 4, "adds": 8, "tags": 4, "unchecked": 4, "apartments": 2}
+  },
+
+  "unchecked": {
+    "_comment": "Random sample of the address points counted as homes without a check (footprint within 30 m, nearest FEMA structure residential).",
+    "sample": 400,
+    "seed": 7
+  },
+
+  "apartments": {
+    "_comment": "Large footprints checked for apartment buildings, in blocks where the Census list exceeds the address points by min_gap or more (or the blocks listed). official_units: apartment units from a public count, if known; else the AI count is used.",
+    "min_m2": 150,
+    "min_gap": 5,
+    "blocks": null,
+    "official_units": null
+  },
+
+  "sweep": {
+    "_comment": "Optional search for homes nothing else saw: run the model over the tiles that pass the screen ((open >= open_m2) or within road_m of a road) and (flat_pct slope area >= flat_m2). crs null: metric_crs. sample null: every kept tile.",
+    "crs": null,
+    "tile_m": 153.6,
+    "cell_m": 5.0,
+    "dem_overview_level": 2,
+    "worldcover_url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{tile}_Map.tif",
+    "flat_pct": 20,
+    "flat_m2": 250,
+    "open_m2": 100,
+    "road_m": 200,
+    "road_exclude_classes": ["standard_gauge", "footway", "path"],
+    "sample": null,
+    "seed": 7
+  },
+
+  "site": {
+    "map_bounds": null,
+    "max_bounds": null,
+    "summary_json": null
+  },
+
+  "_comment_seed": "Files copied into the output folder before a run if missing there and present in the repo: {destination under out_dir: source under the repo}. Used to rerun a county from its shipped AI-check calls.",
+  "seed": {}
+}
