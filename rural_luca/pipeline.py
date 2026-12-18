@@ -155,12 +155,12 @@ def remote_checks(C):
     check('LUCA file', lambda: f'{"found" if exists(C.census.luca_url) else "NOT FOUND"}: {C.census.luca_url}')
     check('FEMA structures', lambda: get_json(C.fema.query_url, where=f"FIPS='{C.fips}'", returnCountOnly='true', f='json', tries=1)['count'])
     x, y = Transformer.from_crs(4326, C.proj_crs, always_xy=True).transform(*C.interior)
-    half = 0.75 * math.sqrt(C.land_sqmi) * 5280 * 1200 / 3937 * C.FT / 2 * 1.5      # ~1.5 x the side of a square county
+    half = 0.5 * math.sqrt(C.land_sqmi) * 1609.344 * C.FT       # a square of the county's land area, in proj units
     L = C.lidar; tiles = [geo.ky_tile_name(r, c) for r, c in geo.ky_tiles((x - half, y - half, x + half, y + half), L.grid, L.name_row0, L.name_col0)]
 
     def dem():
         keys = ky.dem_keys(C); have = [t for t in tiles if t in keys]
-        return f'{len(have)} of {len(tiles)} tiles in the box around the county are listed ({len(keys)} statewide)'
+        return f'{len(have)} of {len(tiles)} tiles in a square of the county\'s area around its interior point are listed ({len(keys)} statewide)'
     check('DEM listing', dem)
 
     def header():
