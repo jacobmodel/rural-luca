@@ -112,7 +112,7 @@ def run(C):
     MB = gpd.read_file(C.w('det', 'model_bldg.gpkg')); MB = MB[~MB.on_fp].to_crs(4326)
     dump([[flat(g), int(round(a)), round(float(sc), 2)] for g, a, sc in zip(MB.geometry, MB.area_m2, MB.score)], f'{S}/data/model.json')
     lo = LI[LI.lonly].to_crs(4326)
-    dump([[flat(g), int(round(a)), float(h)] for g, a, h in zip(lo.geometry, lo.area, lo.h)], f'{S}/data/lidar.json')
+    dump([[flat(g), int(round(a)), float(h)] for g, a, h in zip(lo.geometry, lo['area'], lo.h)], f'{S}/data/lidar.json')
 
     bk = gpd.read_file(C.d('blocks_cmp.gpkg')); bk = bk[(bk.luca > 0) | (bk.nad > 0) | (bk.fp40 > 0)].copy(); bk['geometry'] = bk.simplify(0.00005)
     bc = pd.read_csv(C.w('det', 'blocks_luca_fema.csv'), dtype={'GEOID20': str}).set_index('GEOID20').e_conf
