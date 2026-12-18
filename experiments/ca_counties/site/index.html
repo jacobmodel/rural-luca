@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eastern Napa County LUCA review</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=dark]{color-scheme:light}
+:root{--bg:#fff;--ink:#141414;--mute:#5f5a56;--line:#e6e1dc;--soft:#f6f3f0;--acc:#e8400f;--like:#e8400f;--poss:#f2a33a;--chk:#7a6cf0;--gone:#1f8a70;--no:#b9b2ab}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:0 16px 48px}
+h1{font-weight:800;font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:20px 0 10px;max-width:22ch}
+h2{font-size:24px;line-height:1.15;margin:36px 0 10px}
+h3{font-size:17px;margin:20px 0 4px}
+p{max-width:70ch;margin:8px 0}
+.lede{color:var(--mute);font-size:17px}
+nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:14px}
+nav.tabs button{font:600 16px Figtree,sans-serif;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;min-height:44px;cursor:pointer;color:var(--mute)}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+@media(max-width:600px){.figs{grid-template-columns:1fr 1fr;gap:8px}.fig{padding:10px 12px}.fig b{font-size:26px}.fig span{font-size:13px}}
+.fig{background:var(--soft);padding:14px 16px}
+.fig b{display:block;font-size:34px;line-height:1.05;font-weight:800}
+.fig b.a{color:var(--acc)}
+.fig span{color:var(--mute);font-size:14px}
+#map{height:min(62vh,560px);background:#ece8e4;margin-top:8px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 6px}
+button{color:var(--ink)}
+.chip{font:600 14px Figtree,sans-serif;color:var(--ink);border:1px solid #cfc8c1;background:#fff;border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip[aria-pressed=false]{color:var(--ink);background:#fff}
+.chip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.shead{display:flex;align-items:center;gap:10px;margin-top:10px}
+.shead .n{color:var(--mute);font-size:14px;flex:1}
+.shead button{font:700 18px Figtree;color:var(--ink);width:44px;height:44px;border:1px solid var(--line);background:#fff;cursor:pointer}
+#strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px}
+.card{flex:none;width:150px;color:var(--ink);scroll-snap-align:start;border:2px solid var(--line);background:#fff;padding:0;cursor:pointer;text-align:left;font:13px/1.3 Figtree,sans-serif}
+.card[aria-current=true]{border-color:var(--acc)}
+.card .th{display:block;width:100%;height:100px;background-size:300% 1600%;background-color:#ddd}
+.card div{padding:6px 8px}
+.card b{display:block;font-size:13px}
+.card small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.viewer{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:18px;margin-top:6px}
+@media(max-width:860px){.viewer{grid-template-columns:minmax(0,1fr)}}
+.vpics{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:10px;align-items:start}
+@media(max-width:560px){.vpics{grid-template-columns:minmax(0,1fr)}}
+#cv_big{display:block;width:100%;aspect-ratio:1;background:#e6e1dc;cursor:zoom-in}
+#bigcap{font-size:13px;color:var(--mute);margin-top:4px}
+#views{display:flex;flex-direction:column;gap:8px}
+@media(max-width:560px){#views{flex-direction:row}#views .view{flex:1;min-width:0}}
+.view canvas{display:block;width:100%;aspect-ratio:1;background:#e6e1dc;cursor:pointer;border:2px solid transparent}
+.view[aria-current=true] canvas{border-color:var(--acc)}
+.view div{font-size:12px;line-height:1.25;color:var(--mute);margin-top:2px}
+#zbox{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#f6f3f0;color:#141414}
+#zbox::backdrop{background:#0006}
+#zbox .zin{display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding:10px 12px}
+#zbox .zbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#zbox .zbar b{flex:1;min-width:180px;font-size:15px}
+#zbox .zbar button{font:700 16px Figtree,sans-serif;color:#141414;min-height:40px;min-width:44px;padding:0 12px;border:1px solid var(--line);background:#fff;cursor:pointer}
+#zbox .zbar button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+#zwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin-top:8px}
+#zc{touch-action:none;cursor:grab;background:#e6e1dc;max-width:100%;max-height:100%}
+#zc.drag{cursor:grabbing}
+#zbox .zhelp{font-size:13px;color:var(--mute);margin-top:6px}
+.side h3{margin-top:0;font-size:20px}
+.side dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0;font-size:15px}
+.side dt{color:var(--mute)}
+.side .note{background:var(--soft);padding:10px 12px;font-size:15px}
+.legend{font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:3px;margin:0 4px 3px 10px;vertical-align:middle}
+dl.defs{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:8px 18px;max-width:900px}
+dl.defs dt{font-weight:700}
+dl.defs dd{margin:0}
+.steps{counter-reset:s;list-style:none;padding:0;max-width:820px}
+.steps li{counter-increment:s;padding:8px 0 8px 40px;position:relative;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;text-align:center;line-height:26px;font-size:14px}
+.rows{max-width:760px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:15px;padding:4px 0}
+.row .t{height:14px;background:var(--soft)}
+.row .t span{display:block;height:100%;background:var(--acc)}
+.row .t span.g{background:#c9c2bb}
+.row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;font-size:15px;margin:10px 0}
+th,td{padding:6px 12px 6px 0;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:14px;color:var(--mute)}
+a{color:#b1300a}
+button:focus-visible,.card:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
+.leaflet-container{font:13px Figtree,sans-serif}
+.lg{background:#fff;color:#141414;padding:8px 10px;box-shadow:0 1px 4px rgba(0,0,0,.3);font:13px/1.3 Figtree,sans-serif;max-width:230px}
+.lg b{display:block;margin-bottom:4px}
+.lg label{display:grid;grid-template-columns:18px 18px 1fr;gap:6px;align-items:center;padding:3px 0;cursor:pointer}
+.lg input{margin:0;width:16px;height:16px}
+.lg small{grid-column:3;color:#8a837d;font-size:12px;margin-top:-2px}
+.lg .hide{display:none}
+.lg button{font:600 12px Figtree,sans-serif;border:0;background:none;color:#b1300a;padding:4px 0;cursor:pointer}
+@media(max-width:600px){.lg.min label,.lg.min .src{display:none}}
+.sx{display:inline-block;width:16px;height:12px;vertical-align:middle}
+.vkey{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin-top:8px}
+.vkey span,.vkey label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.vkey input{width:18px;height:18px;margin:0;accent-color:#141414}
+.vkey button{font:600 13px Figtree,sans-serif;color:#b1300a;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline}
+.cand{border:2px solid #ff2d6f;padding:10px 12px;margin:8px 0 10px;background:#fff}
+.cand b.t{display:block;font-size:17px;margin-bottom:2px}
+.cand p{margin:0 0 8px;font-size:15px}
+.ck{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;font-size:14px;margin:0}
+.ck dt{font-weight:800;width:1.2em;text-align:center}
+.ck dt.y{color:#1a7f37}.ck dt.n{color:#c62828}.ck dt.u{color:var(--mute)}
+.ck dd{margin:0}
+.ck dd small{color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title">Homes likely missing from the Census list in eastern Napa County</h1>
+<p class="lede" id="lede">Pope Valley, Lake Berryessa and the Wooden and Capell valley hills: two rural census tracts, much of them burned in the 2020 fires. Public county data and 2023 lidar find parcels with more homes than addresses, or addresses whose home burned; an AI check of the county's 2025 photo and the lidar sorts every flagged parcel.</p>
+<nav class="tabs" role="tablist">
+  <button role="tab" id="tb_res" aria-selected="true" data-tab="res">Results</button>
+  <button role="tab" id="tb_met" aria-selected="false" data-tab="met">Methods</button>
+</nav>
+
+<section id="t_res">
+  <div class="figs" id="figs"></div>
+  <div class="bar" id="filters" aria-label="Filter units"></div>
+  <div id="map" role="region" aria-label="Map of checked parcels"></div>
+  <div class="legend">Turn layers on and off in the key on the map. Dots sit on the possible missing unit. Permits, address points, outlines and FEMA structures show once you zoom in.</div>
+  <div class="shead"><span class="n" id="scount"></span><span class="small">Click a unit or use the ← → keys</span><button id="prev" aria-label="Previous unit">←</button><button id="next" aria-label="Next unit">→</button></div>
+  <div id="strip" role="list"></div>
+  <div class="viewer">
+    <div><div class="vpics"><div><canvas id="cv_big" width="512" height="512" tabindex="0" role="button" aria-label="Enlarge this view"></canvas><div id="bigcap"></div></div><div id="views"></div></div>
+    <p class="small" style="margin:6px 0 0">Click a small view to swap it in, or the large one to zoom.</p>
+    <div class="vkey" id="vtog" role="group" aria-label="Show in the views"><label><input type="checkbox" id="v_c" checked><i class="sx" style="border:3px solid #ff2d6f;outline:1px solid #fff"></i>Possible missing unit</label><label><input type="checkbox" id="v_p" checked><i class="sx" style="border:2px solid #fff;outline:1px solid #999"></i>Parcel</label><label><input type="checkbox" id="v_b"><i class="sx" style="border:2px solid #ffd600"></i>Other buildings</label><label><input type="checkbox" id="v_a"><i class="sx" style="background:#00dcff;border:1px solid #000;width:10px;height:10px"></i>Address points</label><label><input type="checkbox" id="v_x" checked><i class="sx" style="background:#ff2828;border:1px solid #000;width:10px;height:10px"></i>Fire-destroyed address points</label><label><input type="checkbox" id="v_f"><i class="sx" style="border:3px solid #ff7800;border-radius:50%;width:12px"></i>FEMA residential</label><label><input type="checkbox" id="v_l"><i class="sx" style="border:2px solid #b44dff"></i>New lidar roofs</label><button type="button" id="v_all">Show all</button></div>
+    <div class="vkey" style="margin-top:4px"><span>Lidar view: <i class="sx" style="background:#787878"></i> ground <i class="sx" style="background:#f0a64a"></i> roofs (darker = taller) <i class="sx" style="background:#96c878"></i> 1–3 m <i class="sx" style="background:#469646"></i> 3–10 m <i class="sx" style="background:#195a28"></i> taller, mostly trees</span></div></div>
+    <div class="side" id="side"></div>
+  </div>
+
+  <h2>What the calls mean</h2>
+  <dl class="defs">
+    <dt>Likely add</dt><dd>A separate dwelling with no address point or Assessor unit of its own, with clear or probable signs of use (lived-in score 4 or 5).</dd>
+    <dt>Possible add</dt><dd>A dwelling with no record, but signs of use are unclear (score 3). Often a small second building that may be a guest house or a shed.</dd>
+    <dt>Check</dt><dd>Something is there, but the photo cannot settle it: a doubtful dwelling, or a large apartment complex or mobile home park whose units are probably listed already.</dd>
+    <dt>Possible delete</dt><dd>An address point (often one the county marked destroyed by a fire) or Assessor home on a lot with no dwelling at all: a burned pad not rebuilt, or bare land.</dd>
+    <dt>Lead A to F</dt><dd>Why the parcel was flagged; see Methods.</dd>
+  </dl>
+  <h2>Method in brief</h2>
+  <ol class="steps">
+    <li>Pull the county's address points, parcels with Assessor land use, building footprints, the state permit reports, FEMA structures, and the Census LUCA block counts.</li>
+    <li>Find roofs in the 2023 USGS lidar and keep those that are not in the county's building footprints.</li>
+    <li>Flag parcels whose buildings outnumber their known units (rules A to D), and parcels whose only address point burned (rule F).</li>
+    <li>An AI model checks every flagged parcel on the 2025 photo and the lidar view, counts its dwellings and marks the extra one.</li>
+    <li>Keep only units in blocks where the Census count does not already cover them. <button class="chip" data-tab="met">Full methods</button></li>
+  </ol>
+</section>
+
+<section id="t_met" hidden>
+  <h2>Area and data</h2>
+  <p id="area"></p>
+  <table class="stack"><thead><tr><th>Source</th><th>What</th><th class="n">In area</th></tr></thead><tbody id="srcs"></tbody></table>
+
+  <h2>Census list against county records</h2>
+  <p id="blk"></p>
+  <div class="rows" id="blkrows"></div>
+
+  <h2>Known homes on a parcel</h2>
+  <p>Napa's public parcel layer has no unit count that can be trusted for homes, but its Assessor land use names them: "rural residential, 5 acres or more, with 2 single-family residences", "vineyard with 1 residence" and so on. That number is the Assessor's home count. Address points count when the county marks them residential and current; points the county marked destroyed in the 2017–2020 fires are kept apart. Known units on a parcel = the larger of the two. The public layer's year built stops at 2013, so homes built or rebuilt since the fires cannot be dated from it.</p>
+
+  <h2>Lead rules</h2>
+  <p>House-size structure = a FEMA structure marked residential, 60 m² or more, that sits on a county footprint or a 2023 lidar roof. FEMA's list predates the 2020 fires, so some of these are homes that burned.</p>
+  <table class="stack"><thead><tr><th>Rule</th><th>Flags a parcel when</th><th class="n">Parcels</th><th class="n">Checked</th></tr></thead><tbody id="rules"></tbody></table>
+
+  <h2>Lidar</h2>
+  <p id="lid"></p>
+
+  <h2>AI check</h2>
+  <p id="chk"></p>
+  <div class="rows" id="typerows"></div>
+
+  <h2>From calls to an estimate</h2>
+  <p id="est"></p>
+
+  <h2>The county's own imagery</h2>
+  <p>The map and the first view of each unit use Napa County's 2025 orthophoto (about 7.5 cm a pixel), from the county's public image service. It is newer than the lidar and the NAIP photo, so it shows homes rebuilt after the fires and trailers lived in while owners rebuild. The views are 1,024 pixels across a square of 90 to 320 m, so 9 to 31 cm a pixel on the page; the county service holds the full detail.</p>
+
+  <h2>Limits</h2>
+  <ul class="small" style="font-size:15px;max-width:70ch">
+    <li>County records are not the Census list. A unit missing from the county's address points may already be on the Census list through the Postal Service; that is why only units in blocks where the Census count does not exceed the county's are counted. Exact LUCA adds and deletes need the Census address list itself, which LUCA participants receive.</li>
+    <li>Possible deletes are lots with an address or Assessor home but no dwelling in the 2025 photo. The Census list may already have dropped some of them after the 2020 count.</li>
+    <li>ADU and new-home permits come from the state housing reports (HCD Annual Progress Report, Table A2) for unincorporated Napa County, 2018–2025; county permit records were not used.</li>
+    <li>The AI calls are made from aerial photos and lidar, some with low confidence. They rank and filter the work; a reviewer decides.</li>
+    <li>Lake resorts, campgrounds and marinas hold many RVs and cabins; the check counts only staff housing that looks lived in year-round, and such sites are worth a look by hand.</li>
+    <li>Street addresses are left off this page on purpose; each parcel's location and Assessor number are in the county data.</li>
+  </ul>
+  <p class="small">Data: Napa County GIS (address points, parcels, building footprints, 2025 orthophoto), FEMA USA Structures, USGS 3DEP lidar (CA_NorthCoastRanges_2_B23), California HCD Housing Element Annual Progress Reports (Table A2), USDA NAIP 2024 (Microsoft Planetary Computer), U.S. Census Bureau LUCA block counts and 2020 TIGER tracts and blocks. Pilot run December 2026.</p>
+</section>
+</main>
+<dialog id="zbox" aria-label="Enlarged view"><div class="zin"><div class="zbar"><b id="zcap"></b><button type="button" id="zprev" aria-label="Previous view">←</button><button type="button" id="znext" aria-label="Next view">→</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zinb" aria-label="Zoom in">+</button><button type="button" id="zfit">Fit</button><button type="button" id="zov">Show all</button><button type="button" class="pri" id="zx">Close</button></div><div id="zwrap"><canvas id="zc"></canvas></div><div class="zhelp">Scroll, pinch or double-click to zoom; drag to move; ← → for the other views; Esc to close. The county photo views are about 9–31 cm a pixel, so zooming in shows real detail; NAIP (60 cm) and lidar only enlarge.</div></div></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const LEAD={A:'A: building, no address or Assessor home',B:'B: more house-size structures than units',C:'C: permitted ADU or new home, no address',D:'D: new roof in 2023 lidar',F:'F: address point destroyed by fire, none current'};
+const ZN=z=>String(z||'').replace(/ \(.*\)/,'');
+const r10=n=>n>=100?Math.round(n/10)*10:n;
+const cls=p=>p.gone==='yes'?'gone':p.luca_action==='add'?(p.lived_in>=4?'like':'poss'):p.luca_action==='check'?'chk':'no';
+const COL={like:'#e8400f',poss:'#f2a33a',chk:'#7a6cf0',gone:'#1f8a70',no:'#b9b2ab'};
+const NAME={like:'Likely add',poss:'Possible add',chk:'Check',gone:'Possible delete',no:'No action'};
+let P=[],S,Q=[],cur=-1,filt=new Set(['like','poss']),map,dots={};
+
+function show(k){
+  for(const t of ['res','met']){$('t_'+t).hidden=t!==k;$('tb_'+t).setAttribute('aria-selected',t===k)}
+  try{history.replaceState(null,'',k==='met'?'#methods':location.pathname)}catch(e){}
+  if(k==='res'&&map)setTimeout(()=>map.invalidateSize(),0);
+  window.scrollTo({top:0});
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t)show(t.dataset.tab)});
+
+function figs(){
+  const h=S.head,b=S.blocks;
+  $('figs').innerHTML=[
+    [fmt(r10(h.likely)),'likely missing homes, in blocks the Census count does not cover','a'],
+    [fmt(r10(h.possible)),'more possible homes, signs of use unclear',''],
+    [fmt(S.gone),'possible deletes: addresses or Assessor homes on lots with no home now, mostly burned in 2020',''],
+    [fmt(b.luca),`housing units on the Census list; the county records ${fmt(Math.max(b.addr,b.asr))}`,'']
+  ].map(([n,t,c])=>`<div class="fig"><b class="${c}">${n}</b><span>${t}</span></div>`).join('');
+  $('title').textContent=`About ${fmt(r10(h.likely))} homes in eastern Napa County are likely missing from the Census list`;
+}
+
+function filters(){
+  const c={};for(const p of P){const k=cls(p);c[k]=(c[k]||0)+1}
+  $('filters').innerHTML=['like','poss','chk','gone'].map(k=>`<button class="chip" data-f="${k}" aria-pressed="${filt.has(k)}"><i style="background:${COL[k]}"></i>${NAME[k]} (${c[k]||0})</button>`).join('');
+}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const k=b.dataset.f;filt.has(k)?filt.delete(k):filt.add(k);if(!filt.size)filt.add(k);filters();build(Q[cur]?.key)});
+
+function build(keep){
+  Q=P.filter(p=>filt.has(cls(p))).sort((a,b)=>({like:0,poss:1,chk:2,gone:3}[cls(a)]-{like:0,poss:1,chk:2,gone:3}[cls(b)])||(b.lived_in-a.lived_in)||(b.extra-a.extra));
+  $('strip').innerHTML=Q.map((p,i)=>`<button class="card" role="listitem" data-i="${i}" aria-label="Unit ${i+1}"><span class="th" data-bg="sheets/s${p.sh}.webp" style="background-position:0 ${p.si/15*100}%"></span><div><b>${i+1}. ${esc(p.extra_type&&p.extra_type!=='none'?p.extra_type:NAME[cls(p)])}</b><span class="sw" style="background:${COL[cls(p)]}"></span>${esc(NAME[cls(p)])}${p.extra>0?` · +${p.extra}`:''}<small>${esc(ZN(p.zone))} · lived in ${p.lived_in??'?'}/5 · ${esc(p.leads)}</small></div></button>`).join('');
+  TIO.disconnect();document.querySelectorAll('.card .th').forEach(e=>TIO.observe(e));
+  for(const p of P)dots[p.key].setStyle({opacity:filt.has(cls(p))?1:.25,fillOpacity:filt.has(cls(p))?.9:.15});
+  const j=Q.findIndex(p=>p.key===keep);go(j>=0?j:0,false);
+}
+const TIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.style.backgroundImage=`url(${e.target.dataset.bg})`;TIO.unobserve(e.target)}},{root:$('strip'),rootMargin:'300px'});
+
+const YN=(c,t,d)=>`<dt class="${c}">${c==='y'?'✓':c==='n'?'✗':'–'}</dt><dd>${t}${d?` <small>${d}</small>`:''}</dd>`;
+const cap=t=>t?t[0].toUpperCase()+t.slice(1):'';
+function candbox(p){const v=VEC[p.key];if(!v)return'';
+ const C=v.b.filter(b=>b.c),pin=(v.pin||[]).length,n=C.length+pin,ai=v.ai||{};
+ if(p.gone==='yes')return`<div class="cand"><b class="t">${esc(cap(ai.label||'Possible delete'))}</b><p>${p.fire_n?`The county marked ${p.fire_n} address point${p.fire_n==1?'':'s'} here destroyed by a fire`:'An address point or Assessor home'}${p.addr_n?` and has ${p.addr_n} current`:', none current'}; no dwelling in the 2025 photo.</p><dl class="ck">${YN(p.fire_n?'y':'u','Fire-destroyed address point',p.fire_n?String(p.fire_n):'none')+YN(p.dwellings?'y':'n','Dwelling in the 2025 photo',String(p.dwellings??0))}</dl></div>`;
+ const lab=ai.label||((p.extra_type&&p.extra_type!=='none')?p.extra_type:'possible dwelling');
+ const any=f=>C.some(f),pm=v.pm||[],pmt=pm.map(x=>`${x.src} ${x.kind==='new home'||x.kind==='SFD'?'new home':x.kind==='MH'?'mobile home':x.kind}, ${x.status}${x.date?' '+x.date.slice(0,7):''}`);
+ const have=[],miss=[];
+ if(any(b=>b.t==='outline'))have.push('a county building footprint');if(any(b=>b.f))have.push('a FEMA residential structure');if(any(b=>b.t==='lidar'))have.push('a new roof in 2023 lidar');if(pm.length)have.push(pm.some(x=>x.kind==='ADU')?'an ADU permit':'a new-home permit');
+ miss.push(p.fire_n?'only a fire-destroyed address point':'no address point');if((p.asr_units||0)<(p.dwellings||1))miss.push(p.asr_units?`the Assessor lists ${p.asr_units} home${p.asr_units==1?'':'s'} for ${p.dwellings} dwellings`:'no Assessor home');
+ if(!C.length&&pin)miss.push('not in any building record');
+ const sen=`${n>1?`${n} marked. `:''}${have.length?`Has ${have.join(' and ')}; `:'In no building record; '}${miss.join(', ')}.`;
+ const seen=v.src==='check'?`Marked by the AI check on the 2025 photo.`:'Marked by rule: buildings on the parcel with no address point.';
+ const ck=YN('n','Address point',p.fire_n?`none current; ${p.fire_n} marked destroyed by fire`:'none for this dwelling')+YN((p.asr_units||0)<(p.dwellings||1)?'n':'y','Assessor home',`${p.asr_units||0} on the parcel, ${p.dwellings??'?'} dwelling${p.dwellings==1?'':'s'} seen`)+
+  YN(any(b=>b.t==='outline')?'y':'n','County building footprint','')+YN(any(b=>b.f)?'y':'n','FEMA residential structure')+
+  YN(any(b=>b.t==='lidar')?'y':'u','Roof in 2023 lidar, not in the footprints',any(b=>b.t==='lidar')?'yes':'no')+YN(pm.length?'y':'n','ADU or new-home permit',pm.length?esc(pmt.join('; ')):'none in the state reports');
+ return`<div class="cand"><b class="t">${esc(cap(lab))}</b><p>${esc(sen)}</p><dl class="ck">${ck}</dl><p class="small" style="margin:8px 0 0">${seen}</p></div>`}
+function go(i,fly=true){
+  if(!Q.length){$('scount').textContent='No units match';$('side').innerHTML='';VS.p=null;vdraw();return}
+  cur=(i+Q.length)%Q.length;const p=Q[cur];
+  document.querySelectorAll('.card[aria-current]').forEach(c=>c.removeAttribute('aria-current'));
+  const c=$('strip').querySelector(`[data-i="${cur}"]`);if(c){c.setAttribute('aria-current','true');$('strip').scrollTo({left:c.offsetLeft-$('strip').clientWidth/2+c.clientWidth/2,behavior:'smooth'})}
+  $('scount').textContent=`Unit ${cur+1} of ${Q.length}`;
+  vset(p);
+  const leads=p.leads.split('').map(l=>esc(LEAD[l])).join('<br>');const cb=candbox(p);
+  $('side').innerHTML=`<h3><span class="sw" style="background:${COL[cls(p)]}"></span>${esc(NAME[cls(p)])}${p.extra>0?`: ${p.extra} extra`:''}</h3>
+  ${cb}
+  <dl><dt>Lived in</dt><dd>${p.lived_in??''} of 5 · ${esc(p.confidence||'')} confidence</dd>
+  <dt>Dwellings seen</dt><dd>${p.dwellings??''}</dd><dt>Known units</dt><dd>${p.addr_n} address point${p.addr_n==1?'':'s'}, ${p.asr_units} Assessor home${p.asr_units==1?'':'s'}${p.fire_n?`; ${p.fire_n} address point${p.fire_n==1?'':'s'} destroyed by fire`:''}</dd>
+  <dt>Where</dt><dd>${esc(ZN(p.zone))} · ${esc((p.use||'').toLowerCase())} · ${p.acres} acres</dd>
+  <dt>Flagged by</dt><dd>${leads}</dd>
+  ${p.census_le_county===false?'<dt>Census</dt><dd>Block count already above county records: may be listed</dd>':''}
+  ${p.flag?`<dt>Note</dt><dd>${esc(p.flag)}: verify by hand</dd>`:''}</dl>
+  <div class="note">${esc(p.note)}</div>${p.note1?`<p class="small">Earlier check on 60 cm NAIP: ${esc(p.action1==='add'?(p.lived1>=4?'likely add':'possible add'):p.action1||'')}. ${esc(p.note1)}</p>`:''}`;
+  if(fly&&map)map.flyTo([p.clat??p.lat,p.clon??p.lon],Math.max(map.getZoom(),13.5),{duration:.5});
+  if(map){if(go.ring)go.ring.remove();go.ring=L.circleMarker([p.clat??p.lat,p.clon??p.lon],{radius:13,color:'#fff',weight:3,fill:false}).addTo(map)}
+}
+$('strip').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)go(+c.dataset.i)});
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if($('t_res').hidden||$('zbox').open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}});
+// views: county 2025 photo (cvs/c<cs>.webp, 8 units a sheet, 2 x 4 cells of 1024 px; cell ci), overlays drawn from data/vec.json;
+// NAIP 2024 and lidar from the 512 px sheets (16 units a sheet, panel j at x=j*520, row si*512)
+const VN=['County photo, 2025','NAIP photo, May 2024','Lidar height, 2023'];let VEC={};
+const CVC={},cview=n=>CVC[n]||(CVC[n]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=`cvs/c${n}.webp`}));
+const SRC=j=>j==0?(VS.ci&&[VS.ci,(VS.p.ci%2)*1024,(VS.p.ci>>1)*1024,1024]):(VS.im&&[VS.im,j==1?0:1040,VS.p.si*512,512]);
+const SHC={},sheet=n=>SHC[n]||(SHC[n]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=`sheets/s${n}.webp`}));
+const VS={p:null,im:null,ci:null,v:0};
+$('views').innerHTML=VN.map((t,j)=>`<div class="view" data-v="${j}"><canvas width="150" height="150" tabindex="0" role="button" aria-label="Show ${t} large"></canvas><div>${t}</div></div>`).join('');
+function blit(cn,j,T){const x=cn.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle='#e6e1dc';x.fillRect(0,0,cn.width,cn.height);const S=VS.p&&SRC(j);if(!S)return;x.imageSmoothingQuality='high';
+ const s=T?T.s:1,ox=T?T.x:0,oy=T?T.y:0,[im,sx,sy,sw]=S;x.drawImage(im,sx+ox*sw,sy+oy*sw,sw/s,sw/s,0,0,cn.width,cn.height);ov(x,cn.width,s,ox,oy,j)}
+// overlays, drawn from data/vec.json (coordinates are pixels of a 1024 px view of the same square)
+function ov(x,W,s,ox,oy,j){const v=VEC[VS.p.key];if(!v)return;const r=devicePixelRatio||1,k=W*s/1024,P=(u,w)=>[(u/1024*1024-ox*1024)*k,(w-oy*1024)*k];
+ const ring=(a,col,lw,halo)=>{x.beginPath();for(let i=0;i<a.length;i+=2){const[q,w]=P(a[i],a[i+1]);i?x.lineTo(q,w):x.moveTo(q,w)}x.closePath();if(halo){x.strokeStyle=halo;x.lineWidth=(lw+3)*r;x.stroke()}x.strokeStyle=col;x.lineWidth=lw*r;x.stroke()};
+ x.lineJoin='round';const on=id=>$(id).checked,lid=j==2;
+ if(on('v_b')&&!lid)v.b.filter(b=>!b.c).forEach(b=>ring(b.r,'#ffd600',2));
+ if(on('v_l')&&!lid){v.ln.forEach(r=>ring(r,'#b44dff',2));v.b.filter(b=>b.t==='lidar'&&!b.c).forEach(b=>ring(b.r,'#b44dff',2))}
+ if(on('v_f')&&!lid)v.fe.forEach(([q,w])=>{const[a,b]=P(q,w);x.beginPath();x.arc(a,b,5*r,0,7);x.strokeStyle='#ff7800';x.lineWidth=2.5*r;x.stroke()});
+ if(on('v_a')&&!lid)v.ad.forEach(([q,w])=>{const[a,b]=P(q,w),h=5*r;x.fillStyle='#00dcff';x.fillRect(a-h,b-h,2*h,2*h);x.strokeStyle='#000';x.lineWidth=1.2*r;x.strokeRect(a-h,b-h,2*h,2*h)});
+ if(on('v_x')&&!lid)(v.ax||[]).forEach(([q,w])=>{const[a,b]=P(q,w),h=5*r;x.fillStyle='#ff2828';x.fillRect(a-h,b-h,2*h,2*h);x.strokeStyle='#000';x.lineWidth=1.2*r;x.strokeRect(a-h,b-h,2*h,2*h)});
+ if(on('v_p'))ring(v.par,'#fff',2);
+ if(on('v_c')){v.b.filter(b=>b.c).forEach(b=>ring(b.r,'#ff2d6f',3.5,'#fff'));(v.pin||[]).forEach(([q,w])=>{const[a,b]=P(q,w);x.beginPath();x.arc(a,b,14*r,0,7);x.strokeStyle='#fff';x.lineWidth=6.5*r;x.stroke();x.strokeStyle='#ff2d6f';x.lineWidth=3.5*r;x.stroke()})}}
+const VT=['v_c','v_p','v_x','v_b','v_a','v_f','v_l'];
+VT.forEach(id=>$(id).addEventListener('change',()=>{vdraw();if($('zbox').open)zdraw();$('v_all').textContent=VT.every(i=>$(i).checked)?'Candidate only':'Show all'}));
+$('v_all').addEventListener('click',()=>{const all=!VT.every(i=>$(i).checked);VT.forEach(i=>$(i).checked=all||i==='v_c'||i==='v_p'||i==='v_x');$('v_all').textContent=all?'Candidate only':'Show all';vdraw();if($('zbox').open)zdraw()});
+function vset(p){VS.p=p;VS.im=VS.ci=null;vdraw();const re=()=>{if(VS.p!==p)return;vdraw();if($('zbox').open)zdraw()};
+ sheet(p.sh).then(im=>{if(VS.p===p){VS.im=im;re()}});cview(p.cs).then(im=>{if(VS.p===p){VS.ci=im;re()}});
+ const n=Q[cur+1];if(n){cview(n.cs);sheet(n.sh)}}
+function vdraw(){const b=$('cv_big'),r=devicePixelRatio||1,w=Math.round(b.clientWidth||512);b.width=b.height=Math.round(w*r);blit(b,VS.v);$('bigcap').textContent=VN[VS.v];
+ document.querySelectorAll('#views .view').forEach(e=>{const j=+e.dataset.v,c=e.querySelector('canvas');e.setAttribute('aria-current',j===VS.v);const cw=Math.round((c.clientWidth||150)*r);c.width=c.height=cw;blit(c,j)})}
+$('views').addEventListener('click',e=>{const t=e.target.closest('.view');if(t){VS.v=+t.dataset.v;vdraw()}});
+$('views').addEventListener('keydown',e=>{const t=e.target.closest('.view');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();VS.v=+t.dataset.v;vdraw()}});
+$('cv_big').addEventListener('click',()=>zopen(VS.v));$('cv_big').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();zopen(VS.v)}});
+addEventListener('resize',()=>{vdraw();if($('zbox').open){zsize();zdraw()}});
+// enlarged view: zoom and pan
+const ZS={v:0,s:1,x:0,y:0,css:0};
+function zsize(){const w=$('zwrap'),d=Math.max(200,Math.floor(Math.min(w.clientWidth,w.clientHeight))),r=devicePixelRatio||1,cn=$('zc');ZS.css=d;cn.style.width=cn.style.height=d+'px';cn.width=cn.height=Math.round(d*r)}
+const zmax=()=>ZS.v==0?8:4;
+function zclamp(){ZS.s=Math.min(zmax(),Math.max(1,ZS.s));const m=1-1/ZS.s;ZS.x=Math.min(m,Math.max(0,ZS.x));ZS.y=Math.min(m,Math.max(0,ZS.y))}
+function zdraw(){if(!VS.p)return;zclamp();blit($('zc'),ZS.v,ZS);$('zcap').textContent=`Unit ${cur+1} · ${VN[ZS.v]}`+(ZS.s>1?` · ${ZS.s.toFixed(1)}×`:'')}
+function zopen(v){ZS.v=v;ZS.s=1;ZS.x=ZS.y=0;const b=$('zbox');if(!b.open)b.showModal();zsize();zdraw()}
+function zat(f,px,py){const o=ZS.s;ZS.s=Math.min(zmax(),Math.max(1,o*f));const cx=ZS.x+px/ZS.css/o,cy=ZS.y+py/ZS.css/o;ZS.x=cx-px/ZS.css/ZS.s;ZS.y=cy-py/ZS.css/ZS.s;zdraw()}
+function zstep(d){ZS.v=(ZS.v+d+3)%3;VS.v=ZS.v;vdraw();zdraw()}
+$('zx').addEventListener('click',()=>$('zbox').close());
+$('zbox').addEventListener('close',()=>$('cv_big').focus());
+$('zprev').addEventListener('click',()=>zstep(-1));$('znext').addEventListener('click',()=>zstep(1));
+$('zinb').addEventListener('click',()=>zat(1.6,ZS.css/2,ZS.css/2));$('zout').addEventListener('click',()=>zat(1/1.6,ZS.css/2,ZS.css/2));
+$('zfit').addEventListener('click',()=>{ZS.s=1;ZS.x=ZS.y=0;zdraw()});$('zov').addEventListener('click',()=>{$('v_all').click();$('zov').textContent=$('v_all').textContent});
+$('zbox').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')zstep(-1);else if(e.key==='ArrowRight')zstep(1);else if(e.key==='+'||e.key==='=')zat(1.6,ZS.css/2,ZS.css/2);else if(e.key==='-')zat(1/1.6,ZS.css/2,ZS.css/2);else return;e.preventDefault()});
+{const cn=$('zc'),P=new Map();let last=null;const pos=e=>{const r=cn.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ cn.addEventListener('wheel',e=>{e.preventDefault();const[px,py]=pos(e);zat(Math.exp(-e.deltaY*(e.deltaMode?0.05:0.0015)),px,py)},{passive:false});
+ cn.addEventListener('dblclick',e=>{const[px,py]=pos(e);zat(e.shiftKey?1/2:2,px,py)});
+ cn.addEventListener('pointerdown',e=>{cn.setPointerCapture(e.pointerId);P.set(e.pointerId,pos(e));last=null;cn.classList.add('drag')});
+ cn.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const p=pos(e),q=P.get(e.pointerId);
+  if(P.size===1){ZS.x-=(p[0]-q[0])/ZS.css/ZS.s;ZS.y-=(p[1]-q[1])/ZS.css/ZS.s;P.set(e.pointerId,p);zdraw();return}
+  P.set(e.pointerId,p);const[a,b]=[...P.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  if(last){ZS.x-=(m[0]-last.m[0])/ZS.css/ZS.s;ZS.y-=(m[1]-last.m[1])/ZS.css/ZS.s;zat(d/last.d,m[0],m[1])}last={d,m}});
+ const up=e=>{P.delete(e.pointerId);last=null;if(!P.size)cn.classList.remove('drag')};cn.addEventListener('pointerup',up);cn.addEventListener('pointercancel',up)}
+
+async function mapit(nb,blocks,outline){
+  map=L.map('map',{zoomSnap:.5,preferCanvas:true,maxZoom:17});
+  map.createPane('base').style.zIndex=150;
+  // Napa County 2025 photo: 256 px web-mercator tiles (z13-16) packed 16x16 into sheets base/z_X_Y.webp; other zooms are drawn from the nearest
+  const Sheets=L.GridLayer.extend({
+   initialize(dir,minz,maxz,o){this._d=dir;this._m=minz;this._M=maxz;this._I={};this._S=new Map();L.GridLayer.prototype.initialize.call(this,o)},
+   _sh(k){const S=this._S;if(!S.has(k))S.set(k,new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=this._d+'/'+k+'.webp'}));return S.get(k)},
+   _has(z,x,y){const a=this._I[`${z}_${x>>4}_${y>>4}`];return a&&a.includes((x&15)+16*(y&15))},
+   createTile(c,done){const t=document.createElement('canvas');t.width=t.height=256;const ctx=t.getContext('2d'),m=this._m;
+    if(c.z<m){const s=m-c.z,k=1<<s,q=256/k,jobs=[];for(let i=0;i<k;i++)for(let j=0;j<k;j++){const x=(c.x<<s)+i,y=(c.y<<s)+j;if(this._has(m,x,y))jobs.push(this._sh(`${m}_${x>>4}_${y>>4}`).then(im=>{if(im)ctx.drawImage(im,(x&15)*256,(y&15)*256,256,256,i*q,j*q,q,q)}))}Promise.all(jobs).then(()=>done(null,t));return t}
+    for(let z=Math.min(c.z,this._M);z>=m;z--){const s=c.z-z,x=c.x>>s,y=c.y>>s;if(this._has(z,x,y)){const sz=256/(1<<s);this._sh(`${z}_${x>>4}_${y>>4}`).then(im=>{if(im){ctx.imageSmoothingQuality='high';ctx.drawImage(im,(x&15)*256+(c.x-(x<<s))*sz,(y&15)*256+(c.y-(y<<s))*sz,sz,sz,0,0,256,256)}done(null,t)});return t}}
+    setTimeout(()=>done(null,t));return t}});
+  const img=new Sheets('base',13,16,{pane:'base',maxZoom:17,keepBuffer:1});img._I=await fetch('data/base.json').then(r=>r.json());img.addTo(map);
+  map.fitBounds(nb.bounds);map.setMaxBounds(L.latLngBounds(nb.bounds).pad(.2));
+  const bl=L.geoJSON(blocks,{style:f=>{const g=f.properties.gap;return{color:g>0?'#e8400f':g<0?'#3b82f6':'#ffffff',weight:g?1.2:.4,opacity:g?.85:.35,fill:false}},
+    onEachFeature:(f,l)=>l.bindTooltip(`Block ${esc(f.properties.id.slice(-4))}: Census ${f.properties.luca}, Assessor homes ${f.properties.asr_res}, address points ${f.properties.addr}`,{sticky:true})});
+  L.geoJSON(outline,{style:f=>({color:'#fff',weight:f.properties.name==='pilot area'?3:1.5,dashArray:f.properties.name==='pilot area'?null:'5 5',fill:false}),interactive:false}).addTo(map);
+  for(const p of P){dots[p.key]=L.circleMarker([p.clat??p.lat,p.clon??p.lon],{radius:5,color:'#111',weight:1,fillColor:COL[cls(p)],fillOpacity:.9})
+    .on('click',()=>{const k=cls(p);if(!filt.has(k)){filt.add(k);filters();build(p.key)}else{const j=Q.findIndex(q=>q.key===p.key);go(j,false)}})}
+  const dl=L.layerGroup(Object.values(dots)).addTo(map);
+  const dec=f=>{const r=[];let y=f[0],x=f[1];r.push([y/1e5,x/1e5]);for(let i=2;i<f.length;i+=2){y+=f[i];x+=f[i+1];r.push([y/1e5,x/1e5])}return r};
+  const R=L.canvas({padding:.3});
+  const LY=[
+    {id:'dots',name:'Checked parcels, by call',sw:'<i class="sx" style="background:linear-gradient(90deg,#e8400f 33%,#f2a33a 33% 66%,#7a6cf0 66%);border-radius:6px"></i>',on:1,layer:dl},
+    {id:'pchk',name:'Checked parcel lines',sw:'<i class="sx" style="border:2px solid #fff;outline:1px solid #999"></i>',z:13,f:'pchk',mk:d=>L.polygon(dec(d),{renderer:R,color:'#fff',weight:1.5,fill:false,interactive:false})},
+    {id:'lidar',name:'New roofs, 2023 lidar',sub:'not in the county footprints',sw:'<i class="sx" style="border:2px solid #ff00c8"></i>',z:12,f:'lidar',mk:d=>L.polygon(dec(d),{renderer:R,color:'#ff00c8',weight:2,fillOpacity:.15,interactive:false})},
+    {id:'outl',name:'County building footprints',sw:'<i class="sx" style="border:2px solid #ffd600"></i>',z:14,f:'outlines',mk:d=>L.polygon(dec(d),{renderer:R,color:'#ffd600',weight:1.2,fill:false,interactive:false})},
+    {id:'fema',name:'FEMA residential structures',sw:'<i class="sx" style="border:3px solid #ff7800;border-radius:50%;width:12px"></i>',z:14,f:'fema',mk:d=>L.layerGroup(d.map(p=>L.circleMarker(p,{renderer:R,radius:4,color:'#ff7800',weight:2,fill:false,interactive:false})))},
+    {id:'addr',name:'Residential address points',sub:'current',sw:'<i class="sx" style="background:#00dcff;border:1px solid #000;width:10px;height:10px"></i>',z:14,f:'addr',mk:d=>L.layerGroup(d.map(p=>L.circleMarker(p,{renderer:R,radius:3,color:'#000',weight:1,fillColor:'#00dcff',fillOpacity:1,interactive:false})))},
+    {id:'addrx',name:'Address points destroyed by fire',sw:'<i class="sx" style="background:#ff2828;border:1px solid #000;width:10px;height:10px"></i>',z:13,on:1,f:'addrx',mk:d=>L.layerGroup(d.map(p=>L.circleMarker(p,{renderer:R,radius:3.5,color:'#000',weight:1,fillColor:'#ff2828',fillOpacity:1,interactive:false})))},
+    {id:'blk',name:'Block comparison',sub:'red: county records show more homes than the Census list; blue: fewer',sw:'<i class="sx" style="background:linear-gradient(90deg,#e8400f 50%,#3b82f6 50%)"></i>',layer:bl},
+    {id:'pmt',name:'ADU and new-home permits',sub:'filled: completed; ring: permit issued or in review',sw:'<i class="sx" style="background:#0b3d91;transform:rotate(45deg);width:10px;height:10px"></i>',z:13,on:1,f:'permits',mk:d=>L.layerGroup(d.map(([a,b,src,kind,st])=>L.circleMarker([a,b],{renderer:R,radius:kind==='a'?6:4,color:'#0b3d91',weight:2,fill:st==2,fillColor:'#0b3d91',fillOpacity:.9}).bindTooltip(`${kind==='a'?'ADU':'New home'} permit, ${st==2?'completed':st==1?'issued':'in review'} (Napa County, state report)`)))},
+    {id:'img',name:'Photo, Napa County 2025',sw:'<i class="sx" style="background:#b59a74"></i>',on:1,layer:img}];
+  const ctl=L.control({position:'topright'});
+  ctl.onAdd=()=>{const d=L.DomUtil.create('div','lg min');d.innerHTML='<b>Layers</b>'+LY.map(l=>`<label><input type="checkbox" id="ly_${l.id}" ${l.on?'checked':''}>${l.sw}<span>${l.name}</span>${l.sub?`<small>${l.sub}</small>`:''}<small class="hide" id="lz_${l.id}">zoom in to see</small></label>`).join('')+'<button type="button" id="lytog">Hide key</button>';
+    L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);return d};
+  ctl.addTo(map);
+  if(innerWidth<600){document.querySelector('.lg').classList.add('min');$('lytog').textContent='Show key'}else document.querySelector('.lg').classList.remove('min');
+  $('lytog').onclick=()=>{const g=document.querySelector('.lg');g.classList.toggle('min');$('lytog').textContent=g.classList.contains('min')?'Show key':'Hide key'};
+  const sync=async()=>{for(const l of LY){const on=$('ly_'+l.id).checked,zok=!l.z||map.getZoom()>=l.z;$('lz_'+l.id).classList.toggle('hide',!(on&&!zok));
+    if(on&&zok){if(!l.layer&&l.f){$('lz_'+l.id).textContent='loading…';$('lz_'+l.id).classList.remove('hide');if(!l.p)l.p=fetch(`data/lyr_${l.f}.json`).then(r=>r.json());const d=await l.p;if(l.layer)continue;l.layer=l.f==='fema'||l.f==='addr'||l.f==='addrx'||l.f==='permits'?l.mk(d):L.layerGroup(d.map(l.mk));$('lz_'+l.id).textContent='zoom in to see';$('lz_'+l.id).classList.add('hide')}
+      if(l.layer&&!map.hasLayer(l.layer)&&$('ly_'+l.id).checked&&(!l.z||map.getZoom()>=l.z))l.layer.addTo(map)}
+    else if(l.layer&&map.hasLayer(l.layer))map.removeLayer(l.layer)}
+  };
+  document.querySelector('.lg').addEventListener('change',sync);map.on('zoomend',sync);
+}
+
+function methods(){
+  const b=S.blocks,BL=S.by_lead,I=S.inputs,Z=b.zones,zn=Object.keys(Z);
+  $('area').textContent=`The pilot area is two rural 2020 census tracts in eastern Napa County: ${zn.map(z=>z).join(' and ')}. Together they cover ${fmt(S.area_sqmi)} square miles and ${fmt(b.n)} census blocks with housing or land, from the Pope Valley farms and the Lake Berryessa shore to the ranch and vineyard hills east of Napa. Most of the area burned in the August 2020 LNU Lightning Complex. All inputs are public:`;
+  $('srcs').innerHTML=[['County address points','residential and current',fmt(I.addr)],['County address points','marked destroyed by a fire',fmt(I.addr_fire)],['Assessor parcels','land use, which names the homes on each parcel',fmt(I.parcels)],['County building footprints','mostly updated 2022',fmt(I.outlines)],['State housing reports (HCD APR A2)','ADU and new-home projects, unincorporated county',fmt(I.permits)],['FEMA USA Structures','structures marked residential',fmt(I.fema_res)],['USGS 3DEP lidar 2023','roofs found in the point cloud',fmt(I.lidar)],['Napa County orthophoto','about 7.5 cm a pixel','2025'],['NAIP','60 cm aerial photo','May 2024'],['Census LUCA block counts','housing units per 2020 block',fmt(b.luca)+' units']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('');
+  $('blk').textContent=`The Census list has ${fmt(b.luca)} housing units in the area; the county has ${fmt(b.addr)} current residential address points and ${fmt(b.asr)} Assessor homes. Block by block, the larger of the two exceeds the Census count by ${fmt(b.over_units)} in ${fmt(b.over_blocks)} blocks, and falls short of it by ${fmt(b.under_units)} in ${fmt(b.under_blocks)} blocks. The shortfall is mostly homes that burned in 2020: their address points are marked destroyed and the Census list, compiled before or soon after the fires, may still hold them.`;
+  const mx=Math.max(...zn.map(z=>Math.max(Z[z].luca,Z[z].asr_res,Z[z].addr)));
+  $('blkrows').innerHTML=zn.flatMap(z=>[[`${ZN(z)}: Census list`,Z[z].luca],[`${ZN(z)}: Assessor homes`,Z[z].asr_res,1],[`${ZN(z)}: address points`,Z[z].addr,1]])
+    .map(([t,v,g])=>`<div class="row"><span>${esc(t)}</span><span class="t"><span class="${g?'g':''}" style="width:${100*v/mx}%"></span></span><em>${fmt(v)}</em></div>`).join('');
+  const RD={A:'it has a building (house-size structure, 60 m² footprint or new lidar roof) but no current residential address point and no Assessor home',B:'it has more house-size structures than known units (parcels with an Assessor home only)',C:'it has an issued or completed ADU or new-home project in the state reports without a matching address point',D:'it has a 2023 lidar roof of 50 m²+ not in the county footprints and not at a FEMA structure, and already has a known unit',F:'it has an address point the county marked destroyed by a fire and no current residential one: a possible delete, or a rebuilt home with no new point'};
+  $('rules').innerHTML=Object.keys(RD).map(l=>`<tr><td><b>${l}</b></td><td>${RD[l]}</td><td class="n">${fmt(BL[l]?.parcels||0)}</td><td class="n">${fmt(BL[l]?.checked||0)}</td></tr>`).join('');
+  $('lid').textContent=`USGS 3DEP project CA_NorthCoastRanges_2_B23 (flown 2023), read at full density from the public cloud copy for the ${fmt(S.lidar_tiles)} half-kilometre tiles that hold a known structure or address. A 1 m cell is roof when at least 3 of its points are non-ground points 2.5 to 25 m above ground, most of them single returns, with under 1.5 m height spread; connected roof cells of 30 to 3,000 m² make a roof. That finds ${fmt(I.lidar)} roofs; ${fmt(S.lidar_new)} of 50 m² or more are not in the county footprints and not at a FEMA structure. Small mobile homes and trailers are often missed; the 2025 photo catches those.`;
+  $('chk').textContent=`Every flagged parcel was checked: ${fmt(S.n_checked)} in all. AI agents looked at each parcel on the county's 2025 photo with its buildings numbered and its address points marked (red where destroyed by fire), beside the May 2024 NAIP photo and the lidar height, counted the dwellings on the parcel now, compared that with its known units, marked the extra dwelling, and said whether a listed home is gone. ${fmt(P.filter(p=>p.flag).length)} sites called as 5 or more extra units were moved to "check". The extra units called adds, by type:`;
+  const T=S.types,tm=Math.max(1,...Object.values(T));
+  $('typerows').innerHTML=Object.entries(T).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row"><span>${esc(k)}</span><span class="t"><span style="width:${100*v/tm}%"></span></span><em>${fmt(v)}</em></div>`).join('');
+  const h=S.head;
+  $('est').textContent=`Checked parcels called adds hold ${fmt(S.est_raw.likely)} likely and ${fmt(S.est_raw.possible)} possible extra units. Every flagged parcel was checked, so nothing is scaled up. Keeping only units in blocks where the Census count is at or below the county's count (where the Census list cannot already hold them) leaves ${fmt(h.likely)} likely and ${fmt(h.possible)} possible. By tract: ${zn.map(z=>`${ZN(z)} ${fmt(Z[z].likely)} likely, ${fmt(Z[z].possible)} possible, ${fmt(Z[z].gone)} possible deletes`).join('; ')}.`;
+}
+
+(async()=>{
+  const j=u=>fetch(u).then(r=>r.json());
+  const [st,ps,nb,bk,ol,vc]=await Promise.all([j('data/stats.json'),j('data/parcels.json'),j('data/naip.json'),j('data/blocks.json'),j('data/outline.json'),j('data/vec.json')]);VEC=vc;
+  S=st;P=ps.filter(p=>p.luca_action);
+  figs();methods();filters();await mapit(nb,bk,ol);build();
+  if(location.hash==='#methods')show('met');
+})();
+}
+</script>
+</body>
+</html>
