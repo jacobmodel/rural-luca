@@ -45,10 +45,13 @@ def naip(items, b):
 
 def lidar(b):
     if CFG['lidar']['kind'] == 'ept':
-        with tempfile.NamedTemporaryFile(suffix='.png') as t:
-            subprocess.run([PDAL_PY, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lidar_panel.py'), *map(str, b), str(PX), t.name],
-                           check=True, capture_output=True)
-            return Image.open(t.name).convert('RGB')
+        for attempt in range(4):
+            with tempfile.NamedTemporaryFile(suffix='.png') as t:
+                r = subprocess.run([PDAL_PY, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lidar_panel.py'), *map(str, b), str(PX), t.name],
+                                   capture_output=True)
+                if r.returncode == 0: return Image.open(t.name).convert('RGB')
+            print('lidar panel retry', attempt, r.stderr.decode()[-300:], flush=True)
+        raise RuntimeError('lidar panel failed')
     n = 256
     dsm, dem, chm = (surf(k, b, n) for k in ('dsm', 'dem', 'chm'))
     ok = (dsm > -1000) & (dem > -1000); h = np.where(ok, (dsm - dem) * FT, 0); chm = np.where(chm < -1000, 0, chm * FT)
@@ -103,7 +106,7 @@ def main(workers=6):
         fv, fc = p('work', 'vcache', k.ain + '_v.webp'), p('work', 'vcache', k.ain + '_c.webp')
         for a, b in ((fv, p('work', 'views', k.key + '.webp')), (fc, p('work', 'cviews', k.key + '.webp'))):
             if os.path.lexists(b): os.remove(b)
-        b = view_box(P.loc[k.ain].geometry)
+        b = view_box(P.loc[k.ain].geometry, k.ain)
         json.dump(dict(key=k.key, ain=k.ain, bounds=b, m_per_px=round((b[2] - b[0]) / 1024, 3)), open(p('work', 'views', k.key + '.json'), 'w'))
         try: return render(k, fv, fc)
         finally:
@@ -112,7 +115,7 @@ def main(workers=6):
 
     def render(k, fv, fc):
         if os.path.exists(fv) and os.path.exists(fc): return None
-        g = P.loc[k.ain].geometry; b = view_box(g); bx = box(*b)
+        g = P.loc[k.ain].geometry; b = view_box(g, k.ain); bx = box(*b)
         L = dict(parcel=[g], outl=list(o.geometry.iloc[o.sindex.query(bx)]), lnew=list(ln.geometry.iloc[ln.sindex.query(bx)]),
                  fema=list(f.geometry.iloc[f.sindex.query(bx)].representative_point()), addr=list(c[c.known].geometry.iloc[c[c.known].sindex.query(bx)]), addrx=list(c[c.fire].geometry.iloc[c[c.fire].sindex.query(bx)]))
         if not os.path.exists(fv):

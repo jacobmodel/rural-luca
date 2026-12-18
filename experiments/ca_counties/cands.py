@@ -32,7 +32,7 @@ def apr_rows(ain):
 res = {}
 for _, r0 in smp.iterrows():
     k, ain = r0.key, r0.ain; g = P.loc[ain].geometry
-    b = view_box(g); bx = box(*b); s = PX / (b[2] - b[0])
+    b = view_box(g, ain); bx = box(*b); s = PX / (b[2] - b[0])
     T = lambda x, y: [round((x - b[0]) * s), round((b[3] - y) * s)]
     ring = lambda q: sum([T(*xy) for xy in list(q.exterior.coords)], []) if q.geom_type == 'Polygon' else ring(max(q.geoms, key=lambda z: z.area))
     O = o.iloc[o.sindex.query(bx)]; F = f.iloc[f.sindex.query(bx)]; C = c.iloc[c.sindex.query(bx)]; LN = ln.iloc[ln.sindex.query(bx)]

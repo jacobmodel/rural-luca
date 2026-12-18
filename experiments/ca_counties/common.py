@@ -86,11 +86,30 @@ def area_rings(simp=0.0005):
     return json.dumps({'rings': rings, 'spatialReference': {'wkid': 4326}})
 
 
-def view_box(g):
-    """Square view around a parcel geometry (UTM): the parcel's bounding square plus 15 m a side, 90 to 320 m wide."""
+_FOCUS = None
+
+
+def view_box(g, ain=None):
+    """Square view around a parcel geometry (UTM): the parcel's bounding square plus 15 m a side, 90 to 320 m wide.
+    A parcel wider than the view is framed on its structures and address points instead (work/focus.json, sample.py)."""
+    global _FOCUS
     x0, y0, x1, y1 = g.bounds; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     h = max(min(max(x1 - x0, y1 - y0) / 2 + 15, 160), 45)
+    if ain is not None and h >= 160:
+        if _FOCUS is None: _FOCUS = json.load(open(p('work', 'focus.json'))) if os.path.exists(p('work', 'focus.json')) else {}
+        if ain in _FOCUS: cx, cy = _FOCUS[ain]
     return (cx - h, cy - h, cx + h, cy + h)
+
+
+def focus(g, pts, w, half=140):
+    """Centre for a 320 m view of a large parcel: of the windows centred on each point, the one holding the most
+    weight; then the middle of the points inside it. pts: [(x, y)], w: weights. None if no points."""
+    import numpy as np
+    if not len(pts): return None
+    P = np.asarray(pts, float); W = np.asarray(w, float)
+    inside = (np.abs(P[:, None, 0] - P[None, :, 0]) <= half) & (np.abs(P[:, None, 1] - P[None, :, 1]) <= half)
+    i = int(np.argmax(inside.astype(float) @ W)); q = P[inside[i]]
+    return [float((q[:, 0].min() + q[:, 0].max()) / 2), float((q[:, 1].min() + q[:, 1].max()) / 2)]
 
 
 def ortho(b, px=1024, sr=U):

@@ -69,7 +69,7 @@ tl = Transformer.from_crs(U, 4326, always_xy=True); g['clat'] = None; g['clon'] 
 for i, r in g.iterrows():
     v = V.get(r.key)
     if not v or r.luca_action == 'no action': continue
-    b = view_box(P.loc[r.ain].geometry); s = (b[2] - b[0]) / 1024
+    b = view_box(P.loc[r.ain].geometry, r.ain); s = (b[2] - b[0]) / 1024
     pts = [(np.mean(x['r'][0::2]), np.mean(x['r'][1::2])) for x in v['b'] if x['c']] + [tuple(q) for q in v.get('pin', [])]
     if pts:
         lon, lat = tl.transform(b[0] + np.mean([q[0] for q in pts]) * s, b[3] - np.mean([q[1] for q in pts]) * s)
