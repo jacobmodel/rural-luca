@@ -102,11 +102,11 @@ def main(workers=6):
     os.makedirs(p('work', 'vcache'), exist_ok=True)
 
     def one(k):
-        # rendered once per parcel (work/vcache/<ain>.*), then linked under the run's key
-        fv, fc = p('work', 'vcache', k.ain + '_v.webp'), p('work', 'vcache', k.ain + '_c.webp')
-        for a, b in ((fv, p('work', 'views', k.key + '.webp')), (fc, p('work', 'cviews', k.key + '.webp'))):
-            if os.path.lexists(b): os.remove(b)
-        b = view_box(P.loc[k.ain].geometry, k.ain)
+        # rendered once per parcel and view square (work/vcache/<ain>_<x0>_<y0>_<width>_*), then linked under the run's key
+        b = view_box(P.loc[k.ain].geometry, k.ain); tag = f'{k.ain}_{b[0]:.0f}_{b[1]:.0f}_{b[2] - b[0]:.0f}'
+        fv, fc = p('work', 'vcache', tag + '_v.webp'), p('work', 'vcache', tag + '_c.webp')
+        for a, q in ((fv, p('work', 'views', k.key + '.webp')), (fc, p('work', 'cviews', k.key + '.webp'))):
+            if os.path.lexists(q): os.remove(q)
         json.dump(dict(key=k.key, ain=k.ain, bounds=b, m_per_px=round((b[2] - b[0]) / 1024, 3)), open(p('work', 'views', k.key + '.json'), 'w'))
         try: return render(k, fv, fc)
         finally:

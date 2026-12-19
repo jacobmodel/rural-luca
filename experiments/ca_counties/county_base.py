@@ -28,6 +28,17 @@ def chunk(z, cx, cy):
     return {(cx + i, cy + j): im.crop((i * 256, j * 256, i * 256 + 256, j * 256 + 256)) for i in range(4) for j in range(4)}
 
 
+def clear_nodata(S):
+    """Black no-data edges (outside the photo) become transparent."""
+    a = np.asarray(S.convert('RGB')); al = np.where(a.max(axis=2) < 4, 0, 255).astype(np.uint8)
+    return Image.fromarray(np.dstack([a, al]), 'RGBA')
+
+
+if len(sys.argv) > 1 and sys.argv[1] == 'clear':      # fix sheets already made: python county_base.py clear
+    import glob
+    for f in glob.glob(f'{out}/*.webp'): clear_nodata(Image.open(f)).save(f, quality=68, method=5)
+    sys.exit()
+
 idx = {}
 pool = cf.ThreadPoolExecutor(6)
 for z in (13, 14, 15, 16):
@@ -48,6 +59,7 @@ for z in (13, 14, 15, 16):
     for (X, Y), L in sheets.items():
         S = Image.new('RGB', (4096, 4096)); ids = []
         for x, y, im in L: S.paste(im, ((x & 15) * 256, (y & 15) * 256)); ids.append((x & 15) + 16 * (y & 15))
+        S = clear_nodata(S)
         S.save(f'{out}/{z}_{X}_{Y}.webp', quality=68, method=5); idx[f'{z}_{X}_{Y}'] = sorted(ids)
     print(z, len(T), 'tiles,', len(sheets), 'sheets', flush=True)
 json.dump(idx, open(p('site', 'data', 'base.json'), 'w'))

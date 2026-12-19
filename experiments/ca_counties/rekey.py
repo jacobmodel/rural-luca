@@ -11,8 +11,9 @@ from common import p
 old = pd.read_csv(p('work', 'sample_pre.csv'), dtype={'ain': str}).set_index('key').ain
 new = pd.read_csv(p('work', 'sample.csv'), dtype={'ain': str})
 co, cn = json.load(open(p('work', 'cands_pre.json'))), json.load(open(p('work', 'cands_all.json')))
-sig = lambda v: sorted((b['t'], b['a']) for b in v['b'])
-C = pd.concat([pd.read_csv(f, dtype=str, keep_default_na=False) for f in sorted(glob.glob(p('work', 'calls_pre', 'calls_*.csv')))])
+sig = lambda v: (v['m'], v['par'][:4], sorted((b['t'], b['a']) for b in v['b']))   # same view square and same numbered buildings
+C = pd.concat([pd.read_csv(f, dtype=str, keep_default_na=False, on_bad_lines='skip') for f in sorted(glob.glob(p('work', 'calls_pre', 'calls_*.csv')))])
+C = C[C.key.str.match(r'^P\d{4}$', na=False) & C.note.notna()]
 C = C.drop_duplicates('key', keep='last'); C['ain'] = C.key.map(old); C = C.set_index('ain')
 okey = {a: k for k, a in old.items()}
 keep = [r.key for r in new.itertuples() if r.ain in C.index and sig(co[okey[r.ain]]) == sig(cn[r.key])]

@@ -73,6 +73,12 @@ Context, not the answer.
   or, when gone is yes, what is there (e.g. `burned pad, not rebuilt`); empty if neither.
 - **note**: the evidence, 20 words or fewer.
 
+Large parcels: the square is framed on the parcel's address points and structures, but a parcel can still run past
+the image edges (the white line leaves the frame). If no house is in view but the parcel has known units, assume the
+known homes stand off-frame: dwellings = the homes you can see plus the known ones you cannot, extra as usual, gone `no`,
+and say "house off-frame" in the note. Call `gone` yes only when the spot of a red square or the parcel's whole
+buildable area is in view and holds no dwelling.
+
 Be decisive. The sharp 2025 photo decides use; lidar separates roofs from trees. Never count units outside the white
 line. If several dwellings stand on the parcel, the one nearest a cyan address point is usually the known one. On
 large ranch parcels the address point may be at the road, far from the houses: then the main house is the known one.

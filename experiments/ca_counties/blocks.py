@@ -1,5 +1,5 @@
 """Census blocks in the pilot area (representative point inside) with the LUCA list count and county records.
-luca: Census LUCA housing units. addr: county address points. asr_res: Assessor living units; asr_new: living units on
+luca: Census LUCA housing units. addr: county address points (residential, current); fire: address points marked destroyed by a fire. asr_res: Assessor living units; asr_new: living units on
 parcels whose main building was built 2020 or later. house: house-size structures (parcels.py).
 Needs $R/dl/blocks_<fips>.parquet (TIGER 2020 blocks of the county), $R/dl/luca.txt (LUCA block counts of the county) and parcels.py.
 Writes $R/work/blocks_cmp.parquet and .csv.
@@ -26,9 +26,11 @@ def per_block(g, w=None):
 
 P = gpd.read_parquet(p('work', 'parcels_t.parquet'))
 C = gpd.read_parquet(p('work', 'cams_p.parquet')); B['addr'] = per_block(C[C.known])
+# address points marked destroyed by a fire (Napa): homes the Census list may still hold
+B['fire'] = per_block(C[C.fire]) if 'fire' in C else 0.0
 B['asr_res'] = per_block(P, 'asr_units')
 B['asr_new'] = per_block(P[P.year_built >= 2020], 'asr_units')
 B['house'] = per_block(P, 'house_n')
 B.to_parquet(p('work', 'blocks_cmp.parquet')); B.drop(columns='geometry').to_csv(p('work', 'blocks_cmp.csv'), index=False)
-print(len(B), 'blocks', B[['luca', 'addr', 'asr_res', 'asr_new', 'house']].sum().to_dict())
+print(len(B), 'blocks', B[['luca', 'addr', 'fire', 'asr_res', 'asr_new', 'house']].sum().to_dict())
 print(B.groupby('zone')[['luca', 'addr', 'asr_res']].sum())

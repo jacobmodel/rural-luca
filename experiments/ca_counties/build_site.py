@@ -34,7 +34,7 @@ def calls():
 
 g = pd.read_csv(p('work', 'sample.csv'), dtype={'ain': str})
 C = calls(); miss = sorted(set(g.key) - set(C.index)); print('calls', len(C), 'missing', len(miss), miss[:10])
-g = g.join(C, on='key')
+g = g.drop(columns=['known'], errors='ignore').join(C, on='key')
 g.loc[g.luca_action.eq('delete'), 'gone'] = 'yes'
 g['luca_action'] = g.luca_action.where(g.luca_action.isin(['add', 'check', 'no action']), 'no action')
 g['flag'] = ''
@@ -49,7 +49,9 @@ B = gpd.read_parquet(p('work', 'blocks_cmp.parquet'))
 j = gpd.sjoin(gpd.GeoDataFrame(geometry=gpd.GeoSeries(geo, crs=U).representative_point().values, crs=U), B, predicate='within')
 j = j[~j.index.duplicated()].reindex(range(len(g)))
 g['block'] = j.GEOID20.values
-g['census_le_county'] = [None if not isinstance(b, str) else bool(l <= max(a, r)) for b, l, a, r in zip(j.GEOID20, j.luca, j.addr, j.asr_res)]
+# the county side counts fire-destroyed address points too: the Census list may still hold those homes
+fz = j.fire if 'fire' in j else 0
+g['census_le_county'] = [None if not isinstance(b, str) else bool(l <= max(a, r) + f) for b, l, a, r, f in zip(j.GEOID20, j.luca, j.addr, j.asr_res, fz)]
 
 # overlay vectors and the AI's marked buildings and pins
 V = json.load(open(p('work', 'cands_all.json')))
@@ -89,7 +91,7 @@ for L in 'ABCDF':
                       likely=int(s[(s.luca_action == 'add') & (s.lived_in >= 4)].extra.sum()), possible=int(s[(s.luca_action == 'add') & (s.lived_in == 3)].extra.sum()))
 B['gap'] = B.asr_res - B.luca; B['gap2'] = B[['asr_res', 'addr']].max(axis=1) - B.luca
 over = B[B.gap2 > 0]
-zt = B.groupby('zone')[['luca', 'addr', 'asr_res', 'asr_new']].sum().astype(int)
+zt = B.groupby('zone')[[c for c in ['luca', 'addr', 'fire', 'asr_res', 'asr_new'] if c in B]].sum().astype(int)
 zones = {z: dict(**zt.loc[z].to_dict(), likely=int(cl[(cl.zone == z) & (cl.lived_in >= 4)].extra.sum()), possible=int(cl[(cl.zone == z) & (cl.lived_in == 3)].extra.sum()),
                  checked=int((g.zone == z).sum()), gone=int(((g.zone == z) & (g.gone == 'yes')).sum())) for z in zt.index}
 pa = pd.read_parquet(p('work', 'parcels_t.parquet')); cam = gpd.read_parquet(p('work', 'cams_p.parquet'))
@@ -97,7 +99,7 @@ st = dict(n_checked=int(len(g)), n_calls=int(g.dwellings.notna().sum()), leads=N
           types=a.groupby('extra_type').extra.sum().astype(int).to_dict(), gone=int((g.gone == 'yes').sum()),
           calls={k: int(v) for k, v in g.luca_action.value_counts().items()},
           conf={k: int(v) for k, v in a.confidence.value_counts().items()},
-          blocks=dict(n=int(len(B)), luca=int(B.luca.sum()), addr=int(B.addr.sum()), asr=int(B.asr_res.sum()), asr_new=int(B.asr_new.sum()),
+          blocks=dict(n=int(len(B)), luca=int(B.luca.sum()), addr=int(B.addr.sum()), fire=int(B.fire.sum()) if 'fire' in B else 0, asr=int(B.asr_res.sum()), asr_new=int(B.asr_new.sum()),
                       over_blocks=int(len(over)), over_units=int(over.gap2.sum()), under_blocks=int((B.gap2 < 0).sum()), under_units=int(-B.gap2[B.gap2 < 0].sum()),
                       zones=zones),
           inputs=dict(addr=int(cam.known.sum()), addr_fire=int(cam.fire.sum()), parcels=int(len(pa)), outlines=int(pa.bld_n.sum()),
